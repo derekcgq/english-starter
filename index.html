@@ -69,6 +69,14 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
 .ls-meta{display:flex;justify-content:space-between;gap:8px;font:600 .85rem var(--f-zh);color:var(--muted)}
 .ls-track{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.ls-track i{display:block;height:100%;width:0;background:var(--jade);transition:width .4s}
 .ls-row{position:relative;border:1.5px solid transparent;border-radius:16px;padding:12px 12px 12px 14px;transition:background-color .2s,border-color .2s;display:flex;flex-direction:column;gap:4px}
+.ls-tl{display:none}.ls-tapmode .ls-tl{display:inline;font:700 1rem var(--f-zh)}
+.ls-tapmode .ls-ctrl{grid-template-columns:1fr 1fr}
+.ls-modebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 .92rem var(--f-zh);color:var(--muted)}
+.ls-modebar .seg button{min-height:44px;padding:8px 14px;font-size:.95rem}
+.ls-row{cursor:pointer}
+.ls-row:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ls-tapmode .ls-row{border-color:var(--line);background:var(--surface)}
+.ls-tapmode .ls-tag::after{content:" 🔊 点我听";color:var(--jade)}
 .ls-row.now{background:var(--jade-soft);border-color:var(--jade)}
 .ls-tag{font:700 .72rem var(--f-zh);color:var(--muted);letter-spacing:.05em}
 .ls-row.now .ls-tag{color:var(--jade)}
@@ -750,25 +758,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div id="listenMode" class="stack" hidden>
     <div class="panel ls-intro"><h3>🎧 听力模式 · 不用动手</h3><p class="desc">按 ▶ 后自动一个接一个读：<b>先读英文</b>（第二遍慢速）→ <b>再读中文意思</b> → <b>再读例句</b>。坐车、做饭、走路时都可以听。</p></div>
     <div class="rail"><p class="hint">👉 选一个主题（可以左右滑动）：</p><nav class="topics" id="lsTopics" aria-label="听力主题"></nav></div>
+    <div class="ls-modebar"><span>播放方式</span><div class="seg"><button type="button" data-lsmode="auto" aria-pressed="true">▶ 自动播放</button><button type="button" data-lsmode="tap" aria-pressed="false">👆 点着听</button></div></div>
+    <p class="hint" id="lsTapHint" hidden>👆 点“英文”听读音（再点一次是慢速），点“中文”听意思，点“例句”听句子。用下面的按钮换词。</p>
     <div class="card ls-card" aria-live="polite">
       <div class="ls-meta"><span id="lsTopicName"></span><span id="lsPos"></span></div>
       <div class="ls-track"><i id="lsBar"></i></div>
-      <div class="ls-row" data-step="en"><span class="ls-tag">英文</span><div class="ls-pic" id="lsPic" aria-hidden="true"></div><div class="ls-word" id="lsWord"></div><div class="ls-ipa" id="lsIpa"></div></div>
-      <div class="ls-row" data-step="zh"><span class="ls-tag">中文</span><div class="ls-zh" id="lsZh"></div></div>
-      <div class="ls-row" data-step="ex" id="lsExRow"><span class="ls-tag">例句</span><div class="ls-ex" id="lsEx"></div><div class="ls-exzh" id="lsExZh"></div></div>
+      <div class="ls-row" data-step="en" role="button" tabindex="0"><span class="ls-tag">英文</span><div class="ls-pic" id="lsPic" aria-hidden="true"></div><div class="ls-word" id="lsWord"></div><div class="ls-ipa" id="lsIpa"></div></div>
+      <div class="ls-row" data-step="zh" role="button" tabindex="0"><span class="ls-tag">中文</span><div class="ls-zh" id="lsZh"></div></div>
+      <div class="ls-row" data-step="ex" id="lsExRow" role="button" tabindex="0"><span class="ls-tag">例句</span><div class="ls-ex" id="lsEx"></div><div class="ls-exzh" id="lsExZh"></div></div>
     </div>
     <div class="ls-ctrl">
-      <button class="btn btn-ghost ls-skip" type="button" id="lsPrev" aria-label="上一个">⏮</button>
+      <button class="btn btn-ghost ls-skip" type="button" id="lsPrev" aria-label="上一个">⏮<span class="ls-tl"> 上一个</span></button>
       <button class="btn btn-play ls-main" type="button" id="lsPlay">▶ 开始播放</button>
-      <button class="btn btn-ghost ls-skip" type="button" id="lsNext" aria-label="下一个">⏭</button>
+      <button class="btn btn-ghost ls-skip" type="button" id="lsNext" aria-label="下一个"><span class="ls-tl">下一个 </span>⏭</button>
     </div>
     <p class="ls-msg" id="lsMsg" aria-live="polite"></p>
     <div class="panel ls-set">
-      <div class="ls-opt"><span>每个词读</span><div class="seg"><button type="button" data-lsrep="1" aria-pressed="false">1 遍</button><button type="button" data-lsrep="2" aria-pressed="true">2 遍（第二遍慢）</button></div></div>
-      <div class="ls-opt"><span>停顿</span><div class="seg"><button type="button" data-lsgap="0" aria-pressed="false">短</button><button type="button" data-lsgap="1" aria-pressed="true">中</button><button type="button" data-lsgap="2" aria-pressed="false">长</button></div></div>
+      <div class="ls-opt ls-auto-only"><span>每个词读</span><div class="seg"><button type="button" data-lsrep="1" aria-pressed="false">1 遍</button><button type="button" data-lsrep="2" aria-pressed="true">2 遍（第二遍慢）</button></div></div>
+      <div class="ls-opt ls-auto-only"><span>停顿</span><div class="seg"><button type="button" data-lsgap="0" aria-pressed="false">短</button><button type="button" data-lsgap="1" aria-pressed="true">中</button><button type="button" data-lsgap="2" aria-pressed="false">长</button></div></div>
       <div class="opts"><label><input type="checkbox" id="lsZhOn" checked> 读中文意思</label>
       <label><input type="checkbox" id="lsExOn" checked> 读例句</label>
-      <label><input type="checkbox" id="lsChain" checked> 一个主题听完，自动接下一个</label></div>
+      <label class="ls-auto-only"><input type="checkbox" id="lsChain" checked> 一个主题听完，自动接下一个</label></div>
     </div>
     <p class="hint">💡 播放时屏幕会保持亮着。如果手机锁屏，声音会停；打开手机再按 ▶ 就能接着听。想全部慢速，可以打开上面的 🐢 全部慢速。</p>
   </div>
@@ -2635,6 +2645,11 @@ function renderListen(){
   document.querySelectorAll("#listenMode [data-lsrep]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lsrep === o.rep));
   document.querySelectorAll("#listenMode [data-lsgap]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lsgap === o.gap));
   $("lsZhOn").checked = o.zh; $("lsExOn").checked = o.ex; $("lsChain").checked = o.chain;
+  const tap = o.mode === "tap";
+  document.querySelectorAll("#listenMode [data-lsmode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lsmode === (tap ? "tap" : "auto")));
+  $("listenMode").classList.toggle("ls-tapmode", tap);
+  $("lsTapHint").hidden = !tap; $("lsPlay").hidden = tap;
+  document.querySelectorAll("#listenMode .ls-auto-only").forEach(el => el.hidden = tap);
   lsShow();
 }
 function lsShow(step){
@@ -2709,6 +2724,23 @@ function lsStart(){
   LS.on = true; LS.run++; $("lsMsg").textContent = ""; lsWakeOn(); lsShow(); lsLoop(LS.run);
 }
 function lsStop(){ if(!LS.on) return; LS.on = false; LS.run++; hush(); lsWakeOff(); if($("lsPlay")) lsShow(); }
+/* 👆 tap mode: play just the part the learner taps */
+async function lsTap(step){
+  lsStop(); audioCtx();
+  const c = D[LS.ti].cards[LS.ci], run = ++LS.run, now = Date.now();
+  lsShow(step);
+  const play = async (t, v, r) => { if(run !== LS.run || !t) return; const ok = await playClip(t, v, r); if(!ok && run === LS.run){ if(v === "Z") await zhTTS(t); else sayTTS(t, r); } };
+  if(step === "en"){
+    const slow = LS.lastTap && LS.lastTap.step === "en" && LS.lastTap.ci === LS.ci && now - LS.lastTap.at < 5000 && !LS.lastTap.slow;
+    LS.lastTap = {step, ci: LS.ci, at: now, slow};
+    await play(c[0], "L", slow ? .5 : .9);
+  } else if(step === "zh"){ LS.lastTap = null; await play(zhClean(c[2]), "Z", .9); }
+  else if(step === "ex" && c[3]){
+    LS.lastTap = null; await play(c[3], "L", .85);
+    if(opts.ls.zh && c[4] && run === LS.run){ await new Promise(r => setTimeout(r, 450)); await play(zhClean(c[4]), "Z", .9); }
+  }
+  if(run === LS.run) lsShow();
+}
 function lsJump(d){
   const was = LS.on; lsStop();
   const n = D[LS.ti].cards.length; LS.ci = (LS.ci + d + n) % n; lsShow();
@@ -2717,11 +2749,17 @@ function lsJump(d){
 document.addEventListener("click", e => {
   const t = e.target; if(!t.closest || !t.closest("#listenMode")) return;
   if(t.closest("#lsPlay")) return LS.on ? lsStop() : lsStart();
+  const md = t.closest("[data-lsmode]"); if(md){ lsStop(); opts.ls.mode = md.dataset.lsmode; save(); renderListen(); return; }
+  const row = t.closest(".ls-row"); if(row && !row.hidden){ lsTap(row.dataset.step); return; }
   if(t.closest("#lsPrev")) return lsJump(-1);
   if(t.closest("#lsNext")) return lsJump(1);
   const tp = t.closest("[data-lt]"); if(tp){ lsStop(); LS.ti = +tp.dataset.lt; LS.ci = 0; $("lsMsg").textContent = ""; renderListen(); return; }
   const r = t.closest("[data-lsrep]"); if(r){ opts.ls.rep = +r.dataset.lsrep; save(); renderListen(); return; }
   const g = t.closest("[data-lsgap]"); if(g){ opts.ls.gap = +g.dataset.lsgap; save(); renderListen(); return; }
+});
+document.addEventListener("keydown", e => {
+  const row = e.target && e.target.closest && e.target.closest("#listenMode .ls-row");
+  if(row && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); lsTap(row.dataset.step); }
 });
 document.addEventListener("change", e => {
   const id = e.target && e.target.id;
