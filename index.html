@@ -59,6 +59,7 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
   font:500 .95rem var(--f-zh);cursor:pointer;text-align:left}
 .meaning{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
 .zh{font-family:var(--f-zh);font-size:1.5rem;font-weight:700}
+.zh-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ex{display:flex;gap:10px;align-items:flex-start}
 .ex-text{min-width:0}
 .ex-en{font-size:1.05rem}
@@ -293,6 +294,12 @@ body{font-size:.9rem}
 .speaking{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);
   border-radius:999px;padding:8px 8px 8px 16px;font:600 .92rem var(--f-zh);display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px -10px rgba(0,0,0,.5);max-width:calc(100vw - 32px)}
 .speaking.done .bars{visibility:hidden}
+.speaking.has-sub{flex-wrap:wrap;border-radius:18px;padding:8px 8px 10px 14px;width:min(560px, calc(100vw - 32px))}
+.speaking.has-sub .sp-word{flex:1}
+.speaking .sp-sub{flex-basis:100%;display:flex;flex-direction:column;gap:2px;padding:2px 4px 0}
+.speaking .sp-en{font:600 1.05rem/1.35 var(--f-en);overflow-wrap:anywhere}
+.speaking .sp-zh{font:500 1rem/1.4 var(--f-zh);color:var(--bg);opacity:.82}
+.speaking.has-sub .sp-word{visibility:hidden}
 #spkSlow{background:var(--jade-soft)}
 .speaking .bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .speaking .bars i{width:3px;background:var(--jade-mid);border-radius:2px;animation:eq .8s ease-in-out infinite}
@@ -363,7 +370,8 @@ body{font-size:.9rem}
 .b-en{border:none;background:none;padding:2px 0;text-align:left;font:500 1.06rem/1.4 var(--f-en);color:var(--ink);cursor:pointer;min-height:34px;display:flex;gap:6px;align-items:flex-start}
 .b-en svg{width:14px;height:14px;fill:var(--jade);flex:0 0 auto;margin-top:6px}
 .b-en:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-.b-zh{font:400 .88rem var(--f-zh);color:var(--muted)}
+.b-zh{font:400 .88rem var(--f-zh);color:var(--muted);border:none;background:none;padding:2px 0;text-align:left;cursor:pointer;min-height:32px}
+.b-zh i{font-style:normal;font-size:.8rem;opacity:.7}
 .chat.nozh .b-zh{display:none}
 .bub.playing .bt{box-shadow:0 0 0 3px var(--gold)}
 .bub.enter{animation:mpop .25s ease-out}
@@ -721,7 +729,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="hint">👆 点上面的按钮听读音，跟着大声说 3 遍。</p>
     <button class="reveal" id="reveal" type="button" hidden>先猜一猜意思，再点这里看中文 👀</button>
     <div class="meaning" id="meaning">
-      <div class="zh" id="zh">你好</div>
+      <div class="zh-row"><div class="zh" id="zh">你好</div><button class="mini mini-l" id="zhPlay" type="button" aria-label="听中文意思">🔊 中文</button></div>
       <div class="ex">
         <button class="mini mini-l" id="exPlay" type="button" aria-label="听例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>例句</button>
         <button class="mini mini-l" id="exSlow" type="button" aria-label="慢速听例句">🐢 慢速</button>
@@ -1646,7 +1654,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-7d60cd97.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-7b6f99ac.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -1824,6 +1832,7 @@ $("play").onclick = () => say(cur()[0], 0.9);
 $("slow").onclick = () => say(cur()[0], 0.55);
 $("exPlay").onclick = () => say(cur()[3], 0.85);
 $("exSlow").onclick = () => say(cur()[3], 0.5);
+$("zhPlay").onclick = () => sayZh(cur()[2]);
 $("toListen").onclick = () => { LS.ti = topic; LS.ci = idx; setMode("listen"); lsStart(); };
 $("reveal").onclick = () => { revealed = true; $("meaning").hidden = false; $("reveal").hidden = true; $("pic").hidden = !EMO[cur()[0]]; };
 $("prev").onclick = () => { idx = (idx - 1 + D[topic].cards.length) % D[topic].cards.length; render(true); };
@@ -2250,17 +2259,37 @@ function showSpk(text){
   let el = $("spk");
   if(!el){
     el = document.createElement("div"); el.id = "spk"; el.className = "speaking"; el.setAttribute("role","status");
-    el.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp-lbl">正在朗读</span><span class="sp-word"></span><button type="button" id="spkSlow">🐢 慢速再听</button><button type="button" id="spkHelp">听不到？</button>';
+    el.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp-lbl">正在朗读</span><span class="sp-word"></span><button type="button" id="spkSlow">🐢 慢速再听</button><button type="button" id="spkHelp">听不到？</button><div class="sp-sub" hidden><div class="sp-en"></div><div class="sp-zh"></div></div>';
     document.body.appendChild(el);
     el.querySelector("#spkSlow").onclick = () => { const l = AUD.last; if(l) playClip(l.text, l.v, .5).then(ok => { if(!ok) sayTTS(l.text, .5); }); };
     el.querySelector("#spkHelp").onclick = () => { hideSpk(); const h = $("help"); h.open = true; ($("faqSound") || h).scrollIntoView({block:"center"}); };
   }
   const quizzing = opts.mode === "games" || opts.mode === "test";   /* never show the answer while it is being tested */
   el.querySelector(".sp-word").textContent = quizzing ? "🔊 …" : String(text).trim();
+  /* 华文字幕: show the full sentence and its Chinese under the bar (never during games and tests) */
+  const sub = quizzing ? null : subtitleFor(text), sb = el.querySelector(".sp-sub");
+  sb.hidden = !sub;
+  if(sub){ sb.querySelector(".sp-en").textContent = sub.en; sb.querySelector(".sp-zh").textContent = sub.zh; sb.querySelector(".sp-zh").hidden = !sub.zh; }
+  el.classList.toggle("has-sub", !!sub);
   el.classList.remove("done"); el.querySelector(".sp-lbl").textContent = "正在朗读";
   el.querySelector("#spkSlow").hidden = !findClip(String(text), (AUD.last || {}).v || "L", .5);
   el.hidden = false;
   clearTimeout(spkT); spkT = setTimeout(hideSpk, 7000);
+}
+let SUBS = null;
+function subtitleFor(text){
+  const k = String(text || "").replace(/…/g, "").trim();
+  if(!SUBS){
+    SUBS = new Map();
+    const put = (en, zh) => { en = String(en || "").replace(/…/g, "").trim(); if(en && zh && !SUBS.has(en)) SUBS.set(en, String(zh)); };
+    D.forEach(t => t.cards.forEach(c => { put(c[0], c[2]); put(c[3], c[4]); if(typeof zhClean === "function"){ SUBS.set("zh|" + zhClean(c[2]), c[0]); if(c[4]) SUBS.set("zh|" + zhClean(c[4]), c[3]); } }));
+    DLG.forEach(d => d.lines.forEach(l => { put(l.en, l.zh); if(l.sg) put(l.sg, l.zh); if(typeof zhClean === "function") SUBS.set("zh|" + zhClean(l.zh), l.en); (l.wrong || []).forEach(w => put(w[0], "")); }));
+  }
+  if(SUBS.has("zh|" + k)) return {en: SUBS.get("zh|" + k), zh: k};       /* Chinese is playing: show the English too */
+  const zh = SUBS.get(k);
+  if(zh === undefined) return k.length > 14 ? {en: k, zh: ""} : null;    /* long text without a translation: still show it in full */
+  if(!zh && k.length <= 14) return null;
+  return {en: k, zh};
 }
 function hideSpk(){ const el = $("spk"); if(el) el.hidden = true; }
 /* after a recording ends, keep the bar 3 s so the learner can tap "slow replay" */
@@ -2724,6 +2753,12 @@ function lsStart(){
   LS.on = true; LS.run++; $("lsMsg").textContent = ""; lsWakeOn(); lsShow(); lsLoop(LS.run);
 }
 function lsStop(){ if(!LS.on) return; LS.on = false; LS.run++; hush(); lsWakeOff(); if($("lsPlay")) lsShow(); }
+async function sayZh(text){
+  const t = zhClean(text); if(!t) return;
+  audioCtx();
+  const ok = await playClip(t, "Z", .9);
+  if(!ok) await zhTTS(t);
+}
 /* 👆 tap mode: play just the part the learner taps */
 async function lsTap(step){
   lsStop(); audioCtx();
@@ -2986,7 +3021,7 @@ const SPK_I = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.
 function bubHTML(d, i, enter){
   const l = d.lines[i], me = l.s === "me";
   return `<div class="bub ${me ? "me" : "them"}${enter ? " enter" : ""}" data-li="${i}"><span class="av" aria-hidden="true">${me ? "🙂" : d.av}</span>
-    <div class="bt"><span class="who">${me ? "你" : d.who}</span><button class="b-en" type="button" data-li="${i}">${SPK_I}<span>${esc(l.en)}</span></button><span class="b-zh">${esc(l.zh)}</span>${l.sg ? `<span class="b-sg">🇸🇬 本地说法 · 标准说法：${esc(l.sg)}</span>` : ""}</div></div>`;
+    <div class="bt"><span class="who">${me ? "你" : d.who}</span><button class="b-en" type="button" data-li="${i}">${SPK_I}<span>${esc(l.en)}</span></button><button class="b-zh" type="button" data-zi="${i}" aria-label="听中文">${esc(l.zh)} <i aria-hidden="true">🔊</i></button>${l.sg ? `<span class="b-sg">🇸🇬 本地说法 · 标准说法：${esc(l.sg)}</span>` : ""}</div></div>`;
 }
 function renderDlgList(){
   $("dlgList").innerHTML = DLG.map((d, i) => { const st = groupStat(d.id); return `<button class="topic" type="button" data-di="${i}" aria-pressed="${i === dlgIdx}">${d.e} ${d.zh}<small>${st.c[3]}/${st.n}</small></button>`; }).join("");
@@ -3001,7 +3036,7 @@ function renderTalk(){
   $("tvPlay").setAttribute("aria-selected", talkView === "play");
   if(talkView === "listen"){
     $("talkBody").innerHTML = `<div class="t-ctrl"><button class="btn btn-play" type="button" id="tPlayAll">▶ 播放整段对话</button>
-      <div class="opts" style="flex-direction:row;gap:18px;flex-wrap:wrap"><label><input type="checkbox" id="tSlow"${opts.tSlow ? " checked" : ""}> 慢速</label><label><input type="checkbox" id="tZh"${opts.tZh === false ? "" : " checked"}> 显示中文</label></div></div>
+      <div class="opts" style="flex-direction:row;gap:18px;flex-wrap:wrap"><label><input type="checkbox" id="tSlow"${opts.tSlow ? " checked" : ""}> 慢速</label><label><input type="checkbox" id="tZh"${opts.tZh === false ? "" : " checked"}> 显示中文</label><label><input type="checkbox" id="tZhSay"${opts.tZhSay ? " checked" : ""}> 每句后读中文</label></div></div>
       <div class="chat${opts.tZh === false ? " nozh" : ""}" id="chat">${d.lines.map((_, i) => bubHTML(d, i)).join("")}</div>
       <p class="hint">👆 点任何一句，可以单独再听一次。听熟了，就点上面的“🎭 ② 你来说”。</p>
       <button class="btn btn-slow" type="button" id="tGoPlay" style="justify-content:center;font-family:var(--f-zh)">🎭 我准备好了，换我来说 ›</button>`;
@@ -3027,6 +3062,7 @@ async function playAll(){
     if(b){ b.classList.add("playing"); b.scrollIntoView({block:"nearest", behavior:"smooth"}); }
     await talkSay(d.lines[i].en, d.lines[i].s, opts.tSlow ? .6 : .88);
     if(run !== talkRun) return;
+    if(opts.tZhSay){ await wait(300); if(run !== talkRun) return; await sayZh(d.lines[i].zh); if(run !== talkRun) return; }
     await wait(350);
   }
   btn.dataset.on = ""; stopTalk();
@@ -3096,6 +3132,7 @@ $("tvListen").onclick = () => { talkView = "listen"; renderTalk(); };
 $("tvPlay").onclick = () => { talkView = "play"; renderTalk(); };
 $("talkBody").addEventListener("change", e => {
   if(e.target.id === "tSlow"){ opts.tSlow = e.target.checked; save(); }
+  if(e.target.id === "tZhSay"){ opts.tZhSay = e.target.checked; save(); }
   if(e.target.id === "tZh"){ opts.tZh = e.target.checked; save(); $("chat").classList.toggle("nozh", !e.target.checked); }
   if(e.target.id === "tHard"){ opts.tHard = e.target.checked; save(); }
 });
@@ -3111,6 +3148,8 @@ $("talkBody").addEventListener("click", e => {
   const o = e.target.closest(".r-opt"); if(o && RP && !o.disabled){ pickReply(+o.dataset.k, o); return; }
   const be = e.target.closest(".b-en");
   if(be){ stopTalk(); const l = d.lines[+be.dataset.li]; talkSay(l.en, l.s, opts.tSlow ? .6 : .85); }
+  const bz = e.target.closest(".b-zh");
+  if(bz){ stopTalk(); sayZh(d.lines[+bz.dataset.zi].zh); }
 });
 
 /* ================= 🎮 games ================= */
