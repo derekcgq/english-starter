@@ -64,6 +64,30 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
 .ex-en{font-size:1.05rem}
 .kara-w{border-radius:6px;padding:0 3px;margin:0 -3px;transition:background-color .12s,color .12s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .kara{display:inline}
+.to-listen{width:100%}
+.ls-card{display:flex;flex-direction:column;gap:12px;padding:18px 18px 20px}
+.ls-meta{display:flex;justify-content:space-between;gap:8px;font:600 .85rem var(--f-zh);color:var(--muted)}
+.ls-track{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.ls-track i{display:block;height:100%;width:0;background:var(--jade);transition:width .4s}
+.ls-row{position:relative;border:1.5px solid transparent;border-radius:16px;padding:12px 12px 12px 14px;transition:background-color .2s,border-color .2s;display:flex;flex-direction:column;gap:4px}
+.ls-row.now{background:var(--jade-soft);border-color:var(--jade)}
+.ls-tag{font:700 .72rem var(--f-zh);color:var(--muted);letter-spacing:.05em}
+.ls-row.now .ls-tag{color:var(--jade)}
+.ls-pic{font-size:2.6rem;line-height:1}.ls-pic:empty{display:none}
+.ls-word{font:700 2rem/1.2 var(--f-en);color:var(--ink);overflow-wrap:anywhere}.ls-word.sent{font-size:1.45rem}
+.ls-ipa{font:400 .95rem var(--f-mono, monospace);color:var(--muted)}
+.ls-zh{font:700 1.35rem var(--f-zh);color:var(--ink)}
+.ls-ex{font:500 1.1rem var(--f-en);color:var(--ink)}.ls-exzh{font:400 .95rem var(--f-zh);color:var(--muted)}
+.ls-ctrl{display:grid;grid-template-columns:64px 1fr 64px;gap:10px}
+.ls-main{min-height:60px;font-size:1.15rem}.ls-main.playing{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.ls-skip{min-height:60px;font-size:1.3rem;padding:0}
+.ls-msg{margin:0;min-height:1.2em;text-align:center;font:600 .95rem var(--f-zh);color:var(--jade)}
+.ls-opt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.92rem}
+.ls-opt > span{min-width:4.5em;color:var(--muted)}
+.seg{display:inline-flex;gap:4px;background:var(--line);padding:3px;border-radius:12px;flex-wrap:wrap}
+.seg button{border:none;background:transparent;color:var(--muted);min-height:40px;padding:6px 12px;border-radius:9px;font:600 .9rem var(--f-zh);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--jade);box-shadow:0 1px 4px -2px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){.ls-track i,.ls-row{transition:none}}
+
 .num-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .num-opt{min-height:68px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:700 1.45rem var(--f-en);cursor:pointer;font-variant-numeric:tabular-nums}
 .num-opt.right{background:var(--jade);border-color:var(--jade);color:#fff}
@@ -140,7 +164,8 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
 .legend .lt2::before{background:var(--gold-soft)}
 .legend .ls::before{border-style:dashed}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile.on{transform:none}}
-.modes{grid-template-columns:repeat(6,1fr)!important}
+.modes{grid-template-columns:repeat(7,1fr)!important}
+@media (max-width:360px){.mode{font-size:.8rem!important}}
 .mode{font-size:.9rem!important;padding:8px 2px!important;line-height:1.25}
 .mode i{display:block;font-style:normal;font-size:1.1rem}
 .lvl{padding:2px 10px;border-radius:999px;font-size:.8rem}
@@ -658,6 +683,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <div class="modes" role="tablist" aria-label="学习模式">
     <button class="mode" id="modeWords" type="button" role="tab" aria-selected="true"><i>📇</i>单词</button>
+    <button class="mode" id="modeListen" type="button" role="tab" aria-selected="false"><i>🎧</i>听力</button>
     <button class="mode" id="modePhonics" type="button" role="tab" aria-selected="false"><i>🔤</i>拼读</button>
     <button class="mode" id="modeTalk" type="button" role="tab" aria-selected="false"><i>🗣️</i>对话</button>
     <button class="mode" id="modeGames" type="button" role="tab" aria-selected="false"><i>🎮</i>游戏</button>
@@ -704,6 +730,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button class="btn btn-ghost" id="next" type="button">下一个 ▶</button>
   </div>
   <p class="hint">👈👉 也可以用手指在卡片上左右滑动，换上一个 / 下一个。</p>
+  <button class="btn btn-ghost to-listen" id="toListen" type="button">🎧 不想一个个按？自动播放这个主题</button>
 
   <div class="opts">
     <label><input type="checkbox" id="optAuto"> 翻卡自动朗读</label>
@@ -720,6 +747,31 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button class="btn btn-play" id="lessonQuiz" type="button" style="justify-content:center;font-family:var(--f-zh)">🎯 测这一课</button>
   </div>
 
+  <div id="listenMode" class="stack" hidden>
+    <div class="panel ls-intro"><h3>🎧 听力模式 · 不用动手</h3><p class="desc">按 ▶ 后自动一个接一个读：<b>先读英文</b>（第二遍慢速）→ <b>再读中文意思</b> → <b>再读例句</b>。坐车、做饭、走路时都可以听。</p></div>
+    <div class="rail"><p class="hint">👉 选一个主题（可以左右滑动）：</p><nav class="topics" id="lsTopics" aria-label="听力主题"></nav></div>
+    <div class="card ls-card" aria-live="polite">
+      <div class="ls-meta"><span id="lsTopicName"></span><span id="lsPos"></span></div>
+      <div class="ls-track"><i id="lsBar"></i></div>
+      <div class="ls-row" data-step="en"><span class="ls-tag">英文</span><div class="ls-pic" id="lsPic" aria-hidden="true"></div><div class="ls-word" id="lsWord"></div><div class="ls-ipa" id="lsIpa"></div></div>
+      <div class="ls-row" data-step="zh"><span class="ls-tag">中文</span><div class="ls-zh" id="lsZh"></div></div>
+      <div class="ls-row" data-step="ex" id="lsExRow"><span class="ls-tag">例句</span><div class="ls-ex" id="lsEx"></div><div class="ls-exzh" id="lsExZh"></div></div>
+    </div>
+    <div class="ls-ctrl">
+      <button class="btn btn-ghost ls-skip" type="button" id="lsPrev" aria-label="上一个">⏮</button>
+      <button class="btn btn-play ls-main" type="button" id="lsPlay">▶ 开始播放</button>
+      <button class="btn btn-ghost ls-skip" type="button" id="lsNext" aria-label="下一个">⏭</button>
+    </div>
+    <p class="ls-msg" id="lsMsg" aria-live="polite"></p>
+    <div class="panel ls-set">
+      <div class="ls-opt"><span>每个词读</span><div class="seg"><button type="button" data-lsrep="1" aria-pressed="false">1 遍</button><button type="button" data-lsrep="2" aria-pressed="true">2 遍（第二遍慢）</button></div></div>
+      <div class="ls-opt"><span>停顿</span><div class="seg"><button type="button" data-lsgap="0" aria-pressed="false">短</button><button type="button" data-lsgap="1" aria-pressed="true">中</button><button type="button" data-lsgap="2" aria-pressed="false">长</button></div></div>
+      <div class="opts"><label><input type="checkbox" id="lsZhOn" checked> 读中文意思</label>
+      <label><input type="checkbox" id="lsExOn" checked> 读例句</label>
+      <label><input type="checkbox" id="lsChain" checked> 一个主题听完，自动接下一个</label></div>
+    </div>
+    <p class="hint">💡 播放时屏幕会保持亮着。如果手机锁屏，声音会停；打开手机再按 ▶ 就能接着听。想全部慢速，可以打开上面的 🐢 全部慢速。</p>
+  </div>
   <div id="talkMode" class="stack" hidden>
     <div class="rail"><p class="hint">👉 选一个生活场景。先“👂 听对话”，再“🎭 你来说”。可以左右滑动。</p><nav class="topics" id="dlgList" aria-label="对话场景"></nav></div>
     <div class="scene" id="scene"></div>
@@ -1499,6 +1551,59 @@ const NEW_DLG = [
   ]}
 ];
 DLG.push(...NEW_DLG);
+/* ---------- Stage 6: American casual English ---------- */
+const NEW_US = [
+ {id:"slang", zh:"美式口语词", en:"American casual words", stage:6, cards:[
+  ["gonna","/ˈɡʌnə/","要（= going to）","I'm gonna grab a coffee.","我要去买杯咖啡。","gonna 就是 going to。美国人说得快，going to 就连成 gonna。说可以，正式写信不要写。"],
+  ["wanna","/ˈwɑːnə/","想要（= want to）","Do you wanna come with us?","你想跟我们一起去吗？","wanna = want to。"],
+  ["gotta","/ˈɡɑːɾə/","必须（= have got to）","I gotta go now.","我得走了。","中间的 t 读得像轻轻的 d：GA-da。"],
+  ["lemme","/ˈlemi/","让我（= let me）","Lemme see.","让我看看。"],
+  ["gimme","/ˈɡɪmi/","给我（= give me）","Gimme a second.","给我一秒钟。","对朋友说可以；对客人、老板说 Give me a moment, please 比较礼貌。"],
+  ["dunno","/dəˈnoʊ/","不知道（= don't know）","I dunno where he is.","我不知道他在哪里。"],
+  ["kinda","/ˈkaɪndə/","有点（= kind of）","I'm kinda tired.","我有点累。"],
+  ["awesome","/ˈɑːsəm/","太棒了","That's awesome!","太棒了！"],
+  ["cool","/kuːl/","好的、很酷","Cool, see you at six.","好，六点见。","cool 不只是“凉”。美国人常用 cool 表示“好、没问题”。"],
+  ["yeah","/jeə/","是啊","Yeah, sure.","是啊，当然。"],
+  ["nope","/noʊp/","不（= no）","Nope, not yet.","不，还没有。"],
+  ["guys","/ɡaɪz/","大家、你们","Hey guys, lunch is here!","大家，午饭到了！","you guys = 你们，男女都可以用。"],
+  ["bucks","/bʌks/","块钱（= dollars）","It's ten bucks.","十块钱。"],
+  ["hang out","/ˌhæŋ ˈaʊt/","一起玩、出去走走","Wanna hang out this weekend?","这个周末想出去玩吗？"],
+  ["grab","/ɡræb/","（随便）去买、去吃","Let's grab lunch.","我们去吃午饭吧。"],
+  ["chill","/tʃɪl/","放松","Let's just chill at home.","我们就在家放松一下吧。"],
+  ["my bad","/maɪ ˈbæd/","我的错","My bad, I forgot.","我的错，我忘了。"],
+  ["no worries","/ˌnoʊ ˈwɜːriz/","没关系","No worries, take your time.","没关系，慢慢来。"],
+  ["for real","/fər ˈrɪəl/","真的吗、真的","For real? That's so cheap!","真的吗？好便宜！"],
+  ["what's up","/wʌts ˈʌp/","怎么样、你好","Hey, what's up?","嘿，最近怎么样？","回答 Not much（没什么）就可以。"]
+ ]},
+ {id:"us-t", zh:"美式发音：软 t", en:"American 'soft t'", stage:6, cards:[
+  ["water","/ˈwɑːɾər/","水","Can I have some water?","可以给我一点水吗？","美国人把两个元音中间的 t 读得像轻轻的 d：WA-der。"],
+  ["better","/ˈbeɾər/","更好","I feel better today.","我今天感觉好多了。","听起来像 BE-der。"],
+  ["city","/ˈsɪɾi/","城市","Singapore is a clean city.","新加坡是一个干净的城市。","听起来像 SI-dee。"],
+  ["party","/ˈpɑːrɾi/","派对","Are you coming to the party?","你会来派对吗？","r 后面的 t 也会变软：PAR-dee。"],
+  ["little","/ˈlɪɾəl/","一点、小","Just a little, please.","只要一点点，谢谢。","听起来像 LI-dle。"],
+  ["bottle","/ˈbɑːɾəl/","瓶子","A bottle of water, please.","请给我一瓶水。"],
+  ["computer","/kəmˈpjuːɾər/","电脑","My computer is very slow.","我的电脑很慢。"],
+  ["a lot of","/ə ˈlɑːɾ əv/","很多","There are a lot of people here.","这里有很多人。","三个词连成一个：a-LA-da。"],
+  ["get it","/ˈɡeɾ ɪt/","明白、懂了","Do you get it?","你明白了吗？","两个词连起来：GE-dit。"],
+  ["what about","/ˌwʌɾ əˈbaʊt/","…怎么样","What about tomorrow?","明天怎么样？","连起来像 wha-da-BOUT。"]
+ ]},
+ {id:"s-casual", zh:"美式日常口语", en:"Everyday American speech", stage:6, sent:true, keys:["gonna","Wanna","gotta","Lemme","dunno","Gimme","bad","worries","Sounds","Catch","going"],
+  intro:"美国人说话很快，会把词连在一起：<b>going to → gonna</b>，<b>want to → wanna</b>，<b>let me → lemme</b>。<br>先学会<b>听懂</b>，自己说的时候慢慢说标准的也完全没问题。", cards:[
+  ["How's it going?","","最近怎么样？","","","回答 Good, you? 就可以了。"],
+  ["I'm gonna grab a coffee.","","我要去买杯咖啡。"],
+  ["Wanna hang out later?","","等一下想出去玩吗？"],
+  ["Sorry, I gotta go.","","不好意思，我得走了。"],
+  ["Lemme check.","","让我查一下。"],
+  ["I dunno, maybe tomorrow.","","我不知道，也许明天吧。"],
+  ["Gimme a sec.","","等我一下。","","","sec = second（秒）。意思是“等我一下”。"],
+  ["My bad!","","我的错！"],
+  ["No worries!","","没关系！"],
+  ["Sounds good!","","好啊！","","","同意别人的安排时最常用，比 OK 更自然。"],
+  ["Catch you later!","","待会儿见！"],
+  ["That's so cool!","","太酷了！"]
+ ]}
+];
+D.push(...NEW_US);
 
 const CLINIC = [
  {t:"th 和 s",ipa:"/θ/ /s/",m:["th","s"],p:"th：舌尖伸到上下牙之间吹气。s：牙齿合上，舌头藏在里面。中文没有 th，所以常把 think 读成 sink。",pairs:[["think","sink"],["thick","sick"],["mouth","mouse"]]},
@@ -1531,7 +1636,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-4ee15100.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-ea05a6b8.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -1594,7 +1699,7 @@ async function playClip(text, v, rate){
   });
 }
 /* follow-along: the word being spoken lights up in the sentence on screen (only sentences shown for reading, never quiz answers) */
-const KARA_SEL = "#word, #exEn, .bub .b-en > span";
+const KARA_SEL = "#word, #exEn, .bub .b-en > span, #lsWord, #lsEx";
 const KARA = {els:[], chips:[], raf:0};
 const normT = t => String(t).replace(/…/g, "").replace(/\s+/g, " ").trim();
 function karaStart(text, on, ctx, t0){
@@ -1663,7 +1768,7 @@ function sayTTS(text, rate){
 function knownCount(t){ return groupStat(D[t].id).c[3]; }
 function renderTopics(){
   $("topics").innerHTML = D.map((t,i)=>
-    `<button class="topic" type="button" data-i="${i}" aria-pressed="${i===topic}">${t.stage === 2 ? "🇸🇬 " : t.stage === 3 ? "💬 " : t.stage === 5 ? "💼 " : ""}${t.zh}<small>${knownCount(i)}/${t.cards.length}</small></button>`).join("");
+    `<button class="topic" type="button" data-i="${i}" aria-pressed="${i===topic}">${t.stage === 2 ? "🇸🇬 " : t.stage === 3 ? "💬 " : t.stage === 5 ? "💼 " : t.stage === 6 ? "🇺🇸 " : ""}${t.zh}<small>${knownCount(i)}/${t.cards.length}</small></button>`).join("");
 }
 $("topics").addEventListener("click", e => {
   const b = e.target.closest(".topic"); if(!b) return;
@@ -1709,6 +1814,7 @@ $("play").onclick = () => say(cur()[0], 0.9);
 $("slow").onclick = () => say(cur()[0], 0.55);
 $("exPlay").onclick = () => say(cur()[3], 0.85);
 $("exSlow").onclick = () => say(cur()[3], 0.5);
+$("toListen").onclick = () => { LS.ti = topic; LS.ci = idx; setMode("listen"); lsStart(); };
 $("reveal").onclick = () => { revealed = true; $("meaning").hidden = false; $("reveal").hidden = true; $("pic").hidden = !EMO[cur()[0]]; };
 $("prev").onclick = () => { idx = (idx - 1 + D[topic].cards.length) % D[topic].cards.length; render(true); };
 $("next").onclick = () => { idx = (idx + 1) % D[topic].cards.length; render(true); };
@@ -1914,6 +2020,11 @@ Object.assign(EMO, {   /* stage 5: work & life */
  "apply for leave":"📝","bank account":"🏦","ATM":"🏧","PIN":"🔢","send money home":"💸","deduction":"➖","receipt":"🧾",
  "room":"🛏️","rent":"🏠","landlord":"🧓","deposit":"💳","contract":"📃","aircon":"❄️","broken":"🔧","leaking":"💧","repair":"🛠️",
  "electricity bill":"💡","key":"🔑","laundry":"🧺","quiet":"🤫","dormitory":"🏢","move in":"📦"
+});
+Object.assign(EMO, {   /* stage 6: American casual English */
+ "gonna":"➡️","wanna":"🙋","gotta":"🏃","lemme":"🔍","gimme":"🤲","dunno":"🤷","kinda":"🤏","awesome":"🤩","cool":"😎","yeah":"👍","nope":"🙅",
+ "guys":"👋","bucks":"💲","hang out":"🎳","grab":"🥡","chill":"🧘","my bad":"🙇","no worries":"😌","for real":"😲","what's up":"🙌",
+ "water":"🚰","better":"📈","city":"🏙️","party":"🥳","little":"🐣","bottle":"🍾","computer":"💻","a lot of":"📚","get it":"🧠","what about":"🤔"
 });
 function picHTML(p, cls){
   if(!p) return "";
@@ -2510,10 +2621,120 @@ $("pYes").onclick = () => { M = {}; LOG = {}; saveM(); renderProgress(); };
 $("lessonQuiz").onclick = () => { const L = PH[lesson]; quizGroup(L.letters ? "initial" : L.clinic ? "pair" : "spell", L.id); };
 
 /* ---------- modes ---------- */
-const MODES = {words:["wordMode","modeWords"], phonics:["phonicsMode","modePhonics"], talk:["talkMode","modeTalk"], games:["gamesMode","modeGames"], test:["testMode","modeTest"], progress:["progressMode","modeProgress"]};
+/* ================= 🎧 listening mode: hands-free English → 中文 → example ================= */
+const LS = {on:false, run:0, ti:-1, ci:0, wake:null};
+if(!opts.ls) opts.ls = {rep:2, zh:true, ex:true, gap:1, chain:true};
+const zhClean = t => String(t || "").replace(/[（(][^）)]*[）)]/g, "").replace(/…/g, "").trim();
+const lsTopics = () => D.map((t, i) => ({t, i})).filter(x => x.t.cards && x.t.cards.length);
+function lsTopicName(t){ return (t.stage === 2 ? "🇸🇬 " : t.stage === 3 ? "💬 " : t.stage === 5 ? "💼 " : t.stage === 6 ? "🇺🇸 " : "") + t.zh; }
+function renderListen(){
+  if(LS.ti < 0 || !D[LS.ti]) LS.ti = typeof topic === "number" && D[topic] ? topic : 0;
+  $("lsTopics").innerHTML = lsTopics().map(({t, i}) => `<button class="topic${i === LS.ti ? " on" : ""}" type="button" data-lt="${i}" aria-pressed="${i === LS.ti}">${esc(lsTopicName(t))} <small>${t.cards.length}</small></button>`).join("");
+  const on = $("lsTopics").querySelector(".on"); if(on) on.scrollIntoView({block:"nearest", inline:"center"});
+  const o = opts.ls;
+  document.querySelectorAll("#listenMode [data-lsrep]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lsrep === o.rep));
+  document.querySelectorAll("#listenMode [data-lsgap]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lsgap === o.gap));
+  $("lsZhOn").checked = o.zh; $("lsExOn").checked = o.ex; $("lsChain").checked = o.chain;
+  lsShow();
+}
+function lsShow(step){
+  const t = D[LS.ti], c = t.cards[LS.ci];
+  $("lsPos").textContent = `${LS.ci + 1} / ${t.cards.length}`;
+  $("lsTopicName").textContent = lsTopicName(t);
+  $("lsPic").innerHTML = EMO[c[0]] ? picHTML(EMO[c[0]], "") : "";
+  $("lsWord").textContent = c[0]; $("lsWord").classList.toggle("sent", !!t.sent);
+  $("lsIpa").textContent = c[1] || ""; $("lsIpa").hidden = !c[1];
+  $("lsZh").textContent = c[2];
+  $("lsEx").textContent = c[3] || ""; $("lsExZh").textContent = c[4] || "";
+  $("lsExRow").hidden = !c[3];
+  document.querySelectorAll("#listenMode .ls-row").forEach(r => r.classList.toggle("now", r.dataset.step === step));
+  $("lsBar").style.width = ((LS.ci + (step ? .5 : 0)) / t.cards.length * 100) + "%";
+  $("lsPlay").innerHTML = LS.on ? "⏸ 暂停" : (LS.ci || step ? "▶ 继续播放" : "▶ 开始播放");
+  $("lsPlay").classList.toggle("playing", LS.on);
+}
+const lsLive = run => run === LS.run && LS.on;
+const lsWait = (ms, run) => new Promise(r => setTimeout(r, ms)).then(() => lsLive(run));
+function zhTTS(text){
+  return new Promise(res => {
+    try {
+      const s = window.speechSynthesis; if(!s) return res();
+      const u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = .95;
+      const v = s.getVoices().find(v => /^zh(-|_)?(CN|Hans)?/i.test(v.lang)); if(v) u.voice = v;
+      const t = setTimeout(res, 1500 + text.length * 350);
+      u.onend = u.onerror = () => { clearTimeout(t); res(); }; s.speak(u);
+    } catch(e){ res(); }
+  });
+}
+async function lsSay(text, v, rate, run){
+  if(!lsLive(run) || !text) return lsLive(run);
+  const ok = await playClip(text, v, rate);
+  if(!ok && lsLive(run)){
+    if(v === "Z") await zhTTS(text);
+    else { sayTTS(text, rate); await new Promise(r => setTimeout(r, 700 + text.length * 70)); }
+  }
+  return lsLive(run);
+}
+async function lsLoop(run){
+  const G1 = [450, 700, 1100][opts.ls.gap] || 700;
+  while(lsLive(run)){
+    const t = D[LS.ti], c = t.cards[LS.ci], o = opts.ls;
+    prefetch(t.id); prefetch("zh-" + t.id);
+    lsShow("en");
+    if(!await lsSay(c[0], "L", .9, run)) return;
+    if(!await lsWait(G1, run)) return;
+    if(o.rep === 2){ if(!await lsSay(c[0], "L", .5, run)) return; if(!await lsWait(G1, run)) return; }
+    if(o.zh){ lsShow("zh"); if(!await lsSay(zhClean(c[2]), "Z", .9, run)) return; if(!await lsWait(G1, run)) return; }
+    if(o.ex && c[3]){
+      lsShow("ex"); if(!await lsSay(c[3], "L", .85, run)) return;
+      if(o.zh && c[4]){ if(!await lsWait(G1 * .7, run)) return; if(!await lsSay(zhClean(c[4]), "Z", .9, run)) return; }
+    }
+    opts.lsHeard = (opts.lsHeard || 0) + 1; save();
+    if(!await lsWait(G1 * 1.8, run)) return;
+    if(LS.ci + 1 < t.cards.length) LS.ci++;
+    else {
+      const list = lsTopics(), k = list.findIndex(x => x.i === LS.ti);
+      if(!o.chain || k + 1 >= list.length){ LS.ci = 0; lsStop(); lsShow(); $("lsMsg").textContent = "✅ 这个主题听完了！可以再听一遍，或选下一个主题。"; return; }
+      LS.ti = list[k + 1].i; LS.ci = 0; renderListen();
+      $("lsMsg").textContent = `➡️ 接着听：${lsTopicName(D[LS.ti])}`;
+      if(!await lsWait(1200, run)) return;
+    }
+  }
+}
+async function lsWakeOn(){ try { if(navigator.wakeLock && !LS.wake) { LS.wake = await navigator.wakeLock.request("screen"); LS.wake.addEventListener("release", () => { LS.wake = null; }); } } catch(e){} }
+function lsWakeOff(){ try { if(LS.wake) LS.wake.release(); } catch(e){} LS.wake = null; }
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && LS.on) lsWakeOn(); });
+function lsStart(){
+  audioCtx();                     /* unlock sound inside the tap (iPhone) */
+  try { if(window.speechSynthesis) window.speechSynthesis.getVoices(); } catch(e){}
+  LS.on = true; LS.run++; $("lsMsg").textContent = ""; lsWakeOn(); lsShow(); lsLoop(LS.run);
+}
+function lsStop(){ if(!LS.on) return; LS.on = false; LS.run++; hush(); lsWakeOff(); if($("lsPlay")) lsShow(); }
+function lsJump(d){
+  const was = LS.on; lsStop();
+  const n = D[LS.ti].cards.length; LS.ci = (LS.ci + d + n) % n; lsShow();
+  if(was) lsStart();
+}
+document.addEventListener("click", e => {
+  const t = e.target; if(!t.closest || !t.closest("#listenMode")) return;
+  if(t.closest("#lsPlay")) return LS.on ? lsStop() : lsStart();
+  if(t.closest("#lsPrev")) return lsJump(-1);
+  if(t.closest("#lsNext")) return lsJump(1);
+  const tp = t.closest("[data-lt]"); if(tp){ lsStop(); LS.ti = +tp.dataset.lt; LS.ci = 0; $("lsMsg").textContent = ""; renderListen(); return; }
+  const r = t.closest("[data-lsrep]"); if(r){ opts.ls.rep = +r.dataset.lsrep; save(); renderListen(); return; }
+  const g = t.closest("[data-lsgap]"); if(g){ opts.ls.gap = +g.dataset.lsgap; save(); renderListen(); return; }
+});
+document.addEventListener("change", e => {
+  const id = e.target && e.target.id;
+  if(id === "lsZhOn"){ opts.ls.zh = e.target.checked; save(); }
+  else if(id === "lsExOn"){ opts.ls.ex = e.target.checked; save(); }
+  else if(id === "lsChain"){ opts.ls.chain = e.target.checked; save(); }
+});
+
+const MODES = {words:["wordMode","modeWords"], listen:["listenMode","modeListen"], phonics:["phonicsMode","modePhonics"], talk:["talkMode","modeTalk"], games:["gamesMode","modeGames"], test:["testMode","modeTest"], progress:["progressMode","modeProgress"]};
 function setMode(m){
   if(!MODES[m]) m = "words";
   Object.entries(MODES).forEach(([k, [pane, tab]]) => { $(pane).hidden = k !== m; $(tab).setAttribute("aria-selected", k === m); });
+  if(typeof lsStop === "function") lsStop();
   opts.mode = m; save(); blendRun++; hush();
   if(typeof stopTalk === "function") stopTalk();
   if(m === "talk") renderTalk();
@@ -2521,6 +2742,7 @@ function setMode(m){
   if(m === "games") renderGameHub();
   if(m === "test" && (!Q || Q.done)){ Q = null; renderTestHome(); showTest("home"); }
   if(m === "progress") renderProgress();
+  if(m === "listen") renderListen();
   if(m === "words") render(false);
   setTimeout(applyPulses, 50);
   maybeTour(m);
@@ -2534,6 +2756,7 @@ const STAGES = [
   {zh:"简单句型", d:"把词组成句子：I want… / Can I…? / Where is…?", units: D.filter(t => t.stage === 3).map(t => ({g:t.id, zh:t.zh, w:1}))},
   {zh:"情景对话", d:"两个人的对话，你来演其中一个人。", units: DLG.map((d, i) => ({g:d.id, zh:d.zh, t:i, st:d.stage})).filter(u => !u.st)},
   {zh:"工作与生活", d:"刚来新加坡工作：上班、安全、工资、租房，还有听不懂时怎么办。", units:[...D.filter(t => t.stage === 5).map(t => ({g:t.id, zh:t.zh, w:1})), ...DLG.map((d, i) => ({g:d.id, zh:d.zh, t:i, st:d.stage})).filter(u => u.st === 5)]},
+  {zh:"美式口语", d:"听懂美国人日常怎么说：gonna、wanna、软 t 的读法，还有常用口语。", units: D.filter(t => t.stage === 6).map(t => ({g:t.id, zh:t.zh, w:1}))},
   {zh:"听懂日常", d:"听懂正常速度的标准英语：广播、店员、电话。", soon:["地铁和巴士广播","店员和服务员说的话","电话和语音留言","看懂告示和标志","常听到的本地说法（听懂就好）"]}
 ];
 const unitPct = g => { const s = groupStat(g); return s.n ? s.sum / (s.n * 3) : 0; };
@@ -2896,7 +3119,7 @@ function renderGameHub(){
   $("gameHub").innerHTML = `
     <p class="hint">👉 选一个游戏。每个游戏练不同的本领，答对答错都会记进“进度”。</p>
     <div class="panel"><p class="sub" style="margin:0">麻将和抢答用哪些词？</p>
-      <div class="chips" id="gScope">${[{id:"learned", zh:`⭐ 我学过的（${learned}）`}, ...scopeTopics().map(t => ({id:t.id, zh:(t.stage === 2 ? "🇸🇬 " : t.stage === 5 ? "💼 " : "") + t.zh}))]
+      <div class="chips" id="gScope">${[{id:"learned", zh:`⭐ 我学过的（${learned}）`}, ...scopeTopics().map(t => ({id:t.id, zh:(t.stage === 2 ? "🇸🇬 " : t.stage === 5 ? "💼 " : t.stage === 6 ? "🇺🇸 " : "") + t.zh}))]
         .map(c => `<button class="topic" type="button" data-scope="${c.id}" aria-pressed="${c.id === gScope}">${c.zh}</button>`).join("")}</div>
       ${gScope === "learned" && learned < 10 ? `<p class="desc">你学过的词还不多，游戏会先用最基础的词。</p>` : ""}</div>
     <div class="g-cards">
