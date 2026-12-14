@@ -1636,7 +1636,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-173e625a.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-7d60cd97.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -2624,7 +2624,7 @@ $("lessonQuiz").onclick = () => { const L = PH[lesson]; quizGroup(L.letters ? "i
 /* ================= 🎧 listening mode: hands-free English → 中文 → example ================= */
 const LS = {on:false, run:0, ti:-1, ci:0, wake:null};
 if(!opts.ls) opts.ls = {rep:2, zh:true, ex:true, gap:1, chain:true};
-const zhClean = t => String(t || "").replace(/[（(][^）)]*[）)]/g, "").replace(/…/g, "").trim();
+const zhClean = t => String(t || "").replace(/[（(][^）)]*[）)]/g, "").replace(/…/g, "").replace(/\s*[；;／/]\s*/g, "，").trim();
 const lsTopics = () => D.map((t, i) => ({t, i})).filter(x => x.t.cards && x.t.cards.length);
 function lsTopicName(t){ return (t.stage === 2 ? "🇸🇬 " : t.stage === 3 ? "💬 " : t.stage === 5 ? "💼 " : t.stage === 6 ? "🇺🇸 " : "") + t.zh; }
 function renderListen(){
