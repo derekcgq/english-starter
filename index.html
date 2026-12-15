@@ -72,6 +72,17 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
 .ls-row{position:relative;border:1.5px solid transparent;border-radius:16px;padding:12px 12px 12px 14px;transition:background-color .2s,border-color .2s;display:flex;flex-direction:column;gap:4px}
 .ls-tl{display:none}.ls-tapmode .ls-tl{display:inline;font:700 1rem var(--f-zh)}
 .ls-tapmode .ls-ctrl{grid-template-columns:1fr 1fr}
+.px-introbtn{margin-top:8px}
+.px-zhbtn{margin-top:6px;align-self:flex-start}
+.px-big{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:6px 0}
+.px-letter{font:700 3.2rem/1 var(--f-en);color:var(--ink)}.px-letter.px-sm{font:700 1.5rem var(--f-zh)}
+.px-ipa{font:400 1.1rem var(--f-mono, monospace);color:var(--muted)}
+.px-tiles .tile{cursor:default}
+.px-row{border:1.5px solid transparent;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;transition:background-color .2s,border-color .2s}
+.px-row.now{background:var(--jade-soft);border-color:var(--jade)}.px-row.now .ls-tag{color:var(--jade)}
+.px-word{font:600 1.5rem var(--f-en);color:var(--ink);display:flex;align-items:center;gap:8px}
+.px-zh{font:500 1.05rem/1.55 var(--f-zh);color:var(--ink)}
+.px-pairs{display:flex;flex-wrap:wrap;gap:8px}.px-pair{font:600 1.1rem var(--f-en);padding:6px 10px;border-radius:10px;background:var(--line)}.px-pair.on{background:var(--gold);color:var(--ink)}
 .ls-modebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 .92rem var(--f-zh);color:var(--muted)}
 .ls-modebar .seg button{min-height:44px;padding:8px 14px;font-size:.95rem}
 .ls-row{cursor:pointer}
@@ -757,8 +768,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <div id="phonicsMode" class="stack" hidden>
     <div class="rail"><p class="hint">👉 拼读课请按顺序学：① → ⑥。可以左右滑动。</p><nav class="topics" id="lessons" aria-label="拼读课"></nav></div>
+    <div class="ls-modebar"><span>播放方式</span><div class="seg"><button type="button" data-pxmode="auto" aria-pressed="false">▶ 自动播放</button><button type="button" data-pxmode="tap" aria-pressed="true">👆 点着听</button></div></div>
     <div class="intro" id="lessonIntro"></div>
     <div class="mouthbox" id="mouthBox" aria-live="polite"><p class="m-empty">👄 点“字母音”、嘴型图或字母块，这里会显示嘴巴应该怎么动。</p></div>
+    <div id="pxPlayer" class="stack" hidden>
+      <div class="card ls-card" aria-live="polite">
+        <div class="ls-meta"><span id="pxLesson"></span><span id="pxPos"></span></div>
+        <div class="ls-track"><i id="pxBar"></i></div>
+        <div id="pxCard"></div>
+      </div>
+      <div class="ls-ctrl">
+        <button class="btn btn-ghost ls-skip" type="button" id="pxPrev" aria-label="上一个">⏮</button>
+        <button class="btn btn-play ls-main" type="button" id="pxPlay">▶ 开始播放</button>
+        <button class="btn btn-ghost ls-skip" type="button" id="pxNext" aria-label="下一个">⏭</button>
+      </div>
+      <p class="ls-msg" id="pxMsg" aria-live="polite"></p>
+      <div class="panel ls-set"><div class="opts"><label><input type="checkbox" id="pxZhOn" checked> 读中文讲解（每一课开头也会讲解）</label>
+        <label><input type="checkbox" id="pxChain" checked> 一课听完，自动接下一课</label></div></div>
+    </div>
     <div id="lessonBody"></div>
     <button class="btn btn-play" id="lessonQuiz" type="button" style="justify-content:center;font-family:var(--f-zh)">🎯 测这一课</button>
   </div>
@@ -1654,7 +1681,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-7b6f99ac.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-7ef9d85d.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -1925,19 +1952,19 @@ function renderLessons(){
   $("lessons").innerHTML = PH.map((l,i)=>`<button class="topic" type="button" data-i="${i}" aria-pressed="${i===lesson}">${l.zh}</button>`).join("");
   const L = PH[lesson];
   prefetch(L.id);
-  $("lessonIntro").innerHTML = `<h3>${L.title}</h3><p>${L.intro}</p>`;
+  $("lessonIntro").innerHTML = `<h3>${L.title}</h3><p>${L.intro}</p><button class="mini mini-l px-introbtn" id="pxIntroSay" type="button">🔊 听中文说明</button>`;
   if(L.letters){
-    $("lessonBody").innerHTML = '<p class="hint" style="margin-bottom:10px">👆 点绿色“字母音”或嘴巴图，听这个字母的声音；点下面的单词，听例词。</p><div class="letters">' + L.letters.map(l => `
+    $("lessonBody").innerHTML = '<p class="hint" style="margin-bottom:10px">👆 点绿色“字母音”或嘴巴图，听这个字母的声音；点下面的单词，听例词。</p><div class="letters">' + L.letters.map((l, li) => `
       <div class="lt"><div class="lt-big"><span>${l[0].toUpperCase()}${l[0]}</span><button class="lt-m" type="button" data-m="${l[0]}" data-say="${l[1]}" data-rate=".7" aria-label="看 ${l[0]} 的嘴型">${mouthHTML(l[0], true)}</button></div><div class="lt-ipa">${l[2]}</div>
       <div class="lt-btns"><button class="chip chip-name" type="button" data-say="${l[0].toUpperCase()}" data-rate=".8">字母名</button>
       <button class="chip chip-sound" type="button" data-say="${l[1]}" data-rate=".7" data-m="${l[0]}">字母音</button></div>
       <button class="kw" type="button" data-say="${l[3]}" data-rate=".8">${PLAY}<span>${picHTML(EMO[l[3]], "opt-pic")}<b>${l[3][0]}</b>${l[3].slice(1)} <em>${l[4]}</em></span></button>
-      ${l[5] ? `<div class="lt-tip">${l[5]}</div>` : ""}</div>`).join("") + '</div>';
+      ${l[5] ? `<div class="lt-tip">${l[5]}</div>` : ""}<button class="mini mini-l px-zhbtn" type="button" data-pxzh="${li}">🔊 中文讲解</button></div>`).join("") + '</div>';
   } else if(L.clinic){
     $("lessonBody").innerHTML = '<p class="hint" style="margin-bottom:10px">👆 点嘴巴图看嘴型、听例词；点下面的词对比着听。</p><div class="clinic">' + CLINIC.map((d, di) => `
       <div class="drill" data-di="${di}"><h3>${d.t} <code>${d.ipa}</code></h3>
       <div class="vs">${d.m.map((k, j) => `<button class="vs-m" type="button" data-m="${k}" data-say="${d.pairs[0][j]}" data-rate=".8" aria-label="看 ${k} 的嘴型，听 ${d.pairs[0][j]}">${mouthHTML(k)}<span>${SOUNDS[k].ipa}</span></button>`).join('<span class="vs-x">对比</span>')}</div>
-      <p>${d.p}</p>
+      <p>${d.p}</p><button class="mini mini-l px-zhbtn" type="button" data-pxzh="${di}">🔊 听中文讲解</button>
       <div class="pairs">${d.pairs.map(pr => pr.map((w, j) => `<button class="pair" type="button" data-say="${w}" data-rate=".75" data-m="${d.m[j]}">${picHTML(EMO[w], "opt-pic")}${w}</button>`).join('<span class="vs-x" style="align-self:center">/</span>')).join('<span style="flex-basis:100%;height:0"></span>')}</div>
       <button class="btn btn-slow btn-sm" type="button" data-drill="${di}" style="justify-content:center">🎯 练这一组</button></div>`).join("") + '</div>';
   } else {
@@ -1949,10 +1976,11 @@ function renderLessons(){
           <div class="tiles">${tiles.map((t,ti)=>`<button class="tile${t.vowel?" v":""}${t.team?" team":""}${t.silent?" silent":""}" type="button" data-t="${ti}" aria-label="${t.silent? t.g+'，不发音' : '读 '+t.g}">${t.g}</button>`).join("")}</div>
           <div class="bl-row"><span style="font-size:2rem;line-height:1">${picHTML(EMO[word], "")}</span><span style="font:600 1.3rem var(--f-en)">${word}</span><span class="bl-zh">${w[1]}</span></div>
           <div class="bl-row"><button class="btn btn-play btn-sm" type="button" data-blend="${wi}">${PLAY}连起来读</button>
-          <button class="btn btn-slow btn-sm" type="button" data-say="${word}" data-rate=".8">整个词</button></div>
+          <button class="btn btn-slow btn-sm" type="button" data-say="${word}" data-rate=".8">整个词</button><button class="mini mini-l px-zhbtn" type="button" data-pxzh="${wi}">🔊 中文</button></div>
           ${cmp}</div>`;
       }).join("") + '</div></div>';
   }
+  if(typeof renderPx === "function") renderPx();
 }
 let blendRun = 0;
 async function blend(wi, card){
@@ -1973,7 +2001,7 @@ async function blend(wi, card){
   await sayP(word, .9);
   els.forEach(e=>e.classList.remove("on"));
 }
-$("lessons").addEventListener("click", e => { const b = e.target.closest(".topic"); if(!b) return; lesson = +b.dataset.i; blendRun++; renderLessons(); });
+$("lessons").addEventListener("click", e => { const b = e.target.closest(".topic"); if(!b) return; if(typeof pxStop === "function") pxStop(); PX.ii = 0; lesson = +b.dataset.i; blendRun++; renderLessons(); });
 $("lessonBody").addEventListener("click", e => {
   const dr = e.target.closest("[data-drill]");
   if(dr){ const di = +dr.dataset.drill, its = ITEMS.filter(i => i.kind === "pair" && i.drill === di); setMode("test"); startQuiz(shuffle([...its, ...its]).map(item => ({item, type:"pair"}))); return; }
@@ -2803,11 +2831,125 @@ document.addEventListener("change", e => {
   else if(id === "lsChain"){ opts.ls.chain = e.target.checked; save(); }
 });
 
+/* ================= 拼读：自动播放 / 点着听，带中文讲解 ================= */
+const PX = {on:false, run:0, li:0, ii:0};
+if(!opts.px) opts.px = {mode:"tap", zh:true, chain:true};
+const IPA_SAY = {"/k/":"k 的音", "/ks/":"k、s 的音", "/æ/":"短的 a 音", "/eɪ/":"字母 A 的名字音", "/iː/":"长长的 ee 音", "/uː/":"长长的 oo 音", "/w/":"w 的音", "/θ/":"th 的音", "/s/":"s 的音"};
+const stripTags = h => String(h || "").replace(/<[^>]+>/g, "").replace(/\s*(\/[^\/\s，。]{1,5}\/)\s*/g, (m, k) => IPA_SAY[k] ? " " + IPA_SAY[k] + " " : " ").replace(/\s+/g, " ").replace(/ ([，。])/g, "$1").trim();
+/* the Chinese explanation for one item of a lesson */
+function pxItems(L){
+  if(L.letters) return L.letters.map(l => ({kind:"letter", l}));
+  if(L.clinic) return CLINIC.map((d, di) => ({kind:"pair", d, di}));
+  return L.words.map((w, wi) => ({kind:"word", w, wi}));
+}
+function pxZh(L, it){
+  if(it.kind === "letter"){
+    const l = it.l, m = SOUNDS[l[0]] ? stripTags(SOUNDS[l[0]].zh) : "";
+    const t5 = l[5] ? stripTags(l[5]) : "", tip = t5 && !m.includes(t5) && m.slice(0, 4) !== t5.slice(0, 4) ? t5 + "。" : "";
+    return `${l[3]}，${l[4]}。${m}${tip}`.replace(/。。/g, "。");
+  }
+  if(it.kind === "pair") return stripTags(it.d.p);
+  const w = it.w;
+  if(L.id === "magic") return `${w[1]}。去掉最后的 e，就变成 ${w[2]}。`;
+  return w[2] ? `${w[1]}。${stripTags(w[2])}。` : `${w[1]}。`;
+}
+const pxIntroZh = L => `${L.title.replace(/：/, "，")}。${stripTags(L.intro)}`;
+function pxCard(L, it, step){
+  let html = "";
+  if(it.kind === "letter"){
+    const l = it.l;
+    html = `<div class="px-big"><span class="px-letter">${l[0].toUpperCase()}${l[0]}</span><span class="px-ipa">${l[2]}</span></div>
+      <div class="px-row${step === "en" ? " now" : ""}" data-pxs="en"><span class="ls-tag">英文</span><div class="px-word">${picHTML(EMO[l[3]], "opt-pic")}<span><b>${l[3][0]}</b>${l[3].slice(1)}</span></div></div>`;
+  } else if(it.kind === "pair"){
+    const d = it.d;
+    html = `<div class="px-big"><span class="px-letter px-sm">${d.t}</span><span class="px-ipa">${d.ipa}</span></div>
+      <div class="px-row${step === "en" ? " now" : ""}" data-pxs="en"><span class="ls-tag">英文</span><div class="px-pairs">${d.pairs.map((p, k) => `<span class="px-pair" data-pk="${k}">${p[0]} / ${p[1]}</span>`).join("")}</div></div>`;
+  } else {
+    const tiles = parseTiles(it.w[0]), word = wordOf(it.w[0]);
+    html = `<div class="px-big"><div class="tiles px-tiles">${tiles.map((t, ti) => `<span class="tile${t.vowel ? " v" : ""}${t.team ? " team" : ""}${t.silent ? " silent" : ""}" data-t="${ti}">${t.g}</span>`).join("")}</div></div>
+      <div class="px-row${step === "en" ? " now" : ""}" data-pxs="en"><span class="ls-tag">英文</span><div class="px-word">${picHTML(EMO[word], "opt-pic")} ${word}</div></div>`;
+  }
+  html += `<div class="px-row${step === "zh" ? " now" : ""}" data-pxs="zh"><span class="ls-tag">中文讲解</span><div class="px-zh">${esc(pxZh(L, it))}</div></div>`;
+  return html;
+}
+function renderPx(step){
+  const L = PH[PX.li = lesson], items = pxItems(L), it = items[Math.min(PX.ii, items.length - 1)];
+  const auto = opts.px.mode === "auto";
+  document.querySelectorAll("#phonicsMode [data-pxmode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pxmode === opts.px.mode));
+  $("pxPlayer").hidden = !auto; $("lessonBody").hidden = auto; $("lessonQuiz").hidden = auto;
+  $("pxZhOn").checked = opts.px.zh; $("pxChain").checked = opts.px.chain;
+  if(!auto) return;
+  $("pxPos").textContent = `${PX.ii + 1} / ${items.length}`;
+  $("pxLesson").textContent = L.zh;
+  $("pxBar").style.width = ((PX.ii + (step ? .5 : 0)) / items.length * 100) + "%";
+  $("pxCard").innerHTML = pxCard(L, it, step);
+  $("pxPlay").innerHTML = PX.on ? "⏸ 暂停" : (PX.ii || step ? "▶ 继续播放" : "▶ 开始播放");
+  $("pxPlay").classList.toggle("playing", PX.on);
+}
+const pxLive = run => run === PX.run && PX.on;
+const pxWait = (ms, run) => new Promise(r => setTimeout(r, ms)).then(() => pxLive(run));
+async function pxSay(text, rate, run){ if(!pxLive(run)) return false; await sayP(text, rate); return pxLive(run); }
+async function pxZhSay(text, run){ if(!pxLive(run)) return false; await sayZh(text); return pxLive(run); }
+async function pxLoop(run, withIntro){
+  while(pxLive(run)){
+    const L = PH[lesson], items = pxItems(L), it = items[PX.ii];
+    prefetch(L.id); prefetch("zh-ph");
+    if(withIntro && PX.ii === 0 && opts.px.zh){ $("pxMsg").textContent = "📖 " + L.title; if(!await pxZhSay(pxIntroZh(L), run)) return; if(!await pxWait(700, run)) return; $("pxMsg").textContent = ""; }
+    withIntro = false;
+    renderPx("en");
+    if(it.kind === "letter"){
+      showMouth(it.l[0]);
+      for(let k = 0; k < 2; k++){ if(!await pxSay(it.l[1], .7, run)) return; if(!await pxWait(450, run)) return; }
+      if(!await pxSay(it.l[3], .8, run)) return; if(!await pxWait(600, run)) return;
+    } else if(it.kind === "pair"){
+      for(let k = 0; k < it.d.pairs.length; k++){
+        const p = it.d.pairs[k], el = document.querySelector(`#pxCard [data-pk="${k}"]`);
+        if(el) el.classList.add("on");
+        for(let j = 0; j < 2; j++){ showMouth(it.d.m[j]); if(!await pxSay(p[j], .75, run)) return; if(!await pxWait(450, run)) return; }
+        if(el) el.classList.remove("on");
+      }
+    } else {
+      const tiles = parseTiles(it.w[0]), word = wordOf(it.w[0]);
+      for(let t = 0; t < tiles.length; t++){
+        document.querySelectorAll("#pxCard .tile").forEach((e, k) => e.classList.toggle("on", k === t));
+        showMouth(mouthKey(tiles[t]));
+        if(tiles[t].silent){ if(!await pxWait(600, run)) return; continue; }
+        if(!await pxSay(tiles[t].sound, .7, run)) return; if(!await pxWait(250, run)) return;
+      }
+      document.querySelectorAll("#pxCard .tile").forEach(e => e.classList.add("on"));
+      if(!await pxSay(word, .45, run)) return; if(!await pxWait(350, run)) return;
+      if(!await pxSay(word, .9, run)) return; if(!await pxWait(600, run)) return;
+    }
+    if(opts.px.zh){ renderPx("zh"); if(!await pxZhSay(pxZh(L, it), run)) return; }
+    if(!await pxWait(1200, run)) return;
+    if(PX.ii + 1 < items.length) PX.ii++;
+    else if(opts.px.chain && lesson + 1 < PH.length){ lesson++; PX.ii = 0; renderLessons(); withIntro = true; }
+    else { PX.ii = 0; pxStop(); $("pxMsg").textContent = "✅ 这一课听完了！可以再听一遍，或点 👆 点着听 自己练。"; return; }
+  }
+}
+function pxStart(){ audioCtx(); PX.on = true; PX.run++; $("pxMsg").textContent = ""; try { if(navigator.wakeLock) navigator.wakeLock.request("screen").then(w => PX.wake = w).catch(() => {}); } catch(e){} renderPx(); pxLoop(PX.run, PX.ii === 0); }
+function pxStop(){ if(!PX.on) return; PX.on = false; PX.run++; hush(); try { if(PX.wake) PX.wake.release(); } catch(e){} PX.wake = null; if($("pxPlay")) renderPx(); }
+function pxJump(d){ const was = PX.on; pxStop(); const n = pxItems(PH[lesson]).length; PX.ii = (PX.ii + d + n) % n; renderPx(); if(was) pxStart(); }
+document.addEventListener("click", e => {
+  const t = e.target; if(!t.closest || !t.closest("#phonicsMode")) return;
+  const md = t.closest("[data-pxmode]"); if(md){ pxStop(); blendRun++; opts.px.mode = md.dataset.pxmode; save(); renderPx(); return; }
+  if(t.closest("#pxPlay")) return PX.on ? pxStop() : pxStart();
+  if(t.closest("#pxPrev")) return pxJump(-1);
+  if(t.closest("#pxNext")) return pxJump(1);
+  const zb = t.closest("[data-pxzh]"); if(zb){ pxStop(); blendRun++; hush(); const L = PH[lesson], it = pxItems(L)[+zb.dataset.pxzh]; sayZh(pxZh(L, it)); return; }
+  if(t.closest("#pxIntroSay")){ pxStop(); blendRun++; hush(); sayZh(pxIntroZh(PH[lesson])); return; }
+});
+document.addEventListener("change", e => {
+  if(e.target.id === "pxZhOn"){ opts.px.zh = e.target.checked; save(); }
+  if(e.target.id === "pxChain"){ opts.px.chain = e.target.checked; save(); }
+});
+
 const MODES = {words:["wordMode","modeWords"], listen:["listenMode","modeListen"], phonics:["phonicsMode","modePhonics"], talk:["talkMode","modeTalk"], games:["gamesMode","modeGames"], test:["testMode","modeTest"], progress:["progressMode","modeProgress"]};
 function setMode(m){
   if(!MODES[m]) m = "words";
   Object.entries(MODES).forEach(([k, [pane, tab]]) => { $(pane).hidden = k !== m; $(tab).setAttribute("aria-selected", k === m); });
   if(typeof lsStop === "function") lsStop();
+  if(typeof pxStop === "function") pxStop();
   opts.mode = m; save(); blendRun++; hush();
   if(typeof stopTalk === "function") stopTalk();
   if(m === "talk") renderTalk();
