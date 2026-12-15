@@ -2756,7 +2756,11 @@ const lsLive = run => run === LS.run && LS.on;
 const lsWait = (ms, run) => new Promise(r => setTimeout(r, ms)).then(() => lsLive(run));
 /* 中文声音: the phone's own Mandarin voice sounds more natural than our recordings, so use it when the phone has one */
 let ZHV = null;
+let ZH_BAD = false;
 const IS_WX = /MicroMessenger/i.test(navigator.userAgent);
+const IS_APPLE = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+/* WeChat on iPhone often hides the voice list, but speaking with lang zh-CN still uses the iPhone's Mandarin voice; if it stays silent the watchdog switches to recordings */
+const hasZh = () => !ZH_BAD && !!window.speechSynthesis && !!(ZHV || pickZhVoice() || IS_APPLE);
 try { if(IS_WX && !localStorage.getItem("esc-wx")){ $("wxTip").hidden = false; $("wxTipX").onclick = () => { $("wxTip").hidden = true; try { localStorage.setItem("esc-wx", "1"); } catch(e){} }; } } catch(e){}
 function pickZhVoice(){
   try {
@@ -2768,9 +2772,8 @@ function pickZhVoice(){
   return ZHV;
 }
 try { if(window.speechSynthesis){ pickZhVoice(); speechSynthesis.addEventListener("voiceschanged", () => { pickZhVoice(); if(typeof renderZhVoiceOpt === "function") renderZhVoiceOpt(); }); } } catch(e){}
-const useDeviceZh = () => !ZH_BAD && !IS_WX && (opts.zhVoice || "phone") === "phone" && !!(ZHV || pickZhVoice());
+const useDeviceZh = () => (opts.zhVoice || "phone") === "phone" && hasZh();
 /* resolves true if the phone voice spoke, false if it stayed silent (some Android phones list a voice that never speaks) */
-let ZH_BAD = false;
 function zhTTS(text, rate){
   return new Promise(res => {
     try {
@@ -2791,7 +2794,7 @@ function zhTTS(text, rate){
 }
 function unlockZh(){ try { if(useDeviceZh()){ const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e){} }
 function renderZhVoiceOpt(){
-  const has = !ZH_BAD && !IS_WX && !!(ZHV || pickZhVoice()), cur = opts.zhVoice || "phone";
+  const has = hasZh(), cur = opts.zhVoice || "phone";
   document.querySelectorAll("[data-zhv]").forEach(b => b.setAttribute("aria-pressed", (has ? cur : "rec") === b.dataset.zhv));
   document.querySelectorAll("[data-zhv=phone]").forEach(b => b.classList.toggle("off", !has));
   document.querySelectorAll(".zhv-note").forEach(n => n.textContent = has ? (cur === "phone" ? `正在用手机自带的中文声音${ZHV && ZHV.name ? "（" + ZHV.name + "）" : ""}。` : "正在用内置录音。") : (IS_WX ? "微信里会用内置录音（声音一样清楚）。" : ZH_BAD ? "手机自带的中文声音没有出声，已改用内置录音。" : "这台手机没有中文语音，会用内置录音。"));
@@ -2850,7 +2853,7 @@ async function sayZh(text){
   }
   audioCtx();
   const ok = await playClip(t, "Z", .9);
-  if(!ok && !ZH_BAD && !IS_WX) await zhTTS(t);
+  if(!ok && hasZh()) await zhTTS(t);
 }
 /* 👆 tap mode: play just the part the learner taps */
 async function lsTap(step){
@@ -2887,7 +2890,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-zhv]"); if(!b) return;
-  if(b.dataset.zhv === "phone" && !(ZHV || pickZhVoice())){
+  if(b.dataset.zhv === "phone" && !hasZh()){
     document.querySelectorAll(".zhv-note").forEach(n => n.textContent = IS_WX ? "微信里没有手机自带的中文声音，已用内置录音。想试手机声音：点右上角「…」→「在浏览器打开」。" : "这个浏览器没有中文语音，已用内置录音（声音一样清楚）。");
     opts.zhVoice = "rec"; save(); document.querySelectorAll("[data-zhv]").forEach(x => x.setAttribute("aria-pressed", x.dataset.zhv === "rec")); return;
   }
