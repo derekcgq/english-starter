@@ -83,6 +83,7 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
 .px-word{font:600 1.5rem var(--f-en);color:var(--ink);display:flex;align-items:center;gap:8px}
 .px-zh{font:500 1.05rem/1.55 var(--f-zh);color:var(--ink)}
 .px-pairs{display:flex;flex-wrap:wrap;gap:8px}.px-pair{font:600 1.1rem var(--f-en);padding:6px 10px;border-radius:10px;background:var(--line)}.px-pair.on{background:var(--gold);color:var(--ink)}
+.hint-sm{font-size:.82rem;color:var(--muted);flex-basis:100%}
 .ls-modebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 .92rem var(--f-zh);color:var(--muted)}
 .ls-modebar .seg button{min-height:44px;padding:8px 14px;font-size:.95rem}
 .ls-row{cursor:pointer}
@@ -783,7 +784,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <button class="btn btn-ghost ls-skip" type="button" id="pxNext" aria-label="下一个">⏭</button>
       </div>
       <p class="ls-msg" id="pxMsg" aria-live="polite"></p>
-      <div class="panel ls-set"><div class="opts"><label><input type="checkbox" id="pxZhOn" checked> 读中文讲解（每一课开头也会讲解）</label>
+      <div class="panel ls-set"><div class="ls-opt"><span>中文声音</span><div class="seg"><button type="button" data-zhv="phone" aria-pressed="true">📱 手机自带（更自然）</button><button type="button" data-zhv="rec" aria-pressed="false">🎙️ 内置录音</button></div><span class="zhv-note hint-sm"></span></div><div class="opts"><label><input type="checkbox" id="pxZhOn" checked> 读中文讲解（每一课开头也会讲解）</label>
         <label><input type="checkbox" id="pxChain" checked> 一课听完，自动接下一课</label></div></div>
     </div>
     <div id="lessonBody"></div>
@@ -809,6 +810,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <p class="ls-msg" id="lsMsg" aria-live="polite"></p>
     <div class="panel ls-set">
+      <div class="ls-opt"><span>中文声音</span><div class="seg"><button type="button" data-zhv="phone" aria-pressed="true">📱 手机自带（更自然）</button><button type="button" data-zhv="rec" aria-pressed="false">🎙️ 内置录音</button></div><span class="zhv-note hint-sm"></span></div>
       <div class="ls-opt ls-auto-only"><span>每个词读</span><div class="seg"><button type="button" data-lsrep="1" aria-pressed="false">1 遍</button><button type="button" data-lsrep="2" aria-pressed="true">2 遍（第二遍慢）</button></div></div>
       <div class="ls-opt ls-auto-only"><span>停顿</span><div class="seg"><button type="button" data-lsgap="0" aria-pressed="false">短</button><button type="button" data-lsgap="1" aria-pressed="true">中</button><button type="button" data-lsgap="2" aria-pressed="false">长</button></div></div>
       <div class="opts"><label><input type="checkbox" id="lsZhOn" checked> 读中文意思</label>
@@ -1681,7 +1683,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-7ef9d85d.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-21d1251f.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -2726,19 +2728,43 @@ function lsShow(step){
 }
 const lsLive = run => run === LS.run && LS.on;
 const lsWait = (ms, run) => new Promise(r => setTimeout(r, ms)).then(() => lsLive(run));
-function zhTTS(text){
+/* 中文声音: the phone's own Mandarin voice sounds more natural than our recordings, so use it when the phone has one */
+let ZHV = null;
+function pickZhVoice(){
+  try {
+    const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    const zh = vs.filter(v => /^(zh|cmn)([-_](CN|Hans|Hans[-_]CN))?$/i.test(v.lang) || /^zh[-_]CN/i.test(v.lang));
+    const rank = v => (/Tingting|Ting-Ting|Xiaoxiao|Yaoyao|Huihui|Lili|Meijia|普通话|Mandarin|Google/i.test(v.name) ? 0 : 1) + (/HK|TW|Cantonese|粤|Taiwan/i.test(v.lang + v.name) ? 5 : 0) + (v.localService ? 0 : .5);
+    ZHV = zh.sort((a, b) => rank(a) - rank(b))[0] || null;
+  } catch(e){ ZHV = null; }
+  return ZHV;
+}
+try { if(window.speechSynthesis){ pickZhVoice(); speechSynthesis.addEventListener("voiceschanged", () => { pickZhVoice(); if(typeof renderZhVoiceOpt === "function") renderZhVoiceOpt(); }); } } catch(e){}
+const useDeviceZh = () => (opts.zhVoice || "phone") === "phone" && !!(ZHV || pickZhVoice());
+function zhTTS(text, rate){
   return new Promise(res => {
     try {
       const s = window.speechSynthesis; if(!s) return res();
-      const u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = .95;
-      const v = s.getVoices().find(v => /^zh(-|_)?(CN|Hans)?/i.test(v.lang)); if(v) u.voice = v;
-      const t = setTimeout(res, 1500 + text.length * 350);
-      u.onend = u.onerror = () => { clearTimeout(t); res(); }; s.speak(u);
+      const v = ZHV || pickZhVoice();
+      const u = new SpeechSynthesisUtterance(text); u.lang = v ? v.lang : "zh-CN"; if(v) u.voice = v;
+      u.rate = effRate(rate || .9);
+      showSpk(text);
+      const t = setTimeout(done, 2500 + text.length * 450);
+      function done(){ clearTimeout(t); hideSpk(); res(); }
+      u.onend = u.onerror = done; s.speak(u);
     } catch(e){ res(); }
   });
 }
+function unlockZh(){ try { if(useDeviceZh()){ const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e){} }
+function renderZhVoiceOpt(){
+  const has = !!(ZHV || pickZhVoice()), cur = opts.zhVoice || "phone";
+  document.querySelectorAll("[data-zhv]").forEach(b => b.setAttribute("aria-pressed", (has ? cur : "rec") === b.dataset.zhv));
+  document.querySelectorAll("[data-zhv=phone]").forEach(b => b.disabled = !has);
+  document.querySelectorAll(".zhv-note").forEach(n => n.textContent = has ? (cur === "phone" ? `正在用手机自带的中文声音${ZHV && ZHV.name ? "（" + ZHV.name + "）" : ""}。` : "正在用内置录音。") : "这台手机没有中文语音，会用内置录音。");
+}
 async function lsSay(text, v, rate, run){
   if(!lsLive(run) || !text) return lsLive(run);
+  if(v === "Z"){ await sayZh(text); return lsLive(run); }
   const ok = await playClip(text, v, rate);
   if(!ok && lsLive(run)){
     if(v === "Z") await zhTTS(text);
@@ -2776,13 +2802,14 @@ async function lsWakeOn(){ try { if(navigator.wakeLock && !LS.wake) { LS.wake = 
 function lsWakeOff(){ try { if(LS.wake) LS.wake.release(); } catch(e){} LS.wake = null; }
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && LS.on) lsWakeOn(); });
 function lsStart(){
-  audioCtx();                     /* unlock sound inside the tap (iPhone) */
+  audioCtx(); unlockZh();                     /* unlock sound inside the tap (iPhone) */
   try { if(window.speechSynthesis) window.speechSynthesis.getVoices(); } catch(e){}
   LS.on = true; LS.run++; $("lsMsg").textContent = ""; lsWakeOn(); lsShow(); lsLoop(LS.run);
 }
 function lsStop(){ if(!LS.on) return; LS.on = false; LS.run++; hush(); lsWakeOff(); if($("lsPlay")) lsShow(); }
 async function sayZh(text){
   const t = zhClean(text); if(!t) return;
+  if(useDeviceZh()) return zhTTS(t, .9);
   audioCtx();
   const ok = await playClip(t, "Z", .9);
   if(!ok) await zhTTS(t);
@@ -2792,7 +2819,7 @@ async function lsTap(step){
   lsStop(); audioCtx();
   const c = D[LS.ti].cards[LS.ci], run = ++LS.run, now = Date.now();
   lsShow(step);
-  const play = async (t, v, r) => { if(run !== LS.run || !t) return; const ok = await playClip(t, v, r); if(!ok && run === LS.run){ if(v === "Z") await zhTTS(t); else sayTTS(t, r); } };
+  const play = async (t, v, r) => { if(run !== LS.run || !t) return; if(v === "Z") return sayZh(t); const ok = await playClip(t, v, r); if(!ok && run === LS.run){ if(v === "Z") await zhTTS(t); else sayTTS(t, r); } };
   if(step === "en"){
     const slow = LS.lastTap && LS.lastTap.step === "en" && LS.lastTap.ci === LS.ci && now - LS.lastTap.at < 5000 && !LS.lastTap.slow;
     LS.lastTap = {step, ci: LS.ci, at: now, slow};
@@ -2819,6 +2846,11 @@ document.addEventListener("click", e => {
   const tp = t.closest("[data-lt]"); if(tp){ lsStop(); LS.ti = +tp.dataset.lt; LS.ci = 0; $("lsMsg").textContent = ""; renderListen(); return; }
   const r = t.closest("[data-lsrep]"); if(r){ opts.ls.rep = +r.dataset.lsrep; save(); renderListen(); return; }
   const g = t.closest("[data-lsgap]"); if(g){ opts.ls.gap = +g.dataset.lsgap; save(); renderListen(); return; }
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-zhv]"); if(!b || b.disabled) return;
+  opts.zhVoice = b.dataset.zhv; save(); renderZhVoiceOpt(); hush(); unlockZh();
+  sayZh(D[0].cards[0][4] || D[0].cards[0][2]);
 });
 document.addEventListener("keydown", e => {
   const row = e.target && e.target.closest && e.target.closest("#listenMode .ls-row");
@@ -2927,7 +2959,7 @@ async function pxLoop(run, withIntro){
     else { PX.ii = 0; pxStop(); $("pxMsg").textContent = "✅ 这一课听完了！可以再听一遍，或点 👆 点着听 自己练。"; return; }
   }
 }
-function pxStart(){ audioCtx(); PX.on = true; PX.run++; $("pxMsg").textContent = ""; try { if(navigator.wakeLock) navigator.wakeLock.request("screen").then(w => PX.wake = w).catch(() => {}); } catch(e){} renderPx(); pxLoop(PX.run, PX.ii === 0); }
+function pxStart(){ audioCtx(); unlockZh(); PX.on = true; PX.run++; $("pxMsg").textContent = ""; try { if(navigator.wakeLock) navigator.wakeLock.request("screen").then(w => PX.wake = w).catch(() => {}); } catch(e){} renderPx(); pxLoop(PX.run, PX.ii === 0); }
 function pxStop(){ if(!PX.on) return; PX.on = false; PX.run++; hush(); try { if(PX.wake) PX.wake.release(); } catch(e){} PX.wake = null; if($("pxPlay")) renderPx(); }
 function pxJump(d){ const was = PX.on; pxStop(); const n = pxItems(PH[lesson]).length; PX.ii = (PX.ii + d + n) % n; renderPx(); if(was) pxStart(); }
 document.addEventListener("click", e => {
@@ -2958,6 +2990,7 @@ function setMode(m){
   if(m === "test" && (!Q || Q.done)){ Q = null; renderTestHome(); showTest("home"); }
   if(m === "progress") renderProgress();
   if(m === "listen") renderListen();
+  if(m === "listen" || m === "phonics") renderZhVoiceOpt();
   if(m === "words") render(false);
   setTimeout(applyPulses, 50);
   maybeTour(m);
