@@ -127,6 +127,8 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
 .ex-zh{font-family:var(--f-zh);color:var(--muted);font-size:.95rem}
 .mini{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:none;background:var(--jade-soft);color:var(--jade);cursor:pointer;display:grid;place-items:center}
 .mini svg{width:18px;height:18px;fill:currentColor}
+[data-zhv].off{opacity:.45}
+.wx-tip{background:var(--gold-soft);color:var(--ink);border-radius:12px;padding:10px 14px;margin:8px 0;font-family:var(--f-zh);font-size:.9rem;display:flex;gap:8px;align-items:flex-start}.wx-tip button{margin-left:auto;background:none;border:0;font-size:1.1rem;color:inherit}
 .tip{background:var(--gold-soft);color:var(--ink);border-radius:12px;padding:10px 14px;font-family:var(--f-zh);font-size:.92rem}
 .tip b{color:var(--gold)}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;position:sticky;bottom:0;z-index:5;
@@ -647,6 +649,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
   </header>
 
+  <div class="wx-tip" id="wxTip" hidden><span>💬 你正在微信里使用。没有声音时：① 调大音量、关掉静音；② 点右上角「…」→「在浏览器打开」。<br><small>注意：微信里和浏览器里的学习进度是分开保存的，最好一直用同一个。</small></span><button type="button" id="wxTipX" aria-label="关闭">✕</button></div>
   <details class="help" id="help">
     <summary>📖 使用说明（第一次用请点开看）</summary>
     <ol>
@@ -1717,6 +1720,7 @@ async function clipBuf(key, ctx){
 }
 function stopClip(){
   AUD.seq++;
+  try { if(AEL.el && !AEL.el.paused) AEL.el.pause(); } catch(e){}
   if(AUD.src){ try { AUD.src.onended = null; AUD.src.stop(); } catch(e){} AUD.src = null; }
   if(AUD.fin){ const f = AUD.fin; AUD.fin = null; f(); }
 }
@@ -1724,25 +1728,46 @@ function hush(){ stopClip(); try { if(window.speechSynthesis) window.speechSynth
 /* "全部慢速" makes every sound in the app slow */
 const effRate = r => (typeof opts !== "undefined" && opts.slowAll) ? Math.min(r || .9, .55) : r;
 /* resolves true once a recording has played (or was stopped); false if none could be played */
+/* WeChat / older Android browsers: if Web Audio can't decode or stays muted, play the same clip with a plain <audio> element */
+const AEL = {el:null, url:null};
+async function clipURL(key){
+  const [g, s, n] = AUD.idx[key]; const ab = await loadPack(g);
+  return URL.createObjectURL(new Blob([ab.slice(s, s + n)], {type:"audio/mpeg"}));
+}
+function playEl(key, text, my){
+  return new Promise(async res => {
+    let url; try { url = await clipURL(key); } catch(e){ hideSpk(); return res(false); }
+    if(my !== AUD.seq){ URL.revokeObjectURL(url); return res(true); }
+    const el = AEL.el || (AEL.el = new Audio()); el.setAttribute("playsinline", ""); el.preload = "auto";
+    if(AEL.url) URL.revokeObjectURL(AEL.url); AEL.url = url; el.src = url;
+    let done = false; const fin = ok => { if(done) return; done = true; el.onended = el.onerror = null; karaStop(); if(ok) spkDone(); else hideSpk(); res(ok); };
+    AUD.fin = () => { try { el.pause(); } catch(e){} fin(true); };
+    el.onended = () => { AUD.fin = null; fin(true); }; el.onerror = () => { AUD.fin = null; fin(false); };
+    try { await el.play(); karaStart(text, AUD.idx[key][3], {get currentTime(){ return el.currentTime; }}, 0); }
+    catch(e){ AUD.fin = null; fin(false); }
+  });
+}
+/* resolves true once a recording has played (or was stopped); false if none could be played */
 async function playClip(text, v, rate){
   rate = effRate(rate); AUD.last = {text, v};
   const ctx = audioCtx();            /* must run inside the tap, before any await, for iPhone */
-  if(!ctx) return false;
-  stopClip(); try { if(window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
+  stopClip(); try { if(AEL.el) AEL.el.pause(); } catch(e){} try { if(window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
   const my = AUD.seq;
   await loadIndex();
   const key = findClip(text, v, rate);
   if(!key) return false;
   if(my !== AUD.seq) return true;
   showSpk(text);
-  let buf; try { buf = await clipBuf(key, ctx); } catch(e){ hideSpk(); return false; }
+  if(!ctx || AUD.useEl) return playEl(key, text, my);
+  let buf; try { buf = await clipBuf(key, ctx); } catch(e){ AUD.useEl = true; return playEl(key, text, my); }
   if(my !== AUD.seq) return true;
   if(ctx.state !== "running"){ try { await Promise.race([ctx.resume(), wait(600)]); } catch(e){} }
+  if(ctx.state !== "running") return playEl(key, text, my);
   return new Promise(res => {
     const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
     AUD.src = src; AUD.fin = () => { karaStop(); spkDone(); res(true); };
     src.onended = () => { if(AUD.src === src){ AUD.src = null; const f = AUD.fin; AUD.fin = null; if(f) f(); } };
-    try { src.start(0); karaStart(text, AUD.idx[key][3], ctx, ctx.currentTime); } catch(e){ AUD.src = null; AUD.fin = null; karaStop(); hideSpk(); res(false); }
+    try { src.start(0); karaStart(text, AUD.idx[key][3], ctx, ctx.currentTime); } catch(e){ AUD.src = null; AUD.fin = null; karaStop(); playEl(key, text, my).then(res); }
   });
 }
 /* follow-along: the word being spoken lights up in the sentence on screen (only sentences shown for reading, never quiz answers) */
@@ -1788,6 +1813,7 @@ let unlocked = false;
 function unlock(){
   if(unlocked) return; unlocked = true;
   try { if(navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+  try { const a = new Audio("data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA/+M4wAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAkAAgICAgICAgICAgICAgICAgICAgKCgoKCgoKCgoKCgoKCgoKCgoKCgwMDAwMDAwMDAwMDAwMDAwMDAwMDg4ODg4ODg4ODg4ODg4ODg4ODg4P//////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCwAAAAAAAAAJAvfdF8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+MYxAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV/+MYxDsAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV/+MYxHYAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV/+MYxLEAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV/+MYxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"); a.setAttribute("playsinline", ""); const p = a.play(); if(p && p.catch) p.catch(() => {}); } catch(e){}   /* iPhone + WeChat: sound even with the silent switch on */
   const ctx = audioCtx();
   if(ctx){ try { const b = ctx.createBuffer(1, 1, 22050), s0 = ctx.createBufferSource(); s0.buffer = b; s0.connect(ctx.destination); s0.start(0); } catch(e){} }
   if(synth){ try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch(e){} if(!voice) pickVoice(); }
@@ -2730,6 +2756,8 @@ const lsLive = run => run === LS.run && LS.on;
 const lsWait = (ms, run) => new Promise(r => setTimeout(r, ms)).then(() => lsLive(run));
 /* 中文声音: the phone's own Mandarin voice sounds more natural than our recordings, so use it when the phone has one */
 let ZHV = null;
+const IS_WX = /MicroMessenger/i.test(navigator.userAgent);
+try { if(IS_WX && !localStorage.getItem("esc-wx")){ $("wxTip").hidden = false; $("wxTipX").onclick = () => { $("wxTip").hidden = true; try { localStorage.setItem("esc-wx", "1"); } catch(e){} }; } } catch(e){}
 function pickZhVoice(){
   try {
     const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
@@ -2740,27 +2768,33 @@ function pickZhVoice(){
   return ZHV;
 }
 try { if(window.speechSynthesis){ pickZhVoice(); speechSynthesis.addEventListener("voiceschanged", () => { pickZhVoice(); if(typeof renderZhVoiceOpt === "function") renderZhVoiceOpt(); }); } } catch(e){}
-const useDeviceZh = () => (opts.zhVoice || "phone") === "phone" && !!(ZHV || pickZhVoice());
+const useDeviceZh = () => !ZH_BAD && !IS_WX && (opts.zhVoice || "phone") === "phone" && !!(ZHV || pickZhVoice());
+/* resolves true if the phone voice spoke, false if it stayed silent (some Android phones list a voice that never speaks) */
+let ZH_BAD = false;
 function zhTTS(text, rate){
   return new Promise(res => {
     try {
-      const s = window.speechSynthesis; if(!s) return res();
+      const s = window.speechSynthesis; if(!s) return res(false);
       const v = ZHV || pickZhVoice();
       const u = new SpeechSynthesisUtterance(text); u.lang = v ? v.lang : "zh-CN"; if(v) u.voice = v;
       u.rate = effRate(rate || .9);
       showSpk(text);
-      const t = setTimeout(done, 2500 + text.length * 450);
-      function done(){ clearTimeout(t); hideSpk(); res(); }
-      u.onend = u.onerror = done; s.speak(u);
-    } catch(e){ res(); }
+      let started = false;
+      const t = setTimeout(() => done(true), 2500 + text.length * 450);
+      const w = setTimeout(() => { if(!started && !s.speaking){ try { s.cancel(); } catch(e){} done(false); } }, 2000);
+      function done(ok){ clearTimeout(t); clearTimeout(w); u.onstart = u.onend = u.onerror = null; hideSpk(); res(ok); }
+      u.onstart = () => { started = true; };
+      u.onend = () => done(true); u.onerror = () => done(started);
+      s.speak(u);
+    } catch(e){ res(false); }
   });
 }
 function unlockZh(){ try { if(useDeviceZh()){ const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e){} }
 function renderZhVoiceOpt(){
-  const has = !!(ZHV || pickZhVoice()), cur = opts.zhVoice || "phone";
+  const has = !ZH_BAD && !IS_WX && !!(ZHV || pickZhVoice()), cur = opts.zhVoice || "phone";
   document.querySelectorAll("[data-zhv]").forEach(b => b.setAttribute("aria-pressed", (has ? cur : "rec") === b.dataset.zhv));
-  document.querySelectorAll("[data-zhv=phone]").forEach(b => b.disabled = !has);
-  document.querySelectorAll(".zhv-note").forEach(n => n.textContent = has ? (cur === "phone" ? `正在用手机自带的中文声音${ZHV && ZHV.name ? "（" + ZHV.name + "）" : ""}。` : "正在用内置录音。") : "这台手机没有中文语音，会用内置录音。");
+  document.querySelectorAll("[data-zhv=phone]").forEach(b => b.classList.toggle("off", !has));
+  document.querySelectorAll(".zhv-note").forEach(n => n.textContent = has ? (cur === "phone" ? `正在用手机自带的中文声音${ZHV && ZHV.name ? "（" + ZHV.name + "）" : ""}。` : "正在用内置录音。") : (IS_WX ? "微信里会用内置录音（声音一样清楚）。" : ZH_BAD ? "手机自带的中文声音没有出声，已改用内置录音。" : "这台手机没有中文语音，会用内置录音。"));
 }
 async function lsSay(text, v, rate, run){
   if(!lsLive(run) || !text) return lsLive(run);
@@ -2809,10 +2843,14 @@ function lsStart(){
 function lsStop(){ if(!LS.on) return; LS.on = false; LS.run++; hush(); lsWakeOff(); if($("lsPlay")) lsShow(); }
 async function sayZh(text){
   const t = zhClean(text); if(!t) return;
-  if(useDeviceZh()) return zhTTS(t, .9);
+  if(useDeviceZh()){
+    audioCtx();
+    if(await zhTTS(t, .9)) return;
+    ZH_BAD = true; renderZhVoiceOpt();        /* the phone voice stayed silent: use the recordings from now on */
+  }
   audioCtx();
   const ok = await playClip(t, "Z", .9);
-  if(!ok) await zhTTS(t);
+  if(!ok && !ZH_BAD && !IS_WX) await zhTTS(t);
 }
 /* 👆 tap mode: play just the part the learner taps */
 async function lsTap(step){
@@ -2848,7 +2886,11 @@ document.addEventListener("click", e => {
   const g = t.closest("[data-lsgap]"); if(g){ opts.ls.gap = +g.dataset.lsgap; save(); renderListen(); return; }
 });
 document.addEventListener("click", e => {
-  const b = e.target.closest && e.target.closest("[data-zhv]"); if(!b || b.disabled) return;
+  const b = e.target.closest && e.target.closest("[data-zhv]"); if(!b) return;
+  if(b.dataset.zhv === "phone" && !(ZHV || pickZhVoice())){
+    document.querySelectorAll(".zhv-note").forEach(n => n.textContent = IS_WX ? "微信里没有手机自带的中文声音，已用内置录音。想试手机声音：点右上角「…」→「在浏览器打开」。" : "这个浏览器没有中文语音，已用内置录音（声音一样清楚）。");
+    opts.zhVoice = "rec"; save(); document.querySelectorAll("[data-zhv]").forEach(x => x.setAttribute("aria-pressed", x.dataset.zhv === "rec")); return;
+  }
   opts.zhVoice = b.dataset.zhv; save(); renderZhVoiceOpt(); hush(); unlockZh();
   sayZh(D[0].cards[0][4] || D[0].cards[0][2]);
 });
