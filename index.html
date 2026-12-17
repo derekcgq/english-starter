@@ -271,6 +271,8 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
 .m-seam{fill:none;stroke:var(--cav);stroke-width:2.2;stroke-linecap:round}
 .mouthbox{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:4;background:var(--surface);border:1px solid var(--line);border-radius:16px;
   padding:10px 12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 20px -14px rgba(0,0,0,.4);font-family:var(--f-zh);min-height:84px}
+#phonicsMode.px-auto .mouthbox{position:relative;top:auto}
+.px-how{margin-top:6px;font:400 .95rem/1.5 var(--f-zh);color:var(--muted)}.px-how span{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;background:var(--line);color:var(--ink);font-size:.8rem}
 .mouths{display:flex;align-items:center;gap:2px;flex:0 0 auto}
 .mouths .mouth{width:84px;animation:mpop .22s ease-out}
 .mouths .m-arrow{color:var(--muted);font-size:1rem}
@@ -668,7 +670,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <li><b>自我测试：</b>勾选“先隐藏中文”，先看英文猜意思，再点开看答案。</li>
       <li><b>易混音：</b>“拼读”里的第 6 课专门练说中文的人最容易混淆的音（th、r/l、v/w 等），左右对比嘴型，再点“练这一组”做小测验。</li>
     </ol>
-    <p class="help-faq"><b>这里教的是标准英语。</b>在新加坡你也会听到一些本地说法（Singlish）。标着 <b>🇸🇬 本地说法</b> 的地方，是帮你<b>听懂</b>别人说的话；自己说的时候，请用卡片上的标准说法，在哪里都听得懂。</p>
+    <p class="help-faq"><b>这里只教标准英语。</b>卡片上的说法在哪里都听得懂，请放心跟着说。</p>
     <p class="help-faq" style="color:var(--ink)"><b>🎮 游戏怎么玩？</b></p>
     <ol>
       <li><b>🀄 英语麻将：</b>第一次玩有<b>教学局</b>，跟着发光的牌点就会。牌分三行：英文、图片、中文。找出<b>同一个意思</b>的 3 张，点选它们，再点“组成一组”。凑齐 <b>3 组</b>就胡了！找不到就点“摸牌”拿新牌，或者点“💡 提示”。</li>
@@ -1031,9 +1033,9 @@ const D = [
   ["Can I sit here?","/kæn aɪ sɪt hɪər/","我可以坐这里吗？","Excuse me, can I sit here?","打扰一下，我可以坐这里吗？"],
   ["I want this one","/aɪ wɒnt ðɪs wʌn/","我要这个","I want this one, please.","我要这个，谢谢。","this 的 th：舌尖放在牙齿之间，喉咙振动。"],
   ["chicken rice","/ˈtʃɪkɪn raɪs/","鸡饭","One chicken rice, please.","请给我一份鸡饭。","rice 的 r 舌头不碰上颚，不然变成 lice（虱子）。"],
-  ["kopi","/ˈkoʊpi/","咖啡（本地说法）","One kopi, less sweet.","一杯咖啡，少糖。","kopi 和 teh 是新加坡咖啡店里的叫法，就是 coffee（咖啡）和 tea（奶茶）。要少糖，直接说 less sweet。"],
-  ["teh","/teɪ/","奶茶（本地说法）","Teh, no ice.","奶茶，不要冰。"],
-  ["less sweet","/les swiːt/","少糖","Kopi, less sweet, please.","咖啡少糖，谢谢。"],
+  ["coffee","/ˈkɔːfi/","咖啡","One coffee, less sweet.","一杯咖啡，少糖。","要少糖，就说 less sweet。"],
+  ["milk tea","/mɪlk tiː/","奶茶","Milk tea, no ice.","奶茶，不要冰。"],
+  ["less sweet","/les swiːt/","少糖","Coffee, less sweet, please.","咖啡少糖，谢谢。"],
   ["no ice","/noʊ aɪs/","不要冰","Milo, no ice.","美禄，不要冰。"],
   ["spicy","/ˈspaɪsi/","辣","Is it spicy?","辣吗？"],
   ["not spicy","/nɒt ˈspaɪsi/","不要辣","Not spicy, please.","请不要辣。"],
@@ -1071,7 +1073,7 @@ const D = [
   ["allergy","/ˈælərdʒi/","过敏","I have an allergy to penicillin.","我对盘尼西林过敏。","看病时一定要说出你对什么药过敏。"],
   ["medicine","/ˈmedɪsən/","药","Take this medicine after meals.","饭后吃这个药。"],
   ["three times a day","/θriː taɪmz ə deɪ/","一天三次","Take it three times a day.","一天吃三次。","three 的 th 要咬舌。"],
-  ["MC","/ˌem ˈsiː/","病假单","Can I have an MC?","可以给我病假单吗？","MC = medical certificate（病假单），新加坡人都说 MC。"],
+  ["MC","/ˌem ˈsiː/","病假单","Can I have an MC?","可以给我病假单吗？","MC 是 medical certificate（病假单）的简称。"],
   ["emergency","/ɪˈmɜːrdʒənsi/","紧急情况","Call 995! It's an emergency!","快打 995！紧急情况！","新加坡救护车和消防电话是 995，警察是 999。"]
  ]},
  {id:"mrt", zh:"地铁巴士", en:"MRT & bus", stage:2, cards:[
@@ -1093,7 +1095,7 @@ const D = [
   ["wake up","/weɪk ʌp/","起床","I wake up at six.","我六点起床。"],
   ["brush teeth","/brʌʃ tiːθ/","刷牙","I brush my teeth.","我刷牙。","teeth 结尾的 th 要咬舌吹气，不是 s。"],
   ["take a shower","/teɪk ə ˈʃaʊər/","洗澡","I take a shower every night.","我每天晚上洗澡。"],
-  ["eat breakfast","/iːt ˈbrekfəst/","吃早餐","I eat breakfast at the kopitiam.","我在咖啡店吃早餐。","kopitiam = 咖啡店，新加坡人吃早餐的地方。"],
+  ["eat breakfast","/iːt ˈbrekfəst/","吃早餐","I eat breakfast at the coffee shop.","我在咖啡店吃早餐。"],
   ["go to work","/ɡoʊ tə wɜːrk/","去上班","I go to work by MRT.","我坐地铁去上班。"],
   ["cook","/kʊk/","做饭","My wife cooks dinner.","我太太做晚饭。"],
   ["wash clothes","/wɒʃ kloʊðz/","洗衣服","I wash clothes on Sunday.","我星期天洗衣服。","clothes 中间的 th 很轻，可以读成 kloz。"],
@@ -1114,7 +1116,7 @@ const D = [
   ["umbrella","/ʌmˈbrelə/","雨伞","Don't forget your umbrella.","别忘了带伞。"],
   ["wet","/wet/","湿","My shoes are wet.","我的鞋子湿了。"],
   ["cold","/koʊld/","冷","The MRT is very cold.","地铁里很冷。"],
-  ["air-con","/ˈeər kɒn/","冷气","Please turn on the air-con.","请开冷气。","新加坡人说 air-con，就是空调。"],
+  ["air-con","/ˈeər kɒn/","冷气","Please turn on the air-con.","请开冷气。","air-con 是 air conditioner（空调）的简称。"],
   ["temperature","/ˈtemprətʃər/","温度","The temperature is 33 degrees.","温度是 33 度。"],
   ["haze","/heɪz/","烟霾","The haze is bad today. Wear a mask.","今天烟霾很严重，戴口罩吧。","有烟霾时看 PSI 指数，太高就少出门。"]
  ]},
@@ -1149,7 +1151,7 @@ const D = [
  {id:"s-want", zh:"我要 / 我喜欢", en:"I want / I like", stage:3, sent:true, keys:["want","like","likes","don't","Do"],
   intro:"<b>I want</b> + 东西：说你要什么（点餐、买东西都用得上）。<b>I like</b> + 东西：说你喜欢什么。<br>不要、不喜欢：<b>I don't want / I don't like</b>。she / he 后面：<b>likes / wants</b>（加 s）。", cards:[
   ["I want chicken rice.","","我要鸡饭。"],
-  ["I want a kopi, less sweet.","","我要一杯咖啡，少糖。"],
+  ["I want a coffee, less sweet.","","我要一杯咖啡，少糖。"],
   ["I like noodles.","","我喜欢吃面。"],
   ["I don't like spicy food.","","我不喜欢吃辣的。","","","don't = do not，读 dount，t 很轻。"],
   ["I want to go home.","","我想回家。","","","want to + 动作：想做什么。"],
@@ -1267,7 +1269,7 @@ const NEW_BASIC = [
   ["pants","/pænts/","长裤","These pants are too long.","这条裤子太长了。","美国说 pants，英国说 trousers，意思一样。"],
   ["shorts","/ʃɔːrts/","短裤","I wear shorts at home.","我在家穿短裤。"],
   ["dress","/dres/","连衣裙","What a beautiful dress!","好漂亮的裙子！"],
-  ["shoes","/ʃuːz/","鞋子","Please take off your shoes.","请脱鞋。","去新加坡人家里，进门要脱鞋。"],
+  ["shoes","/ʃuːz/","鞋子","Please take off your shoes.","请脱鞋。","去别人家里，进门要脱鞋。"],
   ["slippers","/ˈslɪpərz/","拖鞋","I wear slippers to the market.","我穿拖鞋去巴刹。"],
   ["jacket","/ˈdʒækɪt/","外套","Bring a jacket. The MRT is cold.","带件外套，地铁里很冷。"],
   ["socks","/sɑːks/","袜子","A pair of socks.","一双袜子。"],
@@ -1287,7 +1289,7 @@ const NEW_BASIC = [
   ["rubbish","/ˈrʌbɪʃ/","垃圾","Please throw the rubbish.","请倒垃圾。","新加坡说 rubbish，美国说 trash。"]]},
  {id:"adj", zh:"形容词", en:"Describing words", cards:[
   ["big","/bɪɡ/","大","A big bowl, please.","请给我大碗的。"],
-  ["small","/smɔːl/","小","A small cup of kopi.","一小杯咖啡。"],
+  ["small","/smɔːl/","小","A small cup of coffee.","一小杯咖啡。"],
   ["good","/ɡʊd/","好","The food is very good.","这里的东西很好吃。"],
   ["bad","/bæd/","坏；糟糕","The traffic is bad today.","今天交通很糟。"],
   ["happy","/ˈhæpi/","开心","I am very happy today.","我今天很开心。"],
@@ -1333,7 +1335,7 @@ const NEW_SG = [
  {id:"festival", zh:"节日假期", en:"Festivals & holidays", stage:2, cards:[
   ["holiday","/ˈhɑːlədeɪ/","假期","Tomorrow is a public holiday.","明天是公共假期。"],
   ["Chinese New Year","/ˌtʃaɪniːz nuː ˈjɪr/","农历新年","Happy Chinese New Year!","新年快乐！"],
-  ["red packet","/red ˈpækɪt/","红包","Here is a red packet for you.","这是给你的红包。","新加坡人也叫 ang bao。"],
+  ["red packet","/red ˈpækɪt/","红包","Here is a red packet for you.","这是给你的红包。"],
   ["Hari Raya","/ˈhɑːri ˈraɪə/","开斋节","Happy Hari Raya!","开斋节快乐！"],
   ["Deepavali","/ˌdiːpəˈvɑːli/","屠妖节","Happy Deepavali!","屠妖节快乐！"],
   ["Christmas","/ˈkrɪsməs/","圣诞节","Merry Christmas!","圣诞快乐！","t 不发音：KRIS-mas。"],
@@ -1386,7 +1388,7 @@ const DLG = [
    {s:"me", en:"Yes, a little chilli.", zh:"要，一点点辣椒。", wrong:[W("Yes, a little taxi.","taxi（德士）和 chilli（辣椒）不一样。"), W("No, I am from Singapore.","和问题无关。")]},
    {s:"them", en:"OK, four dollars fifty.", zh:"好，四块五。"},
    {s:"me", en:"Can I pay by PayNow?", zh:"我可以用 PayNow 付吗？", wrong:[W("How are you today?","她在等你付钱，不是问候。"), W("Four o'clock.","她说的是价钱，不是时间。")]},
-   {s:"them", en:"Can, can. Scan here.", zh:"可以，可以。扫这里。", sg:"Sure, you can. Please scan here."},
+   {s:"them", en:"Sure, you can. Please scan here.", zh:"可以，可以。扫这里。"},
    {s:"me", en:"Thank you very much!", zh:"非常感谢！", wrong:[W("Sorry, I'm late!","你没有迟到，不需要道歉。"), W("Good night!","中午买饭不说晚安。")]}
   ]},
  {id:"d-shop", zh:"超市结账", e:"🛒", who:"收银员", av:"🧑‍💼",
@@ -1406,7 +1408,7 @@ const DLG = [
   ]},
  {id:"d-way", zh:"问路", e:"🗺️", who:"路人", av:"🧑",
   setup:"你在街上找不到地铁站，向路人问路。第一次没听清楚，请他再说一遍。",
-  tip:"听不懂一定要说 <b>“Sorry, can you say it again?”</b>，新加坡人都很乐意再说一遍。<b>traffic light</b> = 红绿灯。",
+  tip:"听不懂一定要说 <b>“Sorry, can you say it again?”</b>，对方一般都很乐意再说一遍。<b>traffic light</b> = 红绿灯。",
   lines:[
    {s:"me", en:"Excuse me, where is the MRT station?", zh:"不好意思，地铁站在哪里？", wrong:[W("Excuse me, I am the MRT station.","意思变成“我是地铁站”。"), W("Excuse me, how much is it?","这是问价钱，不是问路。")]},
    {s:"them", en:"Go straight, then turn left at the traffic light.", zh:"一直走，然后在红绿灯左转。"},
@@ -1425,7 +1427,7 @@ const DLG = [
    {s:"me", en:"Changi Airport, please.", zh:"樟宜机场，谢谢。", wrong:[W("I'm from Changi.","司机问你要去哪里，不是你从哪里来。"), W("Where is the airport?","你要告诉他去哪里，不是问他。")]},
    {s:"them", en:"Which terminal?", zh:"哪个航站楼？"},
    {s:"me", en:"Terminal three, please.", zh:"第三航站楼，谢谢。", wrong:[W("Three dollars.","他问的是航站楼，不是钱。"), W("At three o'clock.","他问的是哪个航站楼，不是时间。")]},
-   {s:"them", en:"OK. Traffic quite jam now.", zh:"好的。现在路上有点塞车。", sg:"OK. The traffic is quite heavy now."},
+   {s:"them", en:"OK. The traffic is quite heavy now.", zh:"好的。现在路上有点塞车。"},
    {s:"me", en:"How long will it take?", zh:"要多久？", wrong:[W("How much is the traffic?","traffic（交通）不能用 how much 问价钱。"), W("How old are you?","和路程无关。")]},
    {s:"them", en:"About thirty minutes.", zh:"大概三十分钟。"},
    {s:"me", en:"OK, no problem.", zh:"好的，没问题。", wrong:[W("OK, thirty dollars.","他说的是时间，不是钱。"), W("No, I don't like it.","太不礼貌了。")]},
@@ -1453,7 +1455,7 @@ const DLG = [
   lines:[
    {s:"them", en:"Good morning! Are you going to the market?", zh:"早上好！你要去巴刹吗？"},
    {s:"me", en:"Yes, I want to buy some fish.", zh:"是啊，我想买点鱼。", wrong:[W("Yes, I am a fish.","意思变成“我是一条鱼”。"), W("No, I am fine.","没有回答他的问题。")]},
-   {s:"them", en:"Wah, so hot today!", zh:"哇，今天好热！", sg:"Wow, it's very hot today."},
+   {s:"them", en:"Wow, it's very hot today.", zh:"哇，今天好热！"},
    {s:"me", en:"Yes, very hot and humid.", zh:"是啊，又热又闷。", wrong:[W("Yes, very cold.","他说热，你说冷，对不上。"), W("Yes, it's Monday.","和天气无关。")]},
    {s:"them", en:"Is your son working now?", zh:"你儿子在工作了吗？"},
    {s:"me", en:"Yes, he is a nurse at the hospital.", zh:"是的，他在医院当护士。", wrong:[W("Yes, he is ten.","他问工作，不是年龄。"), W("Yes, I have a fever.","和问题无关。")]},
@@ -1523,7 +1525,7 @@ const NEW_WORK = [
   ["landlord","/ˈlændlɔːrd/","房东","Please call the landlord.","请打电话给房东。"],
   ["deposit","/dɪˈpɒzɪt/","押金","The deposit is one month's rent.","押金是一个月的房租。"],
   ["contract","/ˈkɒntrækt/","合约","Please read the contract first.","请先看清楚合约。","签名前一定要看懂。看不懂可以请人帮忙。"],
-  ["aircon","/ˈeərkɒn/","冷气","The aircon is not working.","冷气坏了。","新加坡人都说 aircon，标准说法是 air conditioner。"],
+  ["air conditioner","/ˈer kənˌdɪʃənər/","冷气；空调","The air conditioner is not working.","冷气坏了。"],
   ["broken","/ˈbroʊkən/","坏了","The washing machine is broken.","洗衣机坏了。"],
   ["leaking","/ˈliːkɪŋ/","漏水","The pipe is leaking.","水管漏水了。"],
   ["repair","/rɪˈpeər/","修理","When can you repair it?","你什么时候可以修？"],
@@ -1597,16 +1599,16 @@ const NEW_DLG = [
   ]},
  {id:"d-repair", zh:"冷气坏了找房东", e:"❄️", who:"房东", av:"🧓", stage:5,
   setup:"你房间的冷气坏了。你打电话给房东，请他找人来修。",
-  tip:"新加坡人说 <b>aircon</b>（冷气）。约时间说 <b>Can he come after six?</b>（他可以六点以后来吗？）。",
+  tip:"冷气说 <b>air conditioner</b>。约时间说 <b>Can he come after six?</b>（他可以六点以后来吗？）。",
   lines:[
-   {s:"me", en:"Hi, the aircon in my room is not working.", zh:"你好，我房间的冷气坏了。", wrong:[W("Hi, the aircon in my room is very nice.","坏了要说 not working。"), W("Hi, I want to buy an aircon.","你是要修，不是要买。")]},
+   {s:"me", en:"Hi, the air conditioner in my room is not working.", zh:"你好，我房间的冷气坏了。", wrong:[W("Hi, the air conditioner in my room is very nice.","坏了要说 not working。"), W("Hi, I want to buy an air conditioner.","你是要修，不是要买。")]},
    {s:"them", en:"Oh, since when?", zh:"哦，从什么时候开始的？"},
    {s:"me", en:"Since last night.", zh:"从昨天晚上开始。", wrong:[W("Since last year.","太久了！是昨晚才坏的。"), W("Six dollars.","他问的是时间，不是钱。")]},
    {s:"them", en:"OK, I will call the repairman.", zh:"好，我叫修理工来。"},
    {s:"me", en:"When will he come?", zh:"他什么时候来？", wrong:[W("Where will he come?","问时间要用 When，不是 Where。"), W("Who are you?","你知道他是房东。")]},
    {s:"them", en:"Tomorrow afternoon, maybe two o'clock.", zh:"明天下午，大概两点。"},
    {s:"me", en:"Sorry, I'm working then. Can he come after six?", zh:"不好意思，那时我在上班。他可以六点以后来吗？", wrong:[W("Sorry, I'm sleeping. Come at two.","前后矛盾，听起来很奇怪。"), W("Yes, I'm free all day.","你要上班，不是整天有空。")]},
-   {s:"them", en:"Can, can. I tell him come at seven.", zh:"可以，可以。我叫他七点来。", sg:"Sure. I'll ask him to come at seven."},
+   {s:"them", en:"Sure. I'll ask him to come at seven.", zh:"可以，可以。我叫他七点来。"},
    {s:"me", en:"Thank you so much!", zh:"太感谢了！", wrong:[W("Seven dollars? OK.","他说的是七点，不是七块钱。"), W("Goodbye, see you last night.","last night 是昨晚，不能说“昨晚见”。")]}
   ]}
 ];
@@ -1722,7 +1724,7 @@ const NEW_V3_BASIC = [
   ["apple","/ˈæpəl/","苹果","An apple a day.","一天一个苹果。"],
   ["banana","/bəˈnænə/","香蕉","Bananas are cheap here.","这里的香蕉很便宜。"],
   ["mango","/ˈmæŋɡoʊ/","芒果","This mango is very sweet.","这个芒果很甜。"],
-  ["durian","/ˈdʊriən/","榴莲","Do you like durian?","你喜欢榴莲吗？","新加坡人叫它“水果之王”。"],
+  ["durian","/ˈdʊriən/","榴莲","Do you like durian?","你喜欢榴莲吗？","榴莲被称为“水果之王”。"],
   ["watermelon","/ˈwɔːtərmelən/","西瓜","One slice of watermelon, please.","请给我一片西瓜。"],
   ["grapes","/ɡreɪps/","葡萄","I bought some grapes.","我买了一些葡萄。"],
   ["papaya","/pəˈpaɪə/","木瓜","Papaya is good for you.","木瓜对身体好。"],
@@ -1750,12 +1752,12 @@ D.splice(D.findIndex(t => t.id === "hawker"), 0, ...NEW_V3_BASIC);
 
 const NEW_V3_SG = [
  {id:"places", zh:"附近的地方", en:"Places nearby", stage:2, cards:[
-  ["wet market","/wet ˈmɑːrkɪt/","巴刹；菜市场","I buy fish at the wet market.","我在巴刹买鱼。","新加坡的菜市场叫 wet market，地上常常是湿的。"],
+  ["wet market","/wet ˈmɑːrkɪt/","巴刹；菜市场","I buy fish at the wet market.","我在巴刹买鱼。","卖鱼、肉、菜的市场，地上常常是湿的。"],
   ["post office","/ˈpoʊst ˌɒfɪs/","邮局","Where is the post office?","邮局在哪里？"],
   ["library","/ˈlaɪbreri/","图书馆","The library is free.","图书馆是免费的。"],
   ["park","/pɑːrk/","公园","Let's walk in the park.","我们去公园走走吧。"],
   ["police station","/pəˈliːs ˌsteɪʃən/","警察局","The police station is near here.","警察局就在附近。"],
-  ["community centre","/kəˈmjuːnəti ˌsentər/","民众俱乐部","I take a class at the community centre.","我在民众俱乐部上课。","新加坡人常简称 CC。"],
+  ["community centre","/kəˈmjuːnəti ˌsentər/","民众俱乐部","I take a class at the community centre.","我在民众俱乐部上课。"],
   ["shopping mall","/ˈʃɒpɪŋ mɔːl/","购物中心","The shopping mall is very cold.","购物中心里很冷。"],
   ["food court","/ˈfuːd kɔːrt/","美食广场","Let's eat at the food court.","我们去美食广场吃吧。","商场里有冷气的熟食中心。"],
   ["pharmacy","/ˈfɑːrməsi/","药店","You can buy it at the pharmacy.","你可以在药店买到。","ph 读 f。"],
@@ -1829,7 +1831,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-74b044ef.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-938a89a8.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -2134,12 +2136,12 @@ function renderLessons(){
       <div class="lt-btns"><button class="chip chip-name" type="button" data-say="${l[0].toUpperCase()}" data-rate=".8">字母名</button>
       <button class="chip chip-sound" type="button" data-say="${l[1]}" data-rate=".7" data-m="${l[0]}">字母音</button></div>
       <button class="kw" type="button" data-say="${l[3]}" data-rate=".8">${PLAY}<span>${picHTML(EMO[l[3]], "opt-pic")}<b>${l[3][0]}</b>${l[3].slice(1)} <em>${l[4]}</em></span></button>
-      ${l[5] ? `<div class="lt-tip">${l[5]}</div>` : ""}<button class="mini mini-l px-zhbtn" type="button" data-pxzh="${li}">🔊 中文讲解</button></div>`).join("") + '</div>';
+      ${l[5] ? `<div class="lt-tip">${l[5]}</div>` : ""}<button class="mini mini-l px-zhbtn" type="button" data-pxzh="${li}">🔊 中文</button></div>`).join("") + '</div>';
   } else if(L.clinic){
     $("lessonBody").innerHTML = '<p class="hint" style="margin-bottom:10px">👆 点嘴巴图看嘴型、听例词；点下面的词对比着听。</p><div class="clinic">' + CLINIC.map((d, di) => `
       <div class="drill" data-di="${di}"><h3>${d.t} <code>${d.ipa}</code></h3>
       <div class="vs">${d.m.map((k, j) => `<button class="vs-m" type="button" data-m="${k}" data-say="${d.pairs[0][j]}" data-rate=".8" aria-label="看 ${k} 的嘴型，听 ${d.pairs[0][j]}">${mouthHTML(k)}<span>${SOUNDS[k].ipa}</span></button>`).join('<span class="vs-x">对比</span>')}</div>
-      <p>${d.p}</p><button class="mini mini-l px-zhbtn" type="button" data-pxzh="${di}">🔊 听中文讲解</button>
+      <p>${d.p}</p>
       <div class="pairs">${d.pairs.map(pr => pr.map((w, j) => `<button class="pair" type="button" data-say="${w}" data-rate=".75" data-m="${d.m[j]}">${picHTML(EMO[w], "opt-pic")}${w}</button>`).join('<span class="vs-x" style="align-self:center">/</span>')).join('<span style="flex-basis:100%;height:0"></span>')}</div>
       <button class="btn btn-slow btn-sm" type="button" data-drill="${di}" style="justify-content:center">🎯 练这一组</button></div>`).join("") + '</div>';
   } else {
@@ -2209,8 +2211,8 @@ const EMO = {
  "think":"🤔","sink":"🚰","thick":"📚","sick":"🤒","mouth":"👄","mouse":"🐭","light":"💡","lice":"🪲","read":"📖","lead":"🚶",
  "vest":"🦺","west":"🧭","vine":"🍇","wine":"🍷","vet":"🩺","wet":"💦","sheep":"🐑","seat":"💺","leave":"🚪","live":"🏠",
  "bet":"🎲","bad":"👎","bat":"🦇","need":"🙋","neat":"✨","thing":"📦","win":"🏆","wing":"🪽","ran":"🏃","rang":"🔔",
- "hawker centre":"🏪","Can I sit here?":"🪑","I want this one":"👉","chicken rice":"🍗🍚","kopi":"☕","teh":"🧋","less sweet":"🍬⬇️","no ice":"🚫🧊",
- "spicy":"🌶️","not spicy":"🚫🌶️","takeaway":"🥡","eat here":"🍽️","Excuse me, can I order?":"🙋📝","mobile phone":"📲","How much?":"💰","Thank you, auntie":"🙏👵",
+ "hawker centre":"🏪","Can I sit here?":"🪑","I want this one":"👉","chicken rice":"🍗🍚","coffee":"☕","milk tea":"🧋","less sweet":"🍬⬇️","no ice":"🚫🧊",
+ "spicy":"🌶️","not spicy":"🚫🌶️","takeaway":"🥡","eat here":"🍽️","Excuse me, can I order?":"🙋📝","mobile phone":"📲","How much?":"💰","Thank you very much":"🙏😊",
  "supermarket":"🛒","dollar":"💵","cents":"🪙","cheap":"👍💲","expensive":"💸","Is there a discount?":"🏷️","cash":"💵","card":"💳","PayNow":"📱",
  "receipt":"🧾","plastic bag":"🛍️","I'm just looking":"👀","bigger size":"👕⬆️",
  "polyclinic":"🏥","doctor":"👨‍⚕️","queue number":"🎫","appointment":"📅","I feel sick":"🤒","fever":"🌡️","cough":"😷","headache":"🤕","stomachache":"🤢",
@@ -2224,7 +2226,7 @@ const EMO = {
  "salary":"💰","day off":"🏖️","part-time":"⏰","retired":"🧓",
  "I am Lin.":"🙋","I am a nurse.":"👩‍⚕️","I am from China.":"🇨🇳","I have two sons.":"👦👦","I have a fever.":"🤒","She is my daughter.":"👩‍👧",
  "He is a bus driver.":"🚌","She has a day off today.":"🏖️","We are hungry.":"🤤",
- "I want chicken rice.":"🍗🍚","I want a kopi, less sweet.":"☕","I like noodles.":"🍜","I don't like spicy food.":"🙅🌶️","I want to go home.":"🏠",
+ "I want chicken rice.":"🍗🍚","I want a coffee, less sweet.":"☕","I like noodles.":"🍜","I don't like spicy food.":"🙅🌶️","I want to go home.":"🏠",
  "I want to see a doctor.":"👨‍⚕️","She likes green tea.":"🍵","Do you want ice?":"🧊❓",
  "Can I pay by card?":"💳","Can I sit here?":"🪑","Can I have the bill, please?":"🧾","Can I have a plastic bag?":"🛍️","Can you help me, please?":"🙏",
  "Can you speak slowly, please?":"🐢","Can you call a taxi for me?":"🚕","Excuse me, can I get off here?":"🚌🚶",
@@ -2240,7 +2242,7 @@ Object.assign(EMO, {   /* stage 5: work & life */
  "fire exit":"🚪🏃","fire extinguisher":"🧯","first aid":"🩹","I'm hurt":"🤕","ladder":"🪜","heavy":"🏋️","accident":"🚑",
  "payslip":"🧾","pay day":"💵","overtime pay":"💰","bonus":"🎁","annual leave":"🏖️","medical leave":"🤒","MC":"📄","public holiday":"🎉",
  "apply for leave":"📝","bank account":"🏦","ATM":"🏧","PIN":"🔢","send money home":"💸","deduction":"➖","receipt":"🧾",
- "room":"🛏️","rent":"🏠","landlord":"🧓","deposit":"💳","contract":"📃","aircon":"❄️","broken":"🔧","leaking":"💧","repair":"🛠️",
+ "room":"🛏️","rent":"🏠","landlord":"🧓","deposit":"💳","contract":"📃","air conditioner":"❄️","broken":"🔧","leaking":"💧","repair":"🛠️",
  "electricity bill":"💡","key":"🔑","laundry":"🧺","quiet":"🤫","dormitory":"🏢","move in":"📦"
 });
 Object.assign(EMO, {   /* stage 6: American casual English */
@@ -2277,8 +2279,8 @@ const XY = {
  "Thursday":"瑟斯得|th 要咬舌|0","Friday":"弗莱得","Saturday":"赛特得","Sunday":"桑得",
  "red":"瑞德|r 嘴唇微圆，不碰上颚|1","blue":"布鲁","green":"格林","yellow":"耶楼","black":"布莱克","white":"外特","orange":"奥润吉","pink":"拼克",
  "hawker centre":"霍克 森特","Can I sit here?":"肯 爱 西特 希尔","I want this one":"爱 旺特 立斯 万|this 的 th 要咬舌|0","chicken rice":"奇肯 来斯|r 不是 l|1",
- "kopi":"扣比","teh":"爹","less sweet":"莱斯 斯威特","no ice":"闹 爱斯","spicy":"斯拜西","not spicy":"闹特 斯拜西","takeaway":"忒克阿威",
- "eat here":"一特 希尔","Excuse me, can I order?":"一克斯丘斯 米，肯 爱 奥德","mobile phone":"某拜欧 否恩","How much?":"好 马吃","Thank you, auntie":"三克油 安踢|th 要咬舌，不是 s|0",
+ "coffee":"靠菲|f 上牙轻咬下唇","milk tea":"米欧克 踢","less sweet":"莱斯 斯威特","no ice":"闹 爱斯","spicy":"斯拜西","not spicy":"闹特 斯拜西","takeaway":"忒克阿威",
+ "eat here":"一特 希尔","Excuse me, can I order?":"一克斯丘斯 米，肯 爱 奥德","mobile phone":"某拜欧 否恩","How much?":"好 马吃","Thank you very much":"三克油 未瑞 马吃|th 要咬舌，不是 s|0",
  "supermarket":"苏泼马凯特","dollar":"刀勒","cents":"森茨","cheap":"七普","expensive":"一克斯潘西夫|结尾 v 上牙咬下唇|2","Is there a discount?":"一斯 泽尔 呃 迪斯抗特|th 要咬舌|0",
  "cash":"开需","card":"卡德","PayNow":"配闹","receipt":"瑞西特|p 不发音","plastic bag":"普拉斯提克 拜格","I'm just looking":"爱姆 加斯特 路肯","bigger size":"比格 赛斯",
  "polyclinic":"泼利克利尼克","doctor":"道克特","queue number":"Q 南伯","appointment":"阿泼因特门特","I feel sick":"爱 菲欧 西克|f 上牙轻咬下唇",
@@ -2295,16 +2297,7 @@ const XY = {
  "job":"夹布","I work at …":"爱 沃克 艾特","teacher":"踢丘","nurse":"呢斯","cleaner":"克林呢","chef":"谢夫","driver":"吹佛|v 上牙咬下唇，不是 w|2",
  "security guard":"斯丘瑞踢 嘎德","office":"奥菲斯","boss":"包斯","salary":"萨拉瑞|l 和 r 都要读准|1","day off":"得 噢夫","part-time":"帕特 太姆","retired":"瑞泰尔德|r 不碰上颚|1"
 };
-const SGNOTE = {
- "takeaway":"<b>da bao</b>（打包）",
- "eat here":"<b>have here</b>（在这里吃）",
- "kopi":"<b>kopi O</b>（黑咖啡）、<b>kopi kosong</b>（不加糖）、<b>kopi siew dai</b>（少糖）",
- "Can I sit here?":"<b>This seat got people or not?</b>（这里有人坐吗？）。有人会放一包纸巾在桌上 <b>chope</b>（占）位子。",
- "Excuse me, can I order?":"叫摊主 <b>auntie</b> / <b>uncle</b>（阿姨 / 叔叔）。",
- "How much?":"<b>How much ah?</b>",
- "Is there a discount?":"<b>Got discount or not?</b>",
- "mobile phone":"<b>handphone</b>"
-};
+const SGNOTE = {};   /* local sayings removed: standard English only */
 Object.assign(EMO, {
  "Good evening":"🌆","See you later":"👋⏰","Take care":"💐",
  "eleven":"1️⃣1️⃣","twelve":"1️⃣2️⃣","fifteen":"1️⃣5️⃣","fifty":"5️⃣0️⃣","thirty":"3️⃣0️⃣","one thousand":"1️⃣0️⃣0️⃣0️⃣",
@@ -2491,6 +2484,8 @@ function showSpk(text){
     el.querySelector("#spkSlow").onclick = () => { const l = AUD.last; if(l) playClip(l.text, l.v, .5).then(ok => { if(!ok) sayTTS(l.text, .5); }); };
     el.querySelector("#spkHelp").onclick = () => { hideSpk(); const h = $("help"); h.open = true; ($("faqSound") || h).scrollIntoView({block:"center"}); };
   }
+  /* auto players (听力, 拼读) show the words and captions on their own card and have their own buttons: no floating bar over them */
+  if((typeof PX !== "undefined" && PX.on) || (typeof LS !== "undefined" && LS.on)){ el.hidden = true; return; }
   const quizzing = opts.mode === "games" || opts.mode === "test";   /* never show the answer while it is being tested */
   el.querySelector(".sp-word").textContent = quizzing ? "🔊 …" : String(text).trim();
   /* 华文字幕: show the full sentence and its Chinese under the bar (never during games and tests) */
@@ -3095,17 +3090,19 @@ function pxItems(L){
   if(L.clinic) return CLINIC.map((d, di) => ({kind:"pair", d, di}));
   return L.words.map((w, wi) => ({kind:"word", w, wi}));
 }
-function pxZh(L, it){
+/* 中文讲解: "say" is read aloud (meaning only); "how" is the mouth/pronunciation note, shown but not read */
+function pxZhParts(L, it){
   if(it.kind === "letter"){
     const l = it.l, m = SOUNDS[l[0]] ? stripTags(SOUNDS[l[0]].zh) : "";
     const t5 = l[5] ? stripTags(l[5]) : "", tip = t5 && !m.includes(t5) && m.slice(0, 4) !== t5.slice(0, 4) ? t5 + "。" : "";
-    return `${l[3]}，${l[4]}。${m}${tip}`.replace(/。。/g, "。");
+    return {say: `${l[3]}，${l[4]}。`, how: `${m}${tip}`.replace(/。。/g, "。")};
   }
-  if(it.kind === "pair") return stripTags(it.d.p);
+  if(it.kind === "pair") return {say: "", how: stripTags(it.d.p)};
   const w = it.w;
-  if(L.id === "magic") return `${w[1]}。去掉最后的 e，就变成 ${w[2]}。`;
-  return w[2] ? `${w[1]}。${stripTags(w[2])}。` : `${w[1]}。`;
+  if(L.id === "magic") return {say: `${w[1]}。`, how: `去掉最后的 e，就变成 ${w[2]}。`};
+  return {say: `${w[1]}。`, how: w[2] ? `${stripTags(w[2])}。`.replace(/。。/g, "。") : ""};
 }
+const pxZh = (L, it) => pxZhParts(L, it).say;
 const pxIntroZh = L => `${L.title.replace(/：/, "，")}。${stripTags(L.intro)}`;
 function pxCard(L, it, step){
   let html = "";
@@ -3122,7 +3119,8 @@ function pxCard(L, it, step){
     html = `<div class="px-big"><div class="tiles px-tiles">${tiles.map((t, ti) => `<span class="tile${t.vowel ? " v" : ""}${t.team ? " team" : ""}${t.silent ? " silent" : ""}" data-t="${ti}">${t.g}</span>`).join("")}</div></div>
       <div class="px-row${step === "en" ? " now" : ""}" data-pxs="en"><span class="ls-tag">英文</span><div class="px-word">${picHTML(EMO[word], "opt-pic")} ${word}</div></div>`;
   }
-  html += `<div class="px-row${step === "zh" ? " now" : ""}" data-pxs="zh"><span class="ls-tag">中文讲解</span><div class="px-zh">${esc(pxZh(L, it))}</div></div>`;
+  const zp = pxZhParts(L, it);
+  html += `<div class="px-row${step === "zh" ? " now" : ""}" data-pxs="zh"><span class="ls-tag">中文讲解</span>${zp.say ? `<div class="px-zh">${esc(zp.say)}</div>` : ""}${zp.how ? `<div class="px-how"><span>👄 发音方法</span>${esc(zp.how)}</div>` : ""}</div>`;
   return html;
 }
 function renderPx(step){
@@ -3130,6 +3128,7 @@ function renderPx(step){
   const auto = opts.px.mode === "auto";
   document.querySelectorAll("#phonicsMode [data-pxmode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pxmode === opts.px.mode));
   $("pxPlayer").hidden = !auto; $("lessonBody").hidden = auto; $("lessonQuiz").hidden = auto;
+  $("phonicsMode").classList.toggle("px-auto", auto);   /* auto player: lip panel scrolls with the page so it never covers the caption */
   $("pxZhOn").checked = opts.px.zh; $("pxChain").checked = opts.px.chain;
   if(!auto) return;
   $("pxPos").textContent = `${PX.ii + 1} / ${items.length}`;
@@ -3173,7 +3172,7 @@ async function pxLoop(run, withIntro){
       if(!await pxSay(word, .45, run)) return; if(!await pxWait(350, run)) return;
       if(!await pxSay(word, .9, run)) return; if(!await pxWait(600, run)) return;
     }
-    if(opts.px.zh){ renderPx("zh"); if(!await pxZhSay(pxZh(L, it), run)) return; }
+    if(opts.px.zh){ renderPx("zh"); const zs = pxZh(L, it); if(zs){ if(!await pxZhSay(zs, run)) return; } else if(!await pxWait(2500, run)) return; }
     if(!await pxWait(1200, run)) return;
     if(PX.ii + 1 < items.length) PX.ii++;
     else if(opts.px.chain && lesson + 1 < PH.length){ lesson++; PX.ii = 0; renderLessons(); withIntro = true; }
@@ -3189,7 +3188,7 @@ document.addEventListener("click", e => {
   if(t.closest("#pxPlay")) return PX.on ? pxStop() : pxStart();
   if(t.closest("#pxPrev")) return pxJump(-1);
   if(t.closest("#pxNext")) return pxJump(1);
-  const zb = t.closest("[data-pxzh]"); if(zb){ pxStop(); blendRun++; hush(); const L = PH[lesson], it = pxItems(L)[+zb.dataset.pxzh]; sayZh(pxZh(L, it)); return; }
+  const zb = t.closest("[data-pxzh]"); if(zb){ pxStop(); blendRun++; hush(); const L = PH[lesson], it = pxItems(L)[+zb.dataset.pxzh]; const zs = pxZh(L, it); if(zs) sayZh(zs); return; }
   if(t.closest("#pxIntroSay")){ pxStop(); blendRun++; hush(); sayZh(pxIntroZh(PH[lesson])); return; }
 });
 document.addEventListener("change", e => {
@@ -3226,7 +3225,7 @@ const STAGES = [
   {zh:"情景对话", d:"两个人的对话，你来演其中一个人。", units: DLG.map((d, i) => ({g:d.id, zh:d.zh, t:i, st:d.stage})).filter(u => !u.st)},
   {zh:"工作与生活", d:"刚来新加坡工作：上班、安全、工资、租房，还有听不懂时怎么办。", units:[...D.filter(t => t.stage === 5).map(t => ({g:t.id, zh:t.zh, w:1})), ...DLG.map((d, i) => ({g:d.id, zh:d.zh, t:i, st:d.stage})).filter(u => u.st === 5)]},
   {zh:"美式口语", d:"听懂美国人日常怎么说：gonna、wanna、软 t 的读法，还有常用口语。", units: D.filter(t => t.stage === 6).map(t => ({g:t.id, zh:t.zh, w:1}))},
-  {zh:"听懂日常", d:"听懂正常速度的标准英语：广播、店员、电话。", soon:["地铁和巴士广播","店员和服务员说的话","电话和语音留言","看懂告示和标志","常听到的本地说法（听懂就好）"]}
+  {zh:"听懂日常", d:"听懂正常速度的标准英语：广播、店员、电话。", soon:["地铁和巴士广播","店员和服务员说的话","电话和语音留言","看懂告示和标志"]}
 ];
 const unitPct = g => { const s = groupStat(g); return s.n ? s.sum / (s.n * 3) : 0; };
 function nextUnit(){
@@ -3685,7 +3684,7 @@ async function quickNext(){
   const q = G.deck[G.i]; G.q = q; G.answered = false;
   $("qkAv").textContent = q.d.av; $("qkScene").textContent = q.d.e + " " + q.d.zh;
   $("qkText").textContent = opts.gHard ? "🔊 …" : q.prompt.en; $("qkHear").hidden = false; $("qkFb").hidden = true;
-  const sgq = $("qkSg"); sgq.hidden = opts.gHard || !q.prompt.sg; if(q.prompt.sg) sgq.textContent = "🇸🇬 本地说法 · 标准说法：" + q.prompt.sg;
+  $("qkSg").hidden = true;
   const opts3 = shuffle([{en:q.reply.en, ok:true}, ...q.reply.wrong.map(([en, why]) => ({en, why}))]);
   G.opts = opts3;
   $("qkOpts").innerHTML = opts3.map((o, k) => `<button class="r-opt" type="button" data-qk="${k}">${esc(o.en)}</button>`).join("");
@@ -3699,7 +3698,7 @@ function quickAnswer(k, btn){
   const q = G.q, o = G.opts[k], key = `d:${q.d.id}:${q.reply.en}`;
   $("qkOpts").querySelectorAll(".r-opt").forEach((b, j) => { b.disabled = true; if(G.opts[j].ok) b.classList.add("ok"); });
   $("qkText").textContent = q.prompt.en;
-  if(q.prompt.sg){ const sgq = $("qkSg"); sgq.hidden = false; sgq.textContent = "🇸🇬 本地说法 · 标准说法：" + q.prompt.sg; }
+
   record(key, !!o.ok);
   const fb = $("qkFb"); fb.hidden = false;
   if(o.ok){
@@ -3932,22 +3931,22 @@ function endSpell(win){
 /* ---------- 🍜 hawker rush ---------- */
 const MENU = {
   cr:{en:"chicken rice", zh:"鸡饭", u:"份", key:"w:hawker:chicken rice"}, nd:{en:"noodles", zh:"面", u:"碗", key:"w:food:noodles"},
-  kp:{en:"kopi", zh:"咖啡", u:"杯", key:"w:hawker:kopi"}, th:{en:"teh", zh:"奶茶", u:"杯", key:"w:hawker:teh"}};
+  kp:{en:"coffee", zh:"咖啡", u:"杯", key:"w:hawker:coffee"}, th:{en:"milk tea", zh:"奶茶", u:"杯", key:"w:hawker:milk tea"}};
 const FLAGS = {
   ls:{en:"less sweet", zh:"少糖", key:"w:hawker:less sweet"}, ni:{en:"no ice", zh:"不要冰", key:"w:hawker:no ice"},
   ns:{en:"not spicy", zh:"不要辣", key:"w:hawker:not spicy"}, ta:{en:"takeaway", zh:"打包", key:"w:hawker:takeaway"}};
 const ORDERS = [
- [1,"One chicken rice, please.","cr1",""],[1,"One bowl of noodles, please.","nd1",""],[1,"One kopi, please.","kp1",""],[1,"One teh, please.","th1",""],
- [2,"Two kopi, please.","kp2",""],[2,"Two teh, please.","th2",""],[2,"Two plates of chicken rice, please.","cr2",""],
- [2,"One kopi, less sweet, please.","kp1","ls"],[2,"One teh, less sweet, please.","th1","ls"],[2,"One teh, no ice, please.","th1","ni"],
+ [1,"One chicken rice, please.","cr1",""],[1,"One bowl of noodles, please.","nd1",""],[1,"One coffee, please.","kp1",""],[1,"One milk tea, please.","th1",""],
+ [2,"Two coffees, please.","kp2",""],[2,"Two milk teas, please.","th2",""],[2,"Two plates of chicken rice, please.","cr2",""],
+ [2,"One coffee, less sweet, please.","kp1","ls"],[2,"One milk tea, less sweet, please.","th1","ls"],[2,"One milk tea, no ice, please.","th1","ni"],
  [2,"One chicken rice, not spicy, please.","cr1","ns"],[2,"One bowl of noodles, not spicy, please.","nd1","ns"],
  [2,"One chicken rice, takeaway, please.","cr1","ta"],[2,"One bowl of noodles, takeaway, please.","nd1","ta"],
- [2,"Two kopi, less sweet, please.","kp2","ls"],[2,"Two teh, no ice, please.","th2","ni"],
- [3,"One chicken rice and one kopi, please.","cr1 kp1",""],[3,"One bowl of noodles and one teh, please.","nd1 th1",""],
- [3,"One chicken rice, not spicy, and one teh, no ice.","cr1 th1","ns ni"],[3,"Two bowls of noodles and one kopi, less sweet. Takeaway, please.","nd2 kp1","ls ta"],
- [3,"One chicken rice and two teh, less sweet, please.","cr1 th2","ls"],[3,"One bowl of noodles, not spicy, and one kopi. Takeaway, please.","nd1 kp1","ns ta"],
- [3,"Two plates of chicken rice, takeaway, please.","cr2","ta"],[3,"One kopi and one teh, please.","kp1 th1",""],
- [3,"Two plates of chicken rice and two kopi, please.","cr2 kp2",""],[3,"One bowl of noodles and one teh, no ice. Takeaway, please.","nd1 th1","ni ta"]
+ [2,"Two coffees, less sweet, please.","kp2","ls"],[2,"Two milk teas, no ice, please.","th2","ni"],
+ [3,"One chicken rice and one coffee, please.","cr1 kp1",""],[3,"One bowl of noodles and one milk tea, please.","nd1 th1",""],
+ [3,"One chicken rice, not spicy, and one milk tea, no ice.","cr1 th1","ns ni"],[3,"Two bowls of noodles and one coffee, less sweet. Takeaway, please.","nd2 kp1","ls ta"],
+ [3,"One chicken rice and two milk teas, less sweet, please.","cr1 th2","ls"],[3,"One bowl of noodles, not spicy, and one coffee. Takeaway, please.","nd1 kp1","ns ta"],
+ [3,"Two plates of chicken rice, takeaway, please.","cr2","ta"],[3,"One coffee and one milk tea, please.","kp1 th1",""],
+ [3,"Two plates of chicken rice and two coffees, please.","cr2 kp2",""],[3,"One bowl of noodles and one milk tea, no ice. Takeaway, please.","nd1 th1","ni ta"]
 ].map(([lv, en, it, fl]) => ({lv, en, items: Object.fromEntries(it.split(" ").map(x => [x.slice(0, 2), +x.slice(2)])), flags: fl ? fl.split(" ") : []}));
 const CUSTS = [["👵","L"],["👩","L"],["🧕","L"],["👴","R"],["🧑","R"],["👨‍💼","R"]];
 const NUMZ = ["", "一", "两", "三"];
