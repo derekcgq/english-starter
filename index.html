@@ -104,6 +104,7 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
 .ls-msg{margin:0;min-height:1.2em;text-align:center;font:600 .95rem var(--f-zh);color:var(--jade)}
 .ls-opt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.92rem}
 .ls-opt > span{min-width:4.5em;color:var(--muted)}
+.spd-bar{margin-top:10px}.spd-bar .ls-opt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--f-zh)}
 .seg{display:inline-flex;gap:4px;background:var(--line);padding:3px;border-radius:12px;flex-wrap:wrap}
 .seg button{border:none;background:transparent;color:var(--muted);min-height:40px;padding:6px 12px;border-radius:9px;font:600 .9rem var(--f-zh);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--jade);box-shadow:0 1px 4px -2px rgba(0,0,0,.3)}
@@ -645,8 +646,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="hdr-tools">
       <button class="tool" id="tourBtn" type="button">❓ 怎么用（看教学）</button>
       <button class="tool" id="bigBtn" type="button" aria-pressed="false">🔠 大字</button>
-      <button class="tool" id="slowAllBtn" type="button" aria-pressed="false">🐢 全部慢速</button>
     </div>
+    <div class="spd-bar"><div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div></div>
   </header>
 
   <div class="wx-tip" id="wxTip" hidden><span>💬 你正在微信里使用。没有声音时：① 调大音量、关掉静音；② 点右上角「…」→「在浏览器打开」。<br><small>注意：微信里和浏览器里的学习进度是分开保存的，最好一直用同一个。</small></span><button type="button" id="wxTipX" aria-label="关闭">✕</button></div>
@@ -787,7 +788,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <button class="btn btn-ghost ls-skip" type="button" id="pxNext" aria-label="下一个">⏭</button>
       </div>
       <p class="ls-msg" id="pxMsg" aria-live="polite"></p>
-      <div class="panel ls-set"><div class="ls-opt"><span>中文声音</span><div class="seg"><button type="button" data-zhv="phone" aria-pressed="true">📱 手机自带（更自然）</button><button type="button" data-zhv="rec" aria-pressed="false">🎙️ 内置录音</button></div><span class="zhv-note hint-sm"></span></div><div class="opts"><label><input type="checkbox" id="pxZhOn" checked> 读中文讲解（每一课开头也会讲解）</label>
+      <div class="panel ls-set"><div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div><div class="ls-opt"><span>中文声音</span><div class="seg"><button type="button" data-zhv="phone" aria-pressed="true">📱 手机自带（更自然）</button><button type="button" data-zhv="rec" aria-pressed="false">🎙️ 内置录音</button></div><span class="zhv-note hint-sm"></span></div><div class="opts"><label><input type="checkbox" id="pxZhOn" checked> 读中文讲解（每一课开头也会讲解）</label>
         <label><input type="checkbox" id="pxChain" checked> 一课听完，自动接下一课</label></div></div>
     </div>
     <div id="lessonBody"></div>
@@ -813,6 +814,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <p class="ls-msg" id="lsMsg" aria-live="polite"></p>
     <div class="panel ls-set">
+      <div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div>
       <div class="ls-opt"><span>中文声音</span><div class="seg"><button type="button" data-zhv="phone" aria-pressed="true">📱 手机自带（更自然）</button><button type="button" data-zhv="rec" aria-pressed="false">🎙️ 内置录音</button></div><span class="zhv-note hint-sm"></span></div>
       <div class="ls-opt ls-auto-only"><span>每个词读</span><div class="seg"><button type="button" data-lsrep="1" aria-pressed="false">1 遍</button><button type="button" data-lsrep="2" aria-pressed="true">2 遍（第二遍慢）</button></div></div>
       <div class="ls-opt ls-auto-only"><span>停顿</span><div class="seg"><button type="button" data-lsgap="0" aria-pressed="false">短</button><button type="button" data-lsgap="1" aria-pressed="true">中</button><button type="button" data-lsgap="2" aria-pressed="false">长</button></div></div>
@@ -1686,7 +1688,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-eebc2f61.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-2afbda8f.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -1698,19 +1700,23 @@ function loadIndex(){
     .then(j => { AUD.names = j.packs || {}; return (AUD.idx = j.clips || {}); }).catch(() => (AUD.idx = {}));
   return AUD.idxP;
 }
-const clipKey = (v, slow, t) => v + (slow ? "~" : "") + "|" + String(t).replace(/…/g, "").trim();
+const clipKey = (v, slow, t) => v + (slow === true ? "~" : slow || "") + "|" + String(t).replace(/…/g, "").trim();
+/* English speed: 0 正常 · 1 慢 (short natural phrases with pauses). A 🐢 slow request always gives 慢. */
+const enSpd = () => Math.min(1, (typeof opts !== "undefined" && opts.enSpd) | 0);
+const enLevel = rate => Math.min(1, enSpd() + ((rate || .9) <= .65 ? 1 : 0));
+const LVL_KEYS = [[""], ["^", "~", ""], ["~", "^", ""]];
 function findClip(text, v, rate){
   if(!AUD.idx) return null;
-  const ks = clipKey(v, true, text), kn = clipKey(v, false, text);
-  if((rate || .9) <= .65 && AUD.idx[ks]) return ks;
-  return AUD.idx[kn] ? kn : null;
+  const order = v === "Z" ? [""] : LVL_KEYS[enLevel(rate)];
+  for(const m of order){ const k = clipKey(v, m, text); if(AUD.idx[k]) return k; }
+  return null;
 }
 function loadPack(g){
   if(!AUD.packs[g]) AUD.packs[g] = (window.fetch && AUD.names[g] ? fetch("audio/" + AUD.names[g]) : Promise.reject(0)).then(r => { if(!r.ok) throw 0; return r.arrayBuffer(); })
     .catch(e => { delete AUD.packs[g]; throw e; });
   return AUD.packs[g];
 }
-function prefetch(g){ if(g) loadIndex().then(() => { const p = loadPack(g); if(opts.slowAll && AUD.names[g + "-slow"]) loadPack(g + "-slow").catch(() => {}); return p; }).catch(() => {}); }
+function prefetch(g){ if(g) loadIndex().then(() => { const p = loadPack(g); const sx = ["", "-calm"][enSpd()]; if(sx && AUD.names[g + sx]) loadPack(g + sx).catch(() => {}); return p; }).catch(() => {}); }
 async function clipBuf(key, ctx){
   if(AUD.bufs[key]) return AUD.bufs[key];
   const [g, s, n] = AUD.idx[key];
@@ -1726,7 +1732,7 @@ function stopClip(){
 }
 function hush(){ stopClip(); try { if(window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){} hideSpk(); }
 /* "全部慢速" makes every sound in the app slow */
-const effRate = r => (typeof opts !== "undefined" && opts.slowAll) ? Math.min(r || .9, .55) : r;
+const effRate = r => (r || .9) * [1, .8][enSpd()];   /* only for the phone's English voice when a recording is missing */
 /* resolves true once a recording has played (or was stopped); false if none could be played */
 /* WeChat / older Android browsers: if Web Audio can't decode or stays muted, play the same clip with a plain <audio> element */
 const AEL = {el:null, url:null};
@@ -1749,12 +1755,12 @@ function playEl(key, text, my){
 }
 /* resolves true once a recording has played (or was stopped); false if none could be played */
 async function playClip(text, v, rate){
-  rate = effRate(rate); AUD.last = {text, v};
+  const want = rate; rate = effRate(rate); AUD.last = {text, v};
   const ctx = audioCtx();            /* must run inside the tap, before any await, for iPhone */
   stopClip(); try { if(AEL.el) AEL.el.pause(); } catch(e){} try { if(window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
   const my = AUD.seq;
   await loadIndex();
-  const key = findClip(text, v, rate);
+  const key = findClip(text, v, want);
   if(!key) return false;
   if(my !== AUD.seq) return true;
   showSpk(text);
@@ -2450,9 +2456,14 @@ function maybeTour(mode){
 $("tourBtn").onclick = () => startTour(opts.mode || "words");
 function setBig(on){ document.documentElement.classList.toggle("big", on); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").textContent = on ? "🔠 大字：开" : "🔠 大字"; }
 $("bigBtn").onclick = () => { opts.big = !opts.big; save(); setBig(opts.big); };
-function setSlowAll(on){ const b = $("slowAllBtn"); b.setAttribute("aria-pressed", on); b.textContent = on ? "🐢 全部慢速：开" : "🐢 全部慢速"; }
-$("slowAllBtn").onclick = () => { opts.slowAll = !opts.slowAll; save(); setSlowAll(opts.slowAll); };
-setSlowAll(!!opts.slowAll);
+if(opts.slowAll){ opts.enSpd = 1; delete opts.slowAll; save(); }
+function renderSpd(){ document.querySelectorAll("[data-spd]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.spd === enSpd())); }
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-spd]"); if(!b) return;
+  opts.enSpd = +b.dataset.spd; save(); renderSpd(); audioCtx();
+  const wp = MODES.words && $(MODES.words[0]); const c = wp && !wp.hidden && typeof cur === "function" && cur(); if(c && c[0]) say(c[0]);      /* let them hear the new speed */
+});
+renderSpd();
 setBig(!!opts.big);
 
 /* ================= mastery · tests · progress ================= */
@@ -2780,7 +2791,7 @@ function zhTTS(text, rate){
       const s = window.speechSynthesis; if(!s) return res(false);
       const v = ZHV || pickZhVoice();
       const u = new SpeechSynthesisUtterance(text); u.lang = v ? v.lang : "zh-CN"; if(v) u.voice = v;
-      u.rate = effRate(rate || .9);
+      u.rate = rate || .9;
       showSpk(text);
       let started = false;
       const t = setTimeout(() => done(true), 2500 + text.length * 450);
