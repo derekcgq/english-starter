@@ -1665,6 +1665,139 @@ const NEW_US = [
 ];
 D.push(...NEW_US);
 
+/* ================= vocabulary expansion v3 (Dec 2026, append only: existing words keep their progress) ================= */
+const ADD_V3 = {
+ home:[
+  ["bed","/bed/","床","I go to bed at ten.","我十点上床睡觉。"],
+  ["sofa","/ˈsoʊfə/","沙发","Sit on the sofa.","坐在沙发上。"],
+  ["bathroom","/ˈbæθruːm/","浴室；厕所","The bathroom is next to the kitchen.","浴室在厨房旁边。","th 要咬舌，不是 f 或 s。"],
+  ["fridge","/frɪdʒ/","冰箱","The milk is in the fridge.","牛奶在冰箱里。"],
+  ["washing machine","/ˈwɒʃɪŋ məˈʃiːn/","洗衣机","The washing machine is broken.","洗衣机坏了。"],
+  ["pillow","/ˈpɪloʊ/","枕头","Can I have one more pillow?","可以多给我一个枕头吗？"],
+  ["blanket","/ˈblæŋkɪt/","被子；毯子","It is cold. I need a blanket.","好冷，我需要一条被子。"],
+  ["cupboard","/ˈkʌbərd/","柜子；橱柜","The cups are in the cupboard.","杯子在柜子里。","p 不发音：读 CUB-erd。"],
+  ["mirror","/ˈmɪrər/","镜子","Look in the mirror.","照照镜子。"],
+  ["plug","/plʌɡ/","插头","Where can I plug in my phone?","我可以在哪里插手机充电？"]],
+ verbs:[
+  ["sleep","/sliːp/","睡觉","I sleep at eleven.","我十一点睡觉。"],
+  ["work","/wɜːrk/","工作","I work from Monday to Saturday.","我星期一到星期六上班。"],
+  ["open","/ˈoʊpən/","打开","Open the door, please.","请开门。"],
+  ["close","/kloʊz/","关上","Close the window, please.","请关窗。","动词 close 结尾是振动的 z。"],
+  ["help","/help/","帮助","Can you help me?","你可以帮我吗？"],
+  ["know","/noʊ/","知道","I don't know.","我不知道。","k 不发音：和 no 读法一样。"],
+  ["need","/niːd/","需要","I need a pen.","我需要一支笔。"],
+  ["like","/laɪk/","喜欢","I like durian.","我喜欢榴莲。"],
+  ["give","/ɡɪv/","给","Give me the bag, please.","请把袋子给我。"],
+  ["take","/teɪk/","拿；带走","Take one, please.","请拿一个。"],
+  ["find","/faɪnd/","找到","I can't find my key.","我找不到我的钥匙。"],
+  ["learn","/lɜːrn/","学习","I learn English every day.","我每天学英语。"]],
+ adj:[
+  ["long","/lɔːŋ/","长","The queue is very long.","排队的人很多（队伍很长）。"],
+  ["short","/ʃɔːrt/","短；矮","My hair is short.","我的头发很短。"],
+  ["fast","/fæst/","快","The MRT is fast.","地铁很快。"],
+  ["slow","/sloʊ/","慢","The bus is slow today.","今天巴士很慢。"],
+  ["full","/fʊl/","满的；饱的","The bus is full.","巴士满了。"],
+  ["empty","/ˈempti/","空的","The bottle is empty.","瓶子空了。"],
+  ["beautiful","/ˈbjuːtɪfəl/","漂亮","Singapore is beautiful at night.","新加坡的夜晚很漂亮。"]],
+ body:[
+  ["hair","/her/","头发","Her hair is long.","她的头发很长。"],
+  ["face","/feɪs/","脸","Wash your face.","洗脸。"],
+  ["neck","/nek/","脖子","My neck hurts.","我的脖子痛。"],
+  ["back","/bæk/","背","My back hurts.","我背痛。"],
+  ["stomach","/ˈstʌmək/","肚子；胃","My stomach is full.","我吃饱了（肚子饱了）。","ch 读 k：STUM-uck。"],
+  ["knee","/niː/","膝盖","My knee hurts when I walk.","我走路时膝盖痛。","k 不发音：读 nee。"],
+  ["shoulder","/ˈʃoʊldər/","肩膀","My shoulder is sore.","我的肩膀酸痛。"]],
+ clothes:[
+  ["skirt","/skɜːrt/","裙子（半身裙）","She wears a blue skirt.","她穿一条蓝色的裙子。"],
+  ["jeans","/dʒiːnz/","牛仔裤","I like these jeans.","我喜欢这条牛仔裤。"],
+  ["bag","/bæɡ/","包；袋子","This is my bag.","这是我的包。"],
+  ["watch","/wɒtʃ/","手表","My watch is new.","我的手表是新的。"],
+  ["belt","/belt/","皮带","This belt is too long.","这条皮带太长了。"],
+  ["sweater","/ˈswetər/","毛衣","Take a sweater. The office is cold.","带件毛衣，办公室很冷。"]]
+};
+Object.entries(ADD_V3).forEach(([id, cards]) => D.find(t => t.id === id).cards.push(...cards));
+
+const NEW_V3_BASIC = [
+ {id:"fruit", zh:"水果蔬菜", en:"Fruit & vegetables", cards:[
+  ["apple","/ˈæpəl/","苹果","An apple a day.","一天一个苹果。"],
+  ["banana","/bəˈnænə/","香蕉","Bananas are cheap here.","这里的香蕉很便宜。"],
+  ["mango","/ˈmæŋɡoʊ/","芒果","This mango is very sweet.","这个芒果很甜。"],
+  ["durian","/ˈdʊriən/","榴莲","Do you like durian?","你喜欢榴莲吗？","新加坡人叫它“水果之王”。"],
+  ["watermelon","/ˈwɔːtərmelən/","西瓜","One slice of watermelon, please.","请给我一片西瓜。"],
+  ["grapes","/ɡreɪps/","葡萄","I bought some grapes.","我买了一些葡萄。"],
+  ["papaya","/pəˈpaɪə/","木瓜","Papaya is good for you.","木瓜对身体好。"],
+  ["potato","/pəˈteɪtoʊ/","土豆；马铃薯","Two potatoes, please.","请给我两个土豆。"],
+  ["tomato","/təˈmeɪtoʊ/","西红柿；番茄","I put tomato in the soup.","我在汤里放了番茄。"],
+  ["carrot","/ˈkærət/","胡萝卜","Carrots are good for your eyes.","胡萝卜对眼睛好。"],
+  ["onion","/ˈʌnjən/","洋葱","No onion, please.","请不要放洋葱。"],
+  ["garlic","/ˈɡɑːrlɪk/","蒜","I like garlic.","我喜欢蒜。"],
+  ["cabbage","/ˈkæbɪdʒ/","包菜；卷心菜","How much is the cabbage?","包菜多少钱？"]]},
+ {id:"feel", zh:"感觉心情", en:"Feelings", cards:[
+  ["sad","/sæd/","难过","I feel sad today.","我今天很难过。"],
+  ["angry","/ˈæŋɡri/","生气","Don't be angry.","别生气。"],
+  ["worried","/ˈwɜːrid/","担心","I am worried about my mother.","我很担心我妈妈。"],
+  ["scared","/skerd/","害怕","I am scared of dogs.","我怕狗。"],
+  ["sleepy","/ˈsliːpi/","困；想睡觉","I am sleepy after lunch.","午饭后我很困。"],
+  ["thirsty","/ˈθɜːrsti/","口渴","I am thirsty. Can I have water?","我口渴，可以给我水吗？","th 要咬舌，不是 s。"],
+  ["I'm full","/aɪm fʊl/","我吃饱了","No more, thank you. I'm full.","不用了，谢谢，我吃饱了。"],
+  ["bored","/bɔːrd/","无聊","I am bored at home.","我在家很无聊。"],
+  ["excited","/ɪkˈsaɪtɪd/","兴奋；很期待","I am excited about the trip.","我很期待这次旅行。"],
+  ["nervous","/ˈnɜːrvəs/","紧张","I am nervous about the interview.","面试让我很紧张。"],
+  ["lonely","/ˈloʊnli/","孤单","I feel lonely sometimes.","我有时候觉得孤单。"],
+  ["I feel better","/aɪ fiːl ˈbetər/","我好多了","I feel better today.","我今天好多了。"]]}
+];
+D.splice(D.findIndex(t => t.id === "hawker"), 0, ...NEW_V3_BASIC);
+
+const NEW_V3_SG = [
+ {id:"places", zh:"附近的地方", en:"Places nearby", stage:2, cards:[
+  ["wet market","/wet ˈmɑːrkɪt/","巴刹；菜市场","I buy fish at the wet market.","我在巴刹买鱼。","新加坡的菜市场叫 wet market，地上常常是湿的。"],
+  ["post office","/ˈpoʊst ˌɒfɪs/","邮局","Where is the post office?","邮局在哪里？"],
+  ["library","/ˈlaɪbreri/","图书馆","The library is free.","图书馆是免费的。"],
+  ["park","/pɑːrk/","公园","Let's walk in the park.","我们去公园走走吧。"],
+  ["police station","/pəˈliːs ˌsteɪʃən/","警察局","The police station is near here.","警察局就在附近。"],
+  ["community centre","/kəˈmjuːnəti ˌsentər/","民众俱乐部","I take a class at the community centre.","我在民众俱乐部上课。","新加坡人常简称 CC。"],
+  ["shopping mall","/ˈʃɒpɪŋ mɔːl/","购物中心","The shopping mall is very cold.","购物中心里很冷。"],
+  ["food court","/ˈfuːd kɔːrt/","美食广场","Let's eat at the food court.","我们去美食广场吃吧。","商场里有冷气的熟食中心。"],
+  ["pharmacy","/ˈfɑːrməsi/","药店","You can buy it at the pharmacy.","你可以在药店买到。","ph 读 f。"],
+  ["money changer","/ˈmʌni ˌtʃeɪndʒər/","换钱的店","Is there a money changer here?","这里有换钱的店吗？"],
+  ["void deck","/ˈvɔɪd dek/","组屋楼下空地","Meet me at the void deck.","在组屋楼下等我。","新加坡组屋一楼的空地，可以坐、可以办活动。"],
+  ["petrol station","/ˈpetrəl ˌsteɪʃən/","加油站","Turn left at the petrol station.","在加油站左转。"],
+  ["school","/skuːl/","学校","My son's school is near.","我儿子的学校很近。"]]},
+ {id:"dir", zh:"问路方向", en:"Directions", stage:2, cards:[
+  ["turn left","/tɜːrn left/","左转","Turn left at the traffic light.","在红绿灯左转。"],
+  ["turn right","/tɜːrn raɪt/","右转","Turn right after the bank.","过了银行右转。"],
+  ["go straight","/ɡoʊ streɪt/","直走","Go straight for five minutes.","直走五分钟。"],
+  ["opposite","/ˈɒpəzɪt/","对面","The clinic is opposite the MRT.","诊所在地铁站对面。"],
+  ["next to","/ˈnekst tuː/","旁边","The ATM is next to the shop.","提款机在商店旁边。"],
+  ["behind","/bɪˈhaɪnd/","后面","The bus stop is behind the mall.","巴士站在商场后面。"],
+  ["in front of","/ɪn ˈfrʌnt əv/","前面","Wait for me in front of the bank.","在银行前面等我。"],
+  ["upstairs","/ʌpˈsterz/","楼上","The toilet is upstairs.","厕所在楼上。"],
+  ["downstairs","/daʊnˈsterz/","楼下","The food court is downstairs.","美食广场在楼下。"],
+  ["corner","/ˈkɔːrnər/","拐角","The shop is at the corner.","商店在拐角那里。"],
+  ["traffic light","/ˈtræfɪk laɪt/","红绿灯","Stop at the traffic light.","在红绿灯停下。"],
+  ["cross the road","/krɒs ðə roʊd/","过马路","Be careful when you cross the road.","过马路要小心。"],
+  ["this way","/ðɪs weɪ/","这边走","This way, please.","请这边走。"]]}
+];
+D.splice(D.findIndex(t => t.id === "festival") + 1, 0, ...NEW_V3_SG);
+
+const NEW_V3_WORK = [
+ {id:"bank", zh:"银行与证件", en:"Bank & documents", stage:5, cards:[
+  ["passport","/ˈpæspɔːrt/","护照","Please bring your passport.","请带上你的护照。"],
+  ["work permit","/ˈwɜːrk ˌpɜːrmɪt/","工作准证","Can I see your work permit?","可以看看你的工作准证吗？"],
+  ["open an account","/ˈoʊpən ən əˈkaʊnt/","开户","I want to open an account.","我想开一个银行户口。"],
+  ["transfer","/ˈtrænsfɜːr/","转账","I want to transfer money.","我想转账。"],
+  ["exchange rate","/ɪksˈtʃeɪndʒ reɪt/","汇率","What is the exchange rate today?","今天的汇率是多少？"],
+  ["balance","/ˈbæləns/","余额","Check your balance at the ATM.","在提款机查余额。"],
+  ["top up","/ˈtɒp ʌp/","充值","I need to top up my card.","我要给卡充值。"],
+  ["bill","/bɪl/","账单","I pay the phone bill online.","我在网上付电话费。"],
+  ["fee","/fiː/","手续费","Is there a fee?","要手续费吗？"],
+  ["form","/fɔːrm/","表格","Please fill in this form.","请填这张表格。"],
+  ["sign here","/saɪn hɪr/","在这里签名","Please sign here.","请在这里签名。","g 不发音：sign 读 sine。"],
+  ["copy","/ˈkɒpi/","复印件；副本","Please give me a copy.","请给我一份复印件。"]]}
+];
+D.splice(D.findIndex(t => t.id === "rent") + 1, 0, ...NEW_V3_WORK);
+
+
 const CLINIC = [
  {t:"th 和 s",ipa:"/θ/ /s/",m:["th","s"],p:"th：舌尖伸到上下牙之间吹气。s：牙齿合上，舌头藏在里面。中文没有 th，所以常把 think 读成 sink。",pairs:[["think","sink"],["thick","sick"],["mouth","mouse"]]},
  {t:"r 和 l",ipa:"/r/ /l/",m:["r","l"],p:"r：嘴唇微圆，舌头往后缩，不碰任何地方。l：舌尖顶住上牙后面。读错会把 rice（米饭）说成 lice（虱子）。",pairs:[["right","light"],["rice","lice"],["read","lead"]]},
@@ -1696,7 +1829,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-2afbda8f.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-74b044ef.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -2221,6 +2354,30 @@ function renderXy(c){
     (d !== undefined ? `<button class="go-drill" type="button" data-drill-go="${d}">看嘴型 ›</button>` : "");
   box.hidden = false;
 }
+Object.assign(EMO, {   /* vocabulary v3 */
+ "bed":"🛏️","sofa":"🛋️","bathroom":"🛁","fridge":"🧊","washing machine":"🫧","pillow":"💤","blanket":"🛌","cupboard":"🗄️","mirror":"🪞","plug":"🔌",
+ "sleep":"😴","work":"👷","open":"🔓","close":"🔒","help":"🆘","know":"💡","need":"🙏","like":"👍","give":"🎁","take":"🤲","find":"🔍","learn":"📖",
+ "long":"📏","short":"🤏","fast":"⚡","slow":"🐢","full":"🈵","empty":"🫙","beautiful":"🌸",
+ "hair":"💇","face":"🙂","neck":"🦒","back":"🔙","stomach":"🤰","knee":"🦵","shoulder":"💪",
+ "skirt":"👗","jeans":"👖","bag":"👜","watch":"⌚","belt":"🪢","sweater":"🧶",
+ "apple":"🍎","banana":"🍌","mango":"🥭","durian":"🌰","watermelon":"🍉","grapes":"🍇","papaya":"🍈","potato":"🥔","tomato":"🍅","carrot":"🥕","onion":"🧅","garlic":"🧄","cabbage":"🥬",
+ "sad":"😢","angry":"😠","worried":"😟","scared":"😨","sleepy":"🥱","thirsty":"🥤","I'm full":"😌🍽️","bored":"😑","excited":"🤩","nervous":"😬","lonely":"🧍","I feel better":"😊👍",
+ "wet market":"🐟","post office":"📮","library":"📚","park":"🌳","police station":"👮","community centre":"🏢","shopping mall":"🛍️","food court":"🍱","pharmacy":"💊","money changer":"💱","void deck":"🏘️","petrol station":"⛽","school":"🏫",
+ "turn left":"⬅️","turn right":"➡️","go straight":"⬆️","opposite":"↔️","next to":"👫","behind":"🔙","in front of":"🔜","upstairs":"⬆️🪜","downstairs":"⬇️🪜","corner":"↩️","traffic light":"🚦","cross the road":"🚸","this way":"👉",
+ "passport":"🛂","work permit":"🪪","open an account":"🏦","transfer":"💸","exchange rate":"💱","balance":"💰","top up":"➕💳","bill":"🧾","fee":"🪙","form":"📝","sign here":"✍️","copy":"📄"
+});
+Object.assign(XY, {
+ "bed":"白德|结尾 d 轻轻停住|4","sofa":"搜发","bathroom":"巴斯润姆|th 要咬舌，不是 f|0","fridge":"弗瑞吉|r 不碰上颚|1","washing machine":"沃心 么新","pillow":"皮楼|l 舌尖顶住上牙后面|1","blanket":"布兰肯特","cupboard":"卡伯德|p 不发音","mirror":"米惹|r 不碰上颚|1","plug":"普拉格|结尾 g 轻轻停住|4",
+ "sleep":"斯利普|ee 要拖长|3","work":"沃克|or 舌头卷起来","open":"欧盆","close":"克楼兹|结尾是振动的 z","help":"嘿欧普","know":"闹|k 不发音","need":"尼德|ee 要拖长|3","like":"莱克","give":"给夫|结尾 v 上牙咬下唇|2","take":"忒克","find":"范德|f 上牙轻咬下唇","learn":"勒恩|舌头卷起来",
+ "long":"龙","short":"受特","fast":"发斯特","slow":"斯楼","full":"富欧|l 舌尖顶住上牙后面|1","empty":"艾姆踢","beautiful":"比优踢佛",
+ "hair":"嘿尔","face":"费斯","neck":"耐克","back":"拜克|a 嘴巴张大","stomach":"斯达么克|ch 读 k","knee":"尼|k 不发音","shoulder":"首德|l 舌尖顶住上牙后面|1",
+ "skirt":"斯克特","jeans":"金斯|结尾是振动的 z","bag":"拜格|a 嘴巴张大","watch":"沃曲","belt":"贝欧特","sweater":"斯维特|w 嘴唇圆，不是 v",
+ "apple":"艾坡|a 嘴巴张大","banana":"巴南呐","mango":"芒狗","durian":"督瑞恩","watermelon":"沃特麦伦","grapes":"格瑞普斯|r 不碰上颚|1","papaya":"怕派呀","potato":"坡忒头","tomato":"头梅头","carrot":"凯瑞特|r 不碰上颚|1","onion":"昂年","garlic":"嘎里克","cabbage":"凯比吉",
+ "sad":"赛德|a 嘴巴张大","angry":"安格瑞","worried":"沃瑞德","scared":"斯开尔德","sleepy":"斯利皮","thirsty":"瑟斯踢|th 要咬舌，不是 s|0","I'm full":"爱姆 富欧","bored":"波德","excited":"伊克赛踢德","nervous":"讷维斯|v 上牙咬下唇|2","lonely":"楼恩利","I feel better":"爱 菲欧 白特|f 上牙轻咬下唇",
+ "wet market":"威特 马克特","post office":"剖斯特 奥菲斯","library":"莱布瑞瑞|r 不碰上颚|1","park":"帕克","police station":"破利斯 斯得申","community centre":"克谬尼踢 森特","shopping mall":"沙拼 猫欧","food court":"副德 扣特","pharmacy":"发么西|ph 读 f","money changer":"马尼 前者","void deck":"沃伊德 戴克|v 上牙咬下唇|2","petrol station":"佩特若 斯得申","school":"斯固欧",
+ "turn left":"特恩 莱夫特","turn right":"特恩 瑞特|r 不碰上颚|1","go straight":"够 斯垂特","opposite":"奥坡兹特","next to":"耐克斯特 吐","behind":"比害恩德","in front of":"因 弗朗特 奥夫","upstairs":"阿普斯戴尔斯","downstairs":"当斯戴尔斯","corner":"扣呢","traffic light":"抽非克 莱特","cross the road":"克若斯 则 肉德|th 要咬舌|0","this way":"迪斯 威|th 要咬舌并振动|0",
+ "passport":"帕斯坡特","work permit":"沃克 珀密特","open an account":"欧盆 恩 额抗特","transfer":"传斯佛","exchange rate":"伊克斯琴吉 瑞特","balance":"拜伦斯","top up":"套普 阿普","bill":"比欧","fee":"菲|f 上牙轻咬下唇","form":"佛姆","sign here":"赛恩 嘿尔|g 不发音","copy":"靠皮"
+});
 function drillFor(tip){
   if(/th/.test(tip)) return 0;
   if(/(^|[^a-z])v([^a-z]|$)/i.test(tip)) return 2;
