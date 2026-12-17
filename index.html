@@ -104,7 +104,8 @@ header p{margin:4px 0 0;color:var(--muted);font-family:var(--f-zh);font-size:.95
 .ls-msg{margin:0;min-height:1.2em;text-align:center;font:600 .95rem var(--f-zh);color:var(--jade)}
 .ls-opt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.92rem}
 .ls-opt > span{min-width:4.5em;color:var(--muted)}
-.spd-bar{margin-top:10px}.spd-bar .ls-opt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--f-zh)}
+.spd-inline .ls-opt{display:flex;gap:6px;align-items:center;font-family:var(--f-zh);font-size:.9rem}.spd-inline .seg button{min-height:36px}
+.set-h{margin:0 0 4px;font:700 1rem/1.3 var(--f-zh);color:var(--ink)}
 .seg{display:inline-flex;gap:4px;background:var(--line);padding:3px;border-radius:12px;flex-wrap:wrap}
 .seg button{border:none;background:transparent;color:var(--muted);min-height:40px;padding:6px 12px;border-radius:9px;font:600 .9rem var(--f-zh);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--jade);box-shadow:0 1px 4px -2px rgba(0,0,0,.3)}
@@ -646,8 +647,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="hdr-tools">
       <button class="tool" id="tourBtn" type="button">❓ 怎么用（看教学）</button>
       <button class="tool" id="bigBtn" type="button" aria-pressed="false">🔠 大字</button>
+      <div class="spd-inline"><div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div></div>
     </div>
-    <div class="spd-bar"><div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div></div>
   </header>
 
   <div class="wx-tip" id="wxTip" hidden><span>💬 你正在微信里使用。没有声音时：① 调大音量、关掉静音；② 点右上角「…」→「在浏览器打开」。<br><small>注意：微信里和浏览器里的学习进度是分开保存的，最好一直用同一个。</small></span><button type="button" id="wxTipX" aria-label="关闭">✕</button></div>
@@ -725,7 +726,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <div id="wordMode" class="stack">
   <button class="next-up" type="button" id="nextUp" hidden></button>
-  <div class="rail"><p class="hint">👉 点一个主题开始学。主题可以用手指左右滑动，看到更多。</p><nav class="topics" id="topics" aria-label="主题"></nav></div>
+  <div class="panel ls-intro"><h3>📇 单词卡 · 一个一个学</h3><p class="desc">看图，点 <b>🔊 听发音</b>，跟着大声说 3 遍。听不清就点 <b>🐢 慢速</b>。学完点 <b>🎯 测一测</b>。</p></div>
+  <div class="rail"><p class="hint">👉 选一个主题（可以左右滑动看更多）</p><nav class="topics" id="topics" aria-label="主题"></nav></div>
   <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
   <div class="intro pat" id="patIntro" hidden></div>
@@ -740,7 +742,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="sbreak" id="sbreak" hidden></div>
     <div class="speak-row">
       <button class="btn btn-play" id="play" type="button"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>听发音</button>
-      <button class="btn btn-slow" id="slow" type="button"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4V6h-2v7.4l5 3 1-1.7-4-2.3z"/></svg>慢速</button>
+      <button class="btn btn-slow" id="slow" type="button">🐢 慢速</button>
     </div>
     <p class="hint">👆 点上面的按钮听读音，跟着大声说 3 遍。</p>
     <button class="reveal" id="reveal" type="button" hidden>先猜一猜意思，再点这里看中文 👀</button>
@@ -764,15 +766,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <p class="hint">👈👉 也可以用手指在卡片上左右滑动，换上一个 / 下一个。</p>
   <button class="btn btn-ghost to-listen" id="toListen" type="button">🎧 不想一个个按？自动播放这个主题</button>
 
+  <div class="panel ls-set"><h4 class="set-h">⚙️ 设置</h4>
+  <div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div>
   <div class="opts">
     <label><input type="checkbox" id="optAuto"> 翻卡自动朗读</label>
     <label><input type="checkbox" id="optHide"> 先隐藏中文和图片（自我测试）</label>
     <label><input type="checkbox" id="optXy"> 显示谐音（用中文字帮助记读音）</label>
   </div>
   </div>
+  </div>
 
   <div id="phonicsMode" class="stack" hidden>
-    <div class="rail"><p class="hint">👉 拼读课请按顺序学：① → ⑥。可以左右滑动。</p><nav class="topics" id="lessons" aria-label="拼读课"></nav></div>
+    <div class="panel ls-intro"><h3>🔤 拼读 · 看字母就会读</h3><p class="desc">学每个字母的<b>声音</b>，再把声音拼成单词。请按顺序学 ① → ⑥。</p></div>
+    <div class="rail"><p class="hint">👉 选一课（按顺序 ① → ⑥，可以左右滑动看更多）</p><nav class="topics" id="lessons" aria-label="拼读课"></nav></div>
     <div class="ls-modebar"><span>播放方式</span><div class="seg"><button type="button" data-pxmode="auto" aria-pressed="false">▶ 自动播放</button><button type="button" data-pxmode="tap" aria-pressed="true">👆 点着听</button></div></div>
     <div class="intro" id="lessonIntro"></div>
     <div class="mouthbox" id="mouthBox" aria-live="polite"><p class="m-empty">👄 点“字母音”、嘴型图或字母块，这里会显示嘴巴应该怎么动。</p></div>
@@ -788,7 +794,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <button class="btn btn-ghost ls-skip" type="button" id="pxNext" aria-label="下一个">⏭</button>
       </div>
       <p class="ls-msg" id="pxMsg" aria-live="polite"></p>
-      <div class="panel ls-set"><div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div><div class="ls-opt"><span>中文声音</span><div class="seg"><button type="button" data-zhv="phone" aria-pressed="true">📱 手机自带（更自然）</button><button type="button" data-zhv="rec" aria-pressed="false">🎙️ 内置录音</button></div><span class="zhv-note hint-sm"></span></div><div class="opts"><label><input type="checkbox" id="pxZhOn" checked> 读中文讲解（每一课开头也会讲解）</label>
+      <div class="panel ls-set"><h4 class="set-h">⚙️ 设置</h4><div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div><div class="ls-opt"><span>中文声音</span><div class="seg"><button type="button" data-zhv="phone" aria-pressed="true">📱 手机自带（更自然）</button><button type="button" data-zhv="rec" aria-pressed="false">🎙️ 内置录音</button></div><span class="zhv-note hint-sm"></span></div><div class="opts"><label><input type="checkbox" id="pxZhOn" checked> 读中文讲解（每一课开头也会讲解）</label>
         <label><input type="checkbox" id="pxChain" checked> 一课听完，自动接下一课</label></div></div>
     </div>
     <div id="lessonBody"></div>
@@ -796,8 +802,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 
   <div id="listenMode" class="stack" hidden>
-    <div class="panel ls-intro"><h3>🎧 听力模式 · 不用动手</h3><p class="desc">按 ▶ 后自动一个接一个读：<b>先读英文</b>（第二遍慢速）→ <b>再读中文意思</b> → <b>再读例句</b>。坐车、做饭、走路时都可以听。</p></div>
-    <div class="rail"><p class="hint">👉 选一个主题（可以左右滑动）：</p><nav class="topics" id="lsTopics" aria-label="听力主题"></nav></div>
+    <div class="panel ls-intro"><h3>🎧 听力 · 不用动手</h3><p class="desc">按 ▶ 后自动一个接一个读：<b>先读英文</b>（第二遍慢速）→ <b>再读中文意思</b> → <b>再读例句</b>。坐车、做饭、走路时都可以听。</p></div>
+    <div class="rail"><p class="hint">👉 选一个主题（可以左右滑动看更多）</p><nav class="topics" id="lsTopics" aria-label="听力主题"></nav></div>
     <div class="ls-modebar"><span>播放方式</span><div class="seg"><button type="button" data-lsmode="auto" aria-pressed="true">▶ 自动播放</button><button type="button" data-lsmode="tap" aria-pressed="false">👆 点着听</button></div></div>
     <p class="hint" id="lsTapHint" hidden>👆 点“英文”听读音（再点一次是慢速），点“中文”听意思，点“例句”听句子。用下面的按钮换词。</p>
     <div class="card ls-card" aria-live="polite">
@@ -825,7 +831,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="hint">💡 播放时屏幕会保持亮着。如果手机锁屏，声音会停；打开手机再按 ▶ 就能接着听。想全部慢速，可以打开上面的 🐢 全部慢速。</p>
   </div>
   <div id="talkMode" class="stack" hidden>
-    <div class="rail"><p class="hint">👉 选一个生活场景。先“👂 听对话”，再“🎭 你来说”。可以左右滑动。</p><nav class="topics" id="dlgList" aria-label="对话场景"></nav></div>
+    <div class="panel ls-intro"><h3>🗣️ 对话 · 先听再说</h3><p class="desc">先点 <b>👂 听对话</b> 听整段，再点 <b>🎭 你来说</b>，轮到你说英文。</p></div>
+    <div class="rail"><p class="hint">👉 选一个生活场景（可以左右滑动看更多）</p><nav class="topics" id="dlgList" aria-label="对话场景"></nav></div>
     <div class="scene" id="scene"></div>
     <div class="subtabs" id="talkTabs" role="tablist" aria-label="对话模式">
       <button class="subtab" type="button" role="tab" id="tvListen" aria-selected="true">👂 ① 听对话</button>
@@ -841,6 +848,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <div id="testMode" class="stack" hidden>
     <div id="testHome" class="stack">
+      <div class="panel ls-intro"><h3>🎯 测试 · 看看记住了没有</h3><p class="desc">每天做一次 <b>今日复习</b>：忘了的词会再出现，记住的会慢慢变成“掌握”。</p></div>
       <div class="today">
         <div><h3>今日复习</h3><p>到期复习 <b id="tDue">0</b> 个 · 新内容 <b id="tNew">0</b> 个</p></div>
         <button class="btn" type="button" id="tToday">👆 开始今日复习</button>
@@ -863,7 +871,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <p class="hint" id="qHow"></p>
         <div class="speak-row" id="qAudio">
           <button class="btn btn-play" type="button" id="qPlay"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>再听一遍</button>
-          <button class="btn btn-slow" type="button" id="qSlow">慢速</button>
+          <button class="btn btn-slow" type="button" id="qSlow">🐢 慢速</button>
         </div>
         <div class="q-show" id="qShow"></div>
         <div class="q-hint" id="qHint"></div>
@@ -1983,10 +1991,10 @@ function parseTiles(spec){
 const wordOf = spec => spec.split(" ").map(t => t.split("=")[0]).join("");
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 function renderLessons(){
-  $("lessons").innerHTML = PH.map((l,i)=>`<button class="topic" type="button" data-i="${i}" aria-pressed="${i===lesson}">${l.zh}</button>`).join("");
+  $("lessons").innerHTML = PH.map((l,i)=>`<button class="topic" type="button" data-i="${i}" aria-pressed="${i===lesson}">${l.zh}${(st => st.n ? `<small>${st.c[3]}/${st.n}</small>` : "")(groupStat(l.id))}</button>`).join("");
   const L = PH[lesson];
   prefetch(L.id);
-  $("lessonIntro").innerHTML = `<h3>${L.title}</h3><p>${L.intro}</p><button class="mini mini-l px-introbtn" id="pxIntroSay" type="button">🔊 听中文说明</button>`;
+  $("lessonIntro").innerHTML = `<h3>${L.title}</h3><p>${L.intro}</p><button class="mini mini-l px-introbtn" id="pxIntroSay" type="button">🔊 中文讲解</button>`;
   if(L.letters){
     $("lessonBody").innerHTML = '<p class="hint" style="margin-bottom:10px">👆 点绿色“字母音”或嘴巴图，听这个字母的声音；点下面的单词，听例词。</p><div class="letters">' + L.letters.map((l, li) => `
       <div class="lt"><div class="lt-big"><span>${l[0].toUpperCase()}${l[0]}</span><button class="lt-m" type="button" data-m="${l[0]}" data-say="${l[1]}" data-rate=".7" aria-label="看 ${l[0]} 的嘴型">${mouthHTML(l[0], true)}</button></div><div class="lt-ipa">${l[2]}</div>
@@ -2735,7 +2743,7 @@ const lsTopics = () => D.map((t, i) => ({t, i})).filter(x => x.t.cards && x.t.ca
 function lsTopicName(t){ return (t.stage === 2 ? "🇸🇬 " : t.stage === 3 ? "💬 " : t.stage === 5 ? "💼 " : t.stage === 6 ? "🇺🇸 " : "") + t.zh; }
 function renderListen(){
   if(LS.ti < 0 || !D[LS.ti]) LS.ti = typeof topic === "number" && D[topic] ? topic : 0;
-  $("lsTopics").innerHTML = lsTopics().map(({t, i}) => `<button class="topic${i === LS.ti ? " on" : ""}" type="button" data-lt="${i}" aria-pressed="${i === LS.ti}">${esc(lsTopicName(t))} <small>${t.cards.length}</small></button>`).join("");
+  $("lsTopics").innerHTML = lsTopics().map(({t, i}) => `<button class="topic${i === LS.ti ? " on" : ""}" type="button" data-lt="${i}" aria-pressed="${i === LS.ti}">${esc(lsTopicName(t))}<small>${knownCount(i)}/${t.cards.length}</small></button>`).join("");
   const on = $("lsTopics").querySelector(".on"); if(on) on.scrollIntoView({block:"nearest", inline:"center"});
   const o = opts.ls;
   document.querySelectorAll("#listenMode [data-lsrep]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lsrep === o.rep));
@@ -3267,7 +3275,7 @@ function renderTalk(){
   $("tvPlay").setAttribute("aria-selected", talkView === "play");
   if(talkView === "listen"){
     $("talkBody").innerHTML = `<div class="t-ctrl"><button class="btn btn-play" type="button" id="tPlayAll">▶ 播放整段对话</button>
-      <div class="opts" style="flex-direction:row;gap:18px;flex-wrap:wrap"><label><input type="checkbox" id="tSlow"${opts.tSlow ? " checked" : ""}> 慢速</label><label><input type="checkbox" id="tZh"${opts.tZh === false ? "" : " checked"}> 显示中文</label><label><input type="checkbox" id="tZhSay"${opts.tZhSay ? " checked" : ""}> 每句后读中文</label></div></div>
+      <div class="opts" style="flex-direction:row;gap:18px;flex-wrap:wrap"><label><input type="checkbox" id="tZh"${opts.tZh === false ? "" : " checked"}> 显示中文</label><label><input type="checkbox" id="tZhSay"${opts.tZhSay ? " checked" : ""}> 每句后读中文</label></div></div>
       <div class="chat${opts.tZh === false ? " nozh" : ""}" id="chat">${d.lines.map((_, i) => bubHTML(d, i)).join("")}</div>
       <p class="hint">👆 点任何一句，可以单独再听一次。听熟了，就点上面的“🎭 ② 你来说”。</p>
       <button class="btn btn-slow" type="button" id="tGoPlay" style="justify-content:center;font-family:var(--f-zh)">🎭 我准备好了，换我来说 ›</button>`;
@@ -3291,7 +3299,7 @@ async function playAll(){
     const b = document.querySelector(`#chat .bub[data-li="${i}"]`);
     document.querySelectorAll(".bub.playing").forEach(x => x.classList.remove("playing"));
     if(b){ b.classList.add("playing"); b.scrollIntoView({block:"nearest", behavior:"smooth"}); }
-    await talkSay(d.lines[i].en, d.lines[i].s, opts.tSlow ? .6 : .88);
+    await talkSay(d.lines[i].en, d.lines[i].s, .88);
     if(run !== talkRun) return;
     if(opts.tZhSay){ await wait(300); if(run !== talkRun) return; await sayZh(d.lines[i].zh); if(run !== talkRun) return; }
     await wait(350);
@@ -3378,7 +3386,7 @@ $("talkBody").addEventListener("click", e => {
   if(e.target.closest("#tAgain")){ let j = RP.i - 1; while(j >= 0 && d.lines[j].s !== "them") j--; if(j >= 0) talkSay(d.lines[j].en, "them", .75); return; }
   const o = e.target.closest(".r-opt"); if(o && RP && !o.disabled){ pickReply(+o.dataset.k, o); return; }
   const be = e.target.closest(".b-en");
-  if(be){ stopTalk(); const l = d.lines[+be.dataset.li]; talkSay(l.en, l.s, opts.tSlow ? .6 : .85); }
+  if(be){ stopTalk(); const l = d.lines[+be.dataset.li]; talkSay(l.en, l.s, .88); }
   const bz = e.target.closest(".b-zh");
   if(bz){ stopTalk(); sayZh(d.lines[+bz.dataset.zi].zh); }
 });
@@ -3425,7 +3433,8 @@ function renderGameHub(){
   const b = GB(), learned = ITEMS.filter(i => i.kind === "word" && picOf(i) && lvl(i.key) >= 1).length;
   const best = (t) => t ? `🏆 最好成绩：${t}` : "还没玩过";
   $("gameHub").innerHTML = `
-    <p class="hint">👉 选一个游戏。每个游戏练不同的本领，答对答错都会记进“进度”。</p>
+    <div class="panel ls-intro"><h3>🎮 游戏 · 边玩边练</h3><p class="desc">用麻将、扑克等游戏练学过的英文。答对答错都会记进 <b>📈 进度</b>。</p></div>
+    <p class="hint">👉 先选用哪些词，再选一个游戏</p>
     <div class="panel"><p class="sub" style="margin:0">麻将和抢答用哪些词？</p>
       <div class="chips" id="gScope">${[{id:"learned", zh:`⭐ 我学过的（${learned}）`}, ...scopeTopics().map(t => ({id:t.id, zh:(t.stage === 2 ? "🇸🇬 " : t.stage === 5 ? "💼 " : t.stage === 6 ? "🇺🇸 " : "") + t.zh}))]
         .map(c => `<button class="topic" type="button" data-scope="${c.id}" aria-pressed="${c.id === gScope}">${c.zh}</button>`).join("")}</div>
@@ -3456,10 +3465,10 @@ function renderGameHub(){
         <p>客人用英语点餐，你听懂后备好餐点，再按“上菜”。</p><span class="g-best">${best(b.hawker && `服务 ${b.hawker.served} 位客人 · ${b.hawker.coins} 🪙`)}</span>
         <button class="btn btn-play" type="button" data-game="hawker">▶ 开始</button></div>
     </div>
-    <div class="panel" id="gDiff"><p class="sub" style="margin:0">难度</p>
+    <div class="panel ls-set" id="gDiff"><h4 class="set-h">⚙️ 设置</h4><p class="sub" style="margin:0">难度</p>
       <div class="chips"><button class="topic" type="button" data-diff="easy" aria-pressed="${!opts.gHard}">👀 简单：听声音 + 看英文</button><button class="topic" type="button" data-diff="hard" aria-pressed="${!!opts.gHard}">🔊 挑战：只听声音（分数 ×2）</button></div>
-      <p class="desc">刚开始请选“简单”。听得懂了，再试“挑战”。</p></div>
-    <label class="opts"><span style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="gSfx"${opts.sfx === false ? "" : " checked"}> 游戏音效（叮、啵）</span></label>`;
+      <p class="desc">刚开始请选“简单”。听得懂了，再试“挑战”。</p>
+      <div class="opts"><label><input type="checkbox" id="gSfx"${opts.sfx === false ? "" : " checked"}> 游戏音效（叮、啵）</label></div></div>`;
   setTimeout(applyPulses, 30);
 }
 const gMul = () => opts.gHard ? 2 : 1;
