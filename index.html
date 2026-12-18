@@ -3146,7 +3146,7 @@ async function pxLoop(run, withIntro){
   while(pxLive(run)){
     const L = PH[lesson], items = pxItems(L), it = items[PX.ii];
     prefetch(L.id); prefetch("zh-ph");
-    if(withIntro && PX.ii === 0 && opts.px.zh){ $("pxMsg").textContent = "📖 " + L.title; if(!await pxZhSay(pxIntroZh(L), run)) return; if(!await pxWait(700, run)) return; $("pxMsg").textContent = ""; }
+    /* lesson introduction is no longer read aloud in auto-play; it stays on screen, and 🔊 中文讲解 reads it on request */
     withIntro = false;
     renderPx("en");
     if(it.kind === "letter"){
