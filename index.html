@@ -661,7 +661,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <li><b>看图片：</b>每张卡片上的图片帮你理解这个词的意思。</li>
       <li><b>谐音：</b>灰色“谐音”是用中文字模仿的大概读音，帮你开始时记住。⚠ 红色提示表示这个谐音<b>不准</b>，请点“看嘴型”学正确的读法。会读以后，可以在下面关掉“显示谐音”。</li>
       <li><b>听发音：</b>点绿色“听发音”按钮，听一遍正常速度的读音。</li>
-      <li><b>慢速跟读：</b>点“慢速”，一边听一边跟着大声读，重复 3 次。</li>
+      <li><b>慢速跟读：</b>点“🐢 慢速”，一边听一边跟着大声读，重复 3 次。</li>
+      <li><b>英文速度：</b>页面上方的 <b>🐢 英文速度</b> 选“慢”，所有英文都会一小段一小段慢慢读（每个词还是正常读音）。</li>
+      <li><b>🎧 听力：</b>不想一个个按？点上方“听力”，选“自动播放”：先读英文，再读中文意思，再读例句。也可以选“点着听”，自己点哪句听哪句。</li>
+      <li><b>中文声音：</b>在“听力”或“拼读”的 ⚙️ 设置里，可以选 📱 手机自带 或 🎙️ 内置录音。微信和部分安卓手机只能用内置录音。</li>
       <li><b>看音标：</b>单词下面的符号（如 /həˈloʊ/）是音标，标出怎么读。“ˈ”后面的部分要读重一点。</li>
       <li><b>听例句：</b>点例句左边的 ▶ 圆形按钮，学习这个词在句子里怎么用。</li>
       <li><b>发音提示：</b>黄色框是专门给说中文的人的提示，告诉你哪里最容易读错。</li>
@@ -676,6 +679,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <li><b>🀄 英语麻将：</b>第一次玩有<b>教学局</b>，跟着发光的牌点就会。牌分三行：英文、图片、中文。找出<b>同一个意思</b>的 3 张，点选它们，再点“组成一组”。凑齐 <b>3 组</b>就胡了！找不到就点“摸牌”拿新牌，或者点“💡 提示”。</li>
       <li><b>🂡 英语跑得快：</b>三个人轮流出牌，谁先把 10 张出完谁赢。出的牌要和桌上同一种（单张、对子、三张、顺子），而且更大；出不了就点“不要”。3 最小，2 最大，炸弹（4 张一样）最大。你出牌时，要选出正确的英文说法，例如 <b>a pair of sevens</b>（一对 7）、<b>three Kings</b>（三张 K）。不会出就点“💡 提示”。</li>
       <li><b>🃏 英语 21 点：</b>先下注，再发牌。每张牌都会用英语读出来（two、seven、King…）。点数越接近 21 越好，超过 21 就爆了。“要牌”多拿一张，“停牌”就不拿了。停牌时要选出你点数的英文（例如 fifteen），答对加 5 个筹码。</li>
+      <li><b>🔢 听数字：</b>听英语说的价钱、时间、电话、日期或巴士号码，点出你听到的那个（13 还是 30？）。</li>
       <li><b>⚡ 快速应答：</b>60 秒内，别人用英语说一句话，你马上选出最合适的回答。答得越快分越高，答错扣 5 秒。</li>
       <li><b>🎈 听音抢答：</b>听到一个词，在气球飞走之前点对的那一个。越答越快！</li>
       <li><b>🐝 拼词闯关：</b>听单词，按顺序点字母拼出来。一共 4 关，有 3 颗心。</li>
@@ -685,20 +689,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </ol>
     <p class="help-faq" style="color:var(--ink)"><b>🗣️ 情景对话怎么学？</b></p>
     <ol>
-      <li><b>选场景：</b>点上方“对话”，选一个生活场景（小贩中心、超市、问路、德士、诊所、邻居）。</li>
-      <li><b>① 听对话：</b>点“播放整段对话”，两个不同的声音会把对话读出来，下面有中文。点任何一句可以再听一次。</li>
-      <li><b>② 你来说：</b>点“开始对话”。对方说完后轮到你，页面会告诉你想说的中文意思，你从 3 句英语里选对的那一句，然后<b>大声跟着读</b>。</li>
+      <li><b>选场景：</b>点上方“对话”，选一个生活场景（小贩中心、超市、问路、德士、诊所、邻居、上班第一天、请病假、冷气坏了）。</li>
+      <li><b>① 听对话：</b>点“▶ 播放整段对话”，两个不同的声音会把对话读出来，下面有中文。点任何一句可以再听一次。</li>
+      <li><b>② 你来说：</b>点“🎭 ② 你来说”，再点“▶ 开始对话”。对方说完后轮到你，页面会告诉你想说的中文意思，你从 3 句英语里选对的那一句，然后<b>大声跟着读</b>。</li>
       <li><b>选错了：</b>会告诉你为什么不对，再选一次就好。第一次就选对的句子，等级会升高。</li>
     </ol>
     <p class="help-faq" style="color:var(--ink)"><b>🔤 自然拼读怎么学？</b></p>
     <ol>
-      <li><b>切换模式：</b>点上方“自然拼读”进入拼读课。建议按顺序学：第 1 课 → 第 6 课。</li>
+      <li><b>切换模式：</b>点上方“拼读”进入拼读课。建议按顺序学：第 1 课 → 第 6 课。</li>
       <li><b>字母名和字母音：</b>每个字母有两个读法。“字母名”是背字母表时的读法（A 读 /eɪ/）；“字母音”是它在单词里发出的声音（A 在 apple 里读 /æ/）。拼读要用“字母音”。</li>
       <li><b>点字母块：</b>拼读课里每个彩色方块是一个音，点一下就能听到这个音。</li>
       <li><b>连起来读：</b>点“连起来读”，会一个音一个音地读出来，再慢慢连成整个单词。请跟着一起读！</li>
       <li><b>灰色字母：</b>灰色方块（如 cape 里的 e）是不发音的字母。</li>
       <li><b>看嘴型：</b>点任何一个音，上方的嘴型图会显示嘴唇、牙齿和舌头的位置。💨 表示送气，〰️ 表示喉咙振动，👃 表示声音从鼻子出来。两个嘴型中间有 → 的，表示嘴巴从第一个滑到第二个。</li>
-      <li><b>注意：</b>单独的音是手机语音模拟的，可能不太准。请以“整个词”和关键词的读音为准。</li>
+      <li><b>注意：</b>单独的音（如 buh、sss）很短，听起来会有点生硬。请以“整个词”的读音为准。</li>
     </ol>
     <p class="help-faq" style="color:var(--ink)"><b>🎯 测试和 📈 进度怎么用？</b></p>
     <ol>
@@ -830,7 +834,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <label><input type="checkbox" id="lsExOn" checked> 读例句</label>
       <label class="ls-auto-only"><input type="checkbox" id="lsChain" checked> 一个主题听完，自动接下一个</label></div>
     </div>
-    <p class="hint">💡 播放时屏幕会保持亮着。如果手机锁屏，声音会停；打开手机再按 ▶ 就能接着听。想全部慢速，可以打开上面的 🐢 全部慢速。</p>
+    <p class="hint">💡 播放时屏幕会保持亮着。如果手机锁屏，声音会停；打开手机再按 ▶ 就能接着听。想全部慢一点，把上面的 <b>🐢 英文速度</b> 选“慢”。</p>
   </div>
   <div id="talkMode" class="stack" hidden>
     <div class="panel ls-intro"><h3>🗣️ 对话 · 先听再说</h3><p class="desc">先点 <b>👂 听对话</b> 听整段，再点 <b>🎭 你来说</b>，轮到你说英文。</p></div>
@@ -1033,7 +1037,7 @@ const D = [
   ["Can I sit here?","/kæn aɪ sɪt hɪər/","我可以坐这里吗？","Excuse me, can I sit here?","打扰一下，我可以坐这里吗？"],
   ["I want this one","/aɪ wɒnt ðɪs wʌn/","我要这个","I want this one, please.","我要这个，谢谢。","this 的 th：舌尖放在牙齿之间，喉咙振动。"],
   ["chicken rice","/ˈtʃɪkɪn raɪs/","鸡饭","One chicken rice, please.","请给我一份鸡饭。","rice 的 r 舌头不碰上颚，不然变成 lice（虱子）。"],
-  ["coffee","/ˈkɔːfi/","咖啡","One coffee, less sweet.","一杯咖啡，少糖。","要少糖，就说 less sweet。"],
+  ["black coffee","/ˌblæk ˈkɔːfi/","黑咖啡（不加奶）","One black coffee, less sweet.","一杯黑咖啡，少糖。","要少糖，就说 less sweet。"],
   ["milk tea","/mɪlk tiː/","奶茶","Milk tea, no ice.","奶茶，不要冰。"],
   ["less sweet","/les swiːt/","少糖","Coffee, less sweet, please.","咖啡少糖，谢谢。"],
   ["no ice","/noʊ aɪs/","不要冰","Milo, no ice.","美禄，不要冰。"],
@@ -1831,7 +1835,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-938a89a8.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-7e1e8359.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -1874,7 +1878,7 @@ function stopClip(){
   if(AUD.fin){ const f = AUD.fin; AUD.fin = null; f(); }
 }
 function hush(){ stopClip(); try { if(window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){} hideSpk(); }
-/* "全部慢速" makes every sound in the app slow */
+/* English speed setting (正常 / 慢) */
 const effRate = r => (r || .9) * [1, .8][enSpd()];   /* only for the phone's English voice when a recording is missing */
 /* resolves true once a recording has played (or was stopped); false if none could be played */
 /* WeChat / older Android browsers: if Web Audio can't decode or stays muted, play the same clip with a plain <audio> element */
@@ -2371,6 +2375,21 @@ Object.assign(XY, {
  "turn left":"特恩 莱夫特","turn right":"特恩 瑞特|r 不碰上颚|1","go straight":"够 斯垂特","opposite":"奥坡兹特","next to":"耐克斯特 吐","behind":"比害恩德","in front of":"因 弗朗特 奥夫","upstairs":"阿普斯戴尔斯","downstairs":"当斯戴尔斯","corner":"扣呢","traffic light":"抽非克 莱特","cross the road":"克若斯 则 肉德|th 要咬舌|0","this way":"迪斯 威|th 要咬舌并振动|0",
  "passport":"帕斯坡特","work permit":"沃克 珀密特","open an account":"欧盆 恩 额抗特","transfer":"传斯佛","exchange rate":"伊克斯琴吉 瑞特","balance":"拜伦斯","top up":"套普 阿普","bill":"比欧","fee":"菲|f 上牙轻咬下唇","form":"佛姆","sign here":"赛恩 嘿尔|g 不发音","copy":"靠皮"
 });
+Object.assign(XY, {   /* audit Dec 2026: stage 5–6 cards get 谐音 like every other stage */
+ "black coffee":"布莱克 靠菲|f 上牙轻咬下唇",
+ "supervisor":"苏珀外泽","colleague":"考利格","staff pass":"斯达夫 帕斯","uniform":"尤尼佛姆","locker":"洛克","shift":"希夫特|sh 嘴唇向前嘟","night shift":"耐特 希夫特","break":"布瑞克|r 不碰上颚|1","lunch break":"兰曲 布瑞克","clock in":"克洛克 因","clock out":"克洛克 奥特","overtime":"欧佛泰姆|v 上牙咬下唇|2","training":"抽瑞宁","pantry":"潘踹","meeting":"米听|ee 要拖长|3","roster":"罗斯特",
+ "helmet":"嘿欧米特","safety boots":"赛夫踢 布茨","gloves":"格拉夫兹|v 上牙咬下唇|2","mask":"马斯克","safety vest":"赛夫踢 维斯特|v 上牙咬下唇|2","Be careful!":"比 开尔佛","Danger":"丹者","No entry":"楼 安踹","wet floor":"威特 佛楼","fire exit":"发尔 艾克塞特","fire extinguisher":"发尔 伊克斯丁格维舍","first aid":"佛斯特 爱德","I'm hurt":"爱姆 赫特","ladder":"莱德","heavy":"嘿维|v 上牙咬下唇|2","accident":"艾克西登特",
+ "payslip":"佩斯利普","pay day":"佩 戴","overtime pay":"欧佛泰姆 佩|v 上牙咬下唇|2","bonus":"波纳斯","annual leave":"安纽欧 利夫|结尾 v 上牙咬下唇|2","medical leave":"麦迪扣 利夫|结尾 v 上牙咬下唇|2","public holiday":"怕布利克 号利戴","apply for leave":"额普莱 佛 利夫","bank account":"班克 额抗特","ATM":"诶 踢 艾姆","PIN":"品","send money home":"森德 马尼 厚姆","deduction":"迪达克申",
+ "room":"如姆|r 不碰上颚|1","rent":"润特|r 不碰上颚|1","landlord":"兰德洛德","deposit":"迪泡兹特","contract":"康楚克特","air conditioner":"诶尔 肯迪申呢","broken":"布肉肯","leaking":"利金","repair":"瑞佩尔","electricity bill":"伊莱克垂西踢 比欧","laundry":"浪椎","quiet":"快俄特","dormitory":"多么托瑞","move in":"木夫 因|v 上牙咬下唇|2",
+ "gonna":"刚那","wanna":"万那","gotta":"嘎达|美式 t 像轻轻的 d","lemme":"莱米","gimme":"给米","dunno":"德诺","kinda":"开恩达","awesome":"奥森","cool":"酷欧","yeah":"耶","nope":"诺普","guys":"盖兹","bucks":"巴克斯","hang out":"夯 奥特","grab":"格瑞布","chill":"其欧","my bad":"麦 拜德","no worries":"诺 沃瑞斯","for real":"佛 瑞欧","what's up":"哇次 阿普",
+ "better":"白得|美式 t 像轻轻的 d","city":"西滴|美式 t 像轻轻的 d","little":"利豆|美式 t 像轻轻的 d","bottle":"巴豆|美式 t 像轻轻的 d","computer":"肯普优得|美式 t 像轻轻的 d","a lot of":"额 拉达夫|美式 t 像轻轻的 d","get it":"给迪特|美式 t 像轻轻的 d","what about":"哇达 爆特|美式 t 像轻轻的 d"
+});
+Object.assign(EMO, {
+ "black coffee":"☕",
+ "Sorry, can you say that again?":"🔁","Sorry, I don't understand.":"🤷","What does roster mean?":"❓📋","How do you spell it?":"🔤","Can you write it down, please?":"✍️","Can you show me?":"👀","Do you mean tomorrow?":"📅❓","My English is not very good.":"🙏","One moment, please.":"⏳",
+ "I have finished.":"✅","I need help with this.":"🆘","What should I do next?":"➡️❓","Is this correct?":"✔️❓","Where should I put this?":"📦❓","Sorry, I made a mistake.":"😓","I'm sick today. I can't come to work.":"🤒","I will be late. The bus is late.":"🚌⏰","Can I take leave next Friday?":"🗓️","Thank you for teaching me.":"🙏",
+ "How's it going?":"👋","I'm gonna grab a coffee.":"☕","Wanna hang out later?":"🙌","Sorry, I gotta go.":"🏃","Lemme check.":"🔍","I dunno, maybe tomorrow.":"🤔","Gimme a sec.":"✋","My bad!":"😅","No worries!":"👌","Sounds good!":"👍","Catch you later!":"✌️","That's so cool!":"😎"
+});
 function drillFor(tip){
   if(/th/.test(tip)) return 0;
   if(/(^|[^a-z])v([^a-z]|$)/i.test(tip)) return 2;
@@ -2534,17 +2553,25 @@ document.addEventListener("click", e => {
 
 const TOURS = {
   words: [
-    [".modes", "最上面有 4 个按钮：<b>单词</b>、<b>拼读</b>、<b>测试</b>、<b>进度</b>。点一下就可以换页面。"],
+    [".modes", "最上面有 7 个按钮：<b>单词</b>、<b>听力</b>、<b>拼读</b>、<b>对话</b>、<b>游戏</b>、<b>测试</b>、<b>进度</b>。点一下就可以换页面。"],
     ["#topics", "先点一个主题。建议从<b>“打招呼”</b>开始。🇸🇬 是新加坡生活用语，💬 是句子练习。主题可以用手指左右滑动。"],
     ["#play", "点这个<b>绿色按钮</b>，听英语读音。"],
-    ["#slow", "点<b>“慢速”</b>，听慢一点的读音，跟着大声说。"],
+    ["#slow", "点<b>“🐢 慢速”</b>，听慢一点的读音，跟着大声说。"],
     ["#xy", "这里是<b>谐音</b>，用中文字帮你记读音。看到红色 ⚠ 表示这个音要特别注意，可以点“看嘴型”。"],
     ["#next", "点<b>“下一个”</b>看下一张卡片。"],
     ["#know", "学完一个主题，点<b>“测一测”</b>做个小测验，看看记住了没有。"],
     ["#tourBtn", "以后忘了怎么用，随时点这里再看一次教学。字太小可以点<b>“大字”</b>。"]
   ],
+  listen: [
+    ["#lsTopics", "先选一个<b>主题</b>。主题可以用手指左右滑动。"],
+    ["#listenMode .ls-modebar", "<b>自动播放</b>：一个接一个读，不用动手。<b>点着听</b>：自己点哪句听哪句。"],
+    ["#lsPlay", "点这里<b>开始播放</b>：先读英文，再读中文意思，再读例句。"],
+    ["#listenMode .ls-set", "这里可以调<b>英文速度</b>、每个词读几遍、停顿长短和中文声音。"]
+  ],
   phonics: [
     ["#lessons", "拼读有 6 课，请<b>按顺序</b>学，从“① 字母音”开始。"],
+    ["#phonicsMode .ls-modebar", "<b>自动播放</b>：一个接一个读字母、单词和中文。<b>点着听</b>：自己点字母听。"],
+    ["#pxPlay", "点这里<b>开始播放</b>。"],
     ["#lessonBody .chip-sound, #lessonBody .tile, #lessonBody .vs-m", "点这里<b>听声音</b>。"],
     ["#mouthBox", "这里会画出<b>嘴巴应该怎么动</b>：嘴唇、牙齿、舌头的位置。"],
     ["#lessonBody [data-blend]", "点<b>“连起来读”</b>，一个音一个音地读，再连成整个单词。"],
@@ -2556,16 +2583,16 @@ const TOURS = {
   ],
   talk: [
     ["#dlgList", "先选一个<b>生活场景</b>，例如“小贩中心点餐”。"],
-    ["#scene", "这里说明<b>场景和人物</b>，黄色框是新加坡小知识。"],
+    ["#scene", "这里说明<b>场景和人物</b>，黄色框是小提示。"],
     ["#tPlayAll", "第一步：点这里<b>听整段对话</b>。两个不同的声音，下面有中文。"],
     ["#talkTabs", "听熟了，点<b>“② 你来说”</b>：轮到你时，从 3 句英语里选出对的回答。"]
   ],
   games: [
     ["#gScope", "先选<b>用哪些词</b>来玩。“我学过的”会用你已经学过的词。"],
-    [".g-cards", "有 7 个游戏，每个练不同的本领。点<b>“▶ 开始”</b>就能玩。"]
+    [".g-cards", "有 8 个游戏，每个练不同的本领。点<b>“▶ 开始”</b>就能玩。"]
   ],
   progress: [
-    ["#roadmap", "这是<b>学习路线</b>：一共 5 个阶段。⭐ 是建议你下一步学的单元，点一下就能开始。"],
+    ["#roadmap", "这是<b>学习路线</b>：一共 7 个阶段。⭐ 是建议你下一步学的单元，点一下就能开始。"],
     ["#pStats", "这里看你<b>连续学了几天</b>、掌握了多少。"],
     ["#pWeak", "<b>常错的词</b>在这里，可以点按钮专门练。"],
     ["#rptWa", "点这里用 <b>WhatsApp</b> 把学习报告发给家人或老师。"]
@@ -3416,7 +3443,7 @@ const SPK_I = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.
 function bubHTML(d, i, enter){
   const l = d.lines[i], me = l.s === "me";
   return `<div class="bub ${me ? "me" : "them"}${enter ? " enter" : ""}" data-li="${i}"><span class="av" aria-hidden="true">${me ? "🙂" : d.av}</span>
-    <div class="bt"><span class="who">${me ? "你" : d.who}</span><button class="b-en" type="button" data-li="${i}">${SPK_I}<span>${esc(l.en)}</span></button><button class="b-zh" type="button" data-zi="${i}" aria-label="听中文">${esc(l.zh)} <i aria-hidden="true">🔊</i></button>${l.sg ? `<span class="b-sg">🇸🇬 本地说法 · 标准说法：${esc(l.sg)}</span>` : ""}</div></div>`;
+    <div class="bt"><span class="who">${me ? "你" : d.who}</span><button class="b-en" type="button" data-li="${i}">${SPK_I}<span>${esc(l.en)}</span></button><button class="b-zh" type="button" data-zi="${i}" aria-label="听中文">${esc(l.zh)} <i aria-hidden="true">🔊</i></button></div></div>`;
 }
 function renderDlgList(){
   $("dlgList").innerHTML = DLG.map((d, i) => { const st = groupStat(d.id); return `<button class="topic" type="button" data-di="${i}" aria-pressed="${i === dlgIdx}">${d.e} ${d.zh}<small>${st.c[3]}/${st.n}</small></button>`; }).join("");
@@ -3931,7 +3958,7 @@ function endSpell(win){
 /* ---------- 🍜 hawker rush ---------- */
 const MENU = {
   cr:{en:"chicken rice", zh:"鸡饭", u:"份", key:"w:hawker:chicken rice"}, nd:{en:"noodles", zh:"面", u:"碗", key:"w:food:noodles"},
-  kp:{en:"coffee", zh:"咖啡", u:"杯", key:"w:hawker:coffee"}, th:{en:"milk tea", zh:"奶茶", u:"杯", key:"w:hawker:milk tea"}};
+  kp:{en:"coffee", zh:"咖啡", u:"杯", key:"w:food:coffee"}, th:{en:"milk tea", zh:"奶茶", u:"杯", key:"w:hawker:milk tea"}};
 const FLAGS = {
   ls:{en:"less sweet", zh:"少糖", key:"w:hawker:less sweet"}, ni:{en:"no ice", zh:"不要冰", key:"w:hawker:no ice"},
   ns:{en:"not spicy", zh:"不要辣", key:"w:hawker:not spicy"}, ta:{en:"takeaway", zh:"打包", key:"w:hawker:takeaway"}};
