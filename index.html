@@ -2969,6 +2969,7 @@ function pickZhVoice(){
   } catch(e){ ZHV = null; }
   return ZHV;
 }
+document.addEventListener("visibilitychange", () => { try { if(!document.hidden && window.speechSynthesis) speechSynthesis.resume(); } catch(e){} });
 try { if(window.speechSynthesis){ pickZhVoice(); speechSynthesis.addEventListener("voiceschanged", () => { pickZhVoice(); if(typeof renderZhVoiceOpt === "function") renderZhVoiceOpt(); }); } } catch(e){}
 const useDeviceZh = () => (opts.zhVoice || "phone") === "phone" && hasZh();
 /* resolves true if the phone voice spoke, false if it stayed silent (some Android phones list a voice that never speaks) */
@@ -2986,7 +2987,9 @@ function zhTTS(text, rate){
       function done(ok){ clearTimeout(t); clearTimeout(w); u.onstart = u.onend = u.onerror = null; hideSpk(); res(ok); }
       u.onstart = () => { started = true; };
       u.onend = () => done(true); u.onerror = () => done(started);
-      s.speak(u);
+      /* Safari/Chrome: a queue left paused after a tab switch or screen lock stays silent, and speak() right after cancel() can be dropped */
+      const go = () => { try { s.resume(); } catch(e){} s.speak(u); };
+      if(s.speaking || s.pending){ try { s.cancel(); } catch(e){} setTimeout(go, 60); } else go();
     } catch(e){ res(false); }
   });
 }
