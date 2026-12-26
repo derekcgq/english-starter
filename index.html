@@ -664,7 +664,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <li><b>慢速跟读：</b>点“🐢 慢速”，一边听一边跟着大声读，重复 3 次。</li>
       <li><b>英文速度：</b>页面上方的 <b>🐢 英文速度</b> 选“慢”，所有英文都会一小段一小段慢慢读（每个词还是正常读音）。</li>
       <li><b>🎧 听力：</b>不想一个个按？点上方“听力”，选“自动播放”：先读英文，再读中文意思，再读例句。也可以选“点着听”，自己点哪句听哪句。</li>
-      <li><b>中文声音：</b>在“听力”或“拼读”的 ⚙️ 设置里，可以选 📱 手机自带 或 🎙️ 内置录音。微信和部分安卓手机只能用内置录音。</li>
       <li><b>看音标：</b>单词下面的符号（如 /həˈloʊ/）是音标，标出怎么读。“ˈ”后面的部分要读重一点。</li>
       <li><b>听例句：</b>点例句左边的 ▶ 圆形按钮，学习这个词在句子里怎么用。</li>
       <li><b>发音提示：</b>黄色框是专门给说中文的人的提示，告诉你哪里最容易读错。</li>
@@ -800,7 +799,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <button class="btn btn-ghost ls-skip" type="button" id="pxNext" aria-label="下一个">⏭</button>
       </div>
       <p class="ls-msg" id="pxMsg" aria-live="polite"></p>
-      <div class="panel ls-set"><h4 class="set-h">⚙️ 设置</h4><div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div><div class="ls-opt"><span>中文声音</span><div class="seg"><button type="button" data-zhv="phone" aria-pressed="true">📱 手机自带（更自然）</button><button type="button" data-zhv="rec" aria-pressed="false">🎙️ 内置录音</button></div><span class="zhv-note hint-sm"></span></div><div class="opts"><label><input type="checkbox" id="pxZhOn" checked> 读中文讲解（每一课开头也会讲解）</label>
+      <div class="panel ls-set"><h4 class="set-h">⚙️ 设置</h4><div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div><div class="opts"><label><input type="checkbox" id="pxZhOn" checked> 读中文讲解</label>
         <label><input type="checkbox" id="pxChain" checked> 一课听完，自动接下一课</label></div></div>
     </div>
     <div id="lessonBody"></div>
@@ -827,7 +826,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="ls-msg" id="lsMsg" aria-live="polite"></p>
     <div class="panel ls-set">
       <div class="ls-opt spd-row"><span>🐢 英文速度</span><div class="seg"><button type="button" data-spd="0" aria-pressed="true">正常</button><button type="button" data-spd="1" aria-pressed="false">慢</button></div></div>
-      <div class="ls-opt"><span>中文声音</span><div class="seg"><button type="button" data-zhv="phone" aria-pressed="true">📱 手机自带（更自然）</button><button type="button" data-zhv="rec" aria-pressed="false">🎙️ 内置录音</button></div><span class="zhv-note hint-sm"></span></div>
+      
       <div class="ls-opt ls-auto-only"><span>每个词读</span><div class="seg"><button type="button" data-lsrep="1" aria-pressed="false">1 遍</button><button type="button" data-lsrep="2" aria-pressed="true">2 遍（第二遍慢）</button></div></div>
       <div class="ls-opt ls-auto-only"><span>停顿</span><div class="seg"><button type="button" data-lsgap="0" aria-pressed="false">短</button><button type="button" data-lsgap="1" aria-pressed="true">中</button><button type="button" data-lsgap="2" aria-pressed="false">长</button></div></div>
       <div class="opts"><label><input type="checkbox" id="lsZhOn" checked> 读中文意思</label>
@@ -1821,7 +1820,7 @@ try { known = JSON.parse(localStorage.getItem("esc-known")||"{}"); opts = Object
 const save = () => { try { localStorage.setItem("esc-known",JSON.stringify(known)); localStorage.setItem("esc-opts",JSON.stringify(opts)); } catch(e){} };
 
 /* ---------- speech ---------- */
-const synth = window.speechSynthesis;
+const synth = null;   /* the phone's built-in voice is never used: every sound is a recording */
 let voice = null;
 function pickVoice(){
   if(!synth) return;
@@ -1978,7 +1977,7 @@ function say(text, rate){
   playClip(text, "L", rate).then(ok => { if(!ok) sayTTS(text, rate); });
 }
 function sayTTS(text, rate){
-  if(!synth) { $("noVoice").hidden = false; return; }
+  if(!synth) { hideSpk(); return; }
   if(!voice) pickVoice();
   const busy = synth.speaking || synth.pending;
   synth.cancel(); try { synth.resume(); } catch(e){}
@@ -2109,7 +2108,7 @@ function sayP(text, rate){
 }
 function sayPTTS(text, rate){
   return new Promise(res => {
-    if(!synth){ $("noVoice").hidden = false; return res(); }
+    if(!synth) return res();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = voice ? voice.lang : "en-US"; if(voice) u.voice = voice; u.rate = effRate(rate) || 0.9;
     let done = false; const fin = () => { if(!done){ done = true; hideSpk(); res(); } };
@@ -2566,7 +2565,7 @@ const TOURS = {
     ["#lsTopics", "先选一个<b>主题</b>。主题可以用手指左右滑动。"],
     ["#listenMode .ls-modebar", "<b>自动播放</b>：一个接一个读，不用动手。<b>点着听</b>：自己点哪句听哪句。"],
     ["#lsPlay", "点这里<b>开始播放</b>：先读英文，再读中文意思，再读例句。"],
-    ["#listenMode .ls-set", "这里可以调<b>英文速度</b>、每个词读几遍、停顿长短和中文声音。"]
+    ["#listenMode .ls-set", "这里可以调<b>英文速度</b>、每个词读几遍和停顿长短。"]
   ],
   phonics: [
     ["#lessons", "拼读有 6 课，请<b>按顺序</b>学，从“① 字母音”开始。"],
@@ -2958,7 +2957,7 @@ let ZH_BAD = false;
 const IS_WX = /MicroMessenger/i.test(navigator.userAgent);
 const IS_APPLE = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
 /* WeChat on iPhone often hides the voice list, but speaking with lang zh-CN still uses the iPhone's Mandarin voice; if it stays silent the watchdog switches to recordings */
-const hasZh = () => !ZH_BAD && !!window.speechSynthesis && !!(ZHV || pickZhVoice() || IS_APPLE);
+const hasZh = () => false;   /* Chinese always uses the recordings (same voice on every phone) */
 try { if(IS_WX && !localStorage.getItem("esc-wx")){ $("wxTip").hidden = false; $("wxTipX").onclick = () => { $("wxTip").hidden = true; try { localStorage.setItem("esc-wx", "1"); } catch(e){} }; } } catch(e){}
 function pickZhVoice(){
   try {
@@ -2969,8 +2968,6 @@ function pickZhVoice(){
   } catch(e){ ZHV = null; }
   return ZHV;
 }
-document.addEventListener("visibilitychange", () => { try { if(!document.hidden && window.speechSynthesis) speechSynthesis.resume(); } catch(e){} });
-try { if(window.speechSynthesis){ pickZhVoice(); speechSynthesis.addEventListener("voiceschanged", () => { pickZhVoice(); if(typeof renderZhVoiceOpt === "function") renderZhVoiceOpt(); }); } } catch(e){}
 const useDeviceZh = () => (opts.zhVoice || "phone") === "phone" && hasZh();
 /* resolves true if the phone voice spoke, false if it stayed silent (some Android phones list a voice that never speaks) */
 function zhTTS(text, rate){
@@ -3041,7 +3038,6 @@ function lsWakeOff(){ try { if(LS.wake) LS.wake.release(); } catch(e){} LS.wake 
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && LS.on) lsWakeOn(); });
 function lsStart(){
   audioCtx(); unlockZh();                     /* unlock sound inside the tap (iPhone) */
-  try { if(window.speechSynthesis) window.speechSynthesis.getVoices(); } catch(e){}
   LS.on = true; LS.run++; $("lsMsg").textContent = ""; lsWakeOn(); lsShow(); lsLoop(LS.run);
 }
 function lsStop(){ if(!LS.on) return; LS.on = false; LS.run++; hush(); lsWakeOff(); if($("lsPlay")) lsShow(); }
@@ -3428,7 +3424,7 @@ function talkSay(text, who, rate){
 }
 function talkSayTTS(text, who, rate){
   return new Promise(res => {
-    if(!synth){ $("noVoice").hidden = false; return res(); }
+    if(!synth) return res();
     if(!voice) pickVoice(); if(!voice2) pickVoice2();
     const u = new SpeechSynthesisUtterance(text);
     const v = who === "me" ? voice : (voice2 || voice);
