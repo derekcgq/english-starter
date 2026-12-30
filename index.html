@@ -640,6 +640,55 @@ footer{color:var(--muted);font-family:var(--f-zh);font-size:.82rem}
 @media (max-width:420px){.card{padding:22px 18px 18px;min-height:0}.nav .btn{padding:12px 8px;font-size:.95rem}header h1{font-size:1.45rem}.tile{min-width:48px;height:56px;font-size:1.55rem}.letters{grid-template-columns:1fr 1fr}}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 @media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+
+/* guided phonics course */
+.pc-now{gap:8px}
+.pc-where{font-size:1rem;line-height:1.5}
+.pc-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pc-bar i{display:block;height:100%;background:var(--jade);border-radius:99px}
+.pc-sub{color:var(--muted)}
+.pc-go{min-height:60px;font-size:1.15rem!important}
+.pc-path{gap:12px}
+.pc-stage{display:flex;flex-direction:column;gap:6px}
+.pc-st{display:flex;flex-direction:column}.pc-st small{color:var(--muted)}
+.pc-stage.soon .pc-st b{color:var(--muted)}
+.pc-soon{font-size:.9rem;color:var(--muted)}
+.pc-link{border:none;background:none;color:var(--jade);font:600 .9rem var(--f-zh);padding:4px 0;cursor:pointer;text-decoration:underline}
+.pc-u{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:600 1rem var(--f-zh);text-align:left;cursor:pointer}
+.pc-u .pc-un{flex:1}.pc-u .pc-us{font-size:.82rem;color:var(--muted);font-weight:500}
+.pc-u.rec{border-color:var(--jade);background:var(--jade-soft)}.pc-u.rec .pc-us{color:var(--jade);font-weight:700}
+.pc-u.done .pc-us{color:var(--jade)}
+.pc-free summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.pc-free[open] summary{margin-bottom:8px}
+.pc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-zh)}
+.pc-back{min-height:44px;padding:8px 14px;font-family:var(--f-zh)}
+.pc-dots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.pc-dot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:1.05rem}
+.pc-dot small{font:600 .68rem var(--f-zh);color:var(--muted);white-space:nowrap}
+.pc-dot.ok{background:var(--jade-soft);color:var(--jade)}
+.pc-dot.now{background:var(--jade);border-color:var(--jade);color:var(--surface)}.pc-dot.now small{color:var(--surface)}
+.pc-card{min-height:0!important;height:auto;display:flex;flex-direction:column;gap:12px;font-family:var(--f-zh);padding:16px}
+.pc-head{display:flex;justify-content:space-between;align-items:center}.pc-head span{color:var(--muted);font-size:.9rem}
+.pc-d{color:var(--muted);margin:0;font-size:.92rem}
+.pc-note{background:var(--gold-soft);border-radius:12px;padding:10px 12px;line-height:1.55;font-size:.95rem}
+.pc-letter{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.pc-big{font:700 4.2rem/1 var(--f-en);color:var(--ink)}
+.pc-mouth .mouth{width:96px;height:74px}
+.pc-line{line-height:1.6}.pc-line code{font:700 1rem var(--f-ipa);color:var(--gold);margin-right:4px}
+.pc-kw{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.5rem}
+.pc-kw span{font:600 1.6rem var(--f-en)}.pc-kw em{font-style:normal;font-size:1.1rem;color:var(--muted)}
+.pc-reveal{visibility:hidden}.pc-reveal.on{visibility:visible}
+.pc-ask{margin:0;font-size:1.05rem;line-height:1.5}
+.pc-opts .opt{min-height:72px;font-size:1.6rem}
+.q-opts.en.pc-opts .opt{font-size:1.5rem}
+.pc-fb{text-align:center;font-size:1.1rem}
+.pc-tiles{display:flex;gap:10px;justify-content:center}.pc-tiles .tile{font-size:2rem;height:72px;min-width:64px;display:inline-grid;place-items:center}
+.pc-opts{grid-template-columns:repeat(3,1fr)}
+.pc-word{font:700 3.4rem var(--f-en);text-align:center;letter-spacing:.04em}
+.pc-sent{font:600 1.8rem/1.4 var(--f-en);text-align:center}
+.pc-result{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}.pc-result h3{margin:0;font-size:1.5rem}.pc-result p{margin:0}
+.pc-ctrl{display:flex;flex-direction:column;gap:10px}
+.pc-ctrl .btn{justify-content:center;font-family:var(--f-zh);min-height:56px}
+.pc-main{font-size:1.12rem!important}
 </style>
 
 <div class="wrap">
@@ -670,7 +719,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <li><b>换卡片：</b>点“上一个 / 下一个”，或者在卡片上左右滑动。</li>
       <li><b>测一测：</b>学完一个主题，点下方“🎯 测一测”马上做小测验。卡片右上角显示这个词的等级（新 / 学习中 / 熟悉 / 掌握）。</li>
       <li><b>自我测试：</b>勾选“先隐藏中文”，先看英文猜意思，再点开看答案。</li>
-      <li><b>易混音：</b>“拼读”里的第 6 课专门练说中文的人最容易混淆的音（th、r/l、v/w 等），左右对比嘴型，再点“练这一组”做小测验。</li>
+      <li><b>易混音：</b>“拼读”练习区的第 6 课专门练说中文的人最容易混淆的音（th、r/l、v/w 等），左右对比嘴型，再点“练这一组”做小测验。</li>
     </ol>
     <p class="help-faq"><b>这里只教标准英语。</b>卡片上的说法在哪里都听得懂，请放心跟着说。</p>
     <p class="help-faq" style="color:var(--ink)"><b>🎮 游戏怎么玩？</b></p>
@@ -695,7 +744,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </ol>
     <p class="help-faq" style="color:var(--ink)"><b>🔤 自然拼读怎么学？</b></p>
     <ol>
-      <li><b>切换模式：</b>点上方“拼读”进入拼读课。建议按顺序学：第 1 课 → 第 6 课。</li>
+      <li><b>拼读课程：</b>点上方“拼读”，再点绿色的 <b>▶ 继续学习</b>。每个单元 6 步：学音 → 听辨 → 拼读 → 自己读 → 读句子 → 过关，每一步只要点下面的大按钮。“学习路线”里 ✅ 是已过关，▶ 是推荐下一步。</li>
       <li><b>字母名和字母音：</b>每个字母有两个读法。“字母名”是背字母表时的读法（A 读 /eɪ/）；“字母音”是它在单词里发出的声音（A 在 apple 里读 /æ/）。拼读要用“字母音”。</li>
       <li><b>点字母块：</b>拼读课里每个彩色方块是一个音，点一下就能听到这个音。</li>
       <li><b>连起来读：</b>点“连起来读”，会一个音一个音地读出来，再慢慢连成整个单词。请跟着一起读！</li>
@@ -782,8 +831,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 
   <div id="phonicsMode" class="stack" hidden>
-    <div class="panel ls-intro"><h3>🔤 拼读 · 看字母就会读</h3><p class="desc">学每个字母的<b>声音</b>，再把声音拼成单词。请按顺序学 ① → ⑥。</p></div>
-    <div class="rail"><p class="hint">👉 选一课（按顺序 ① → ⑥，可以左右滑动看更多）</p><nav class="topics" id="lessons" aria-label="拼读课"></nav></div>
+    <div class="panel ls-intro"><h3>🔤 拼读 · 看字母就会读</h3><p class="desc">学每个字母的<b>声音</b>，再把声音拼成单词。点 <b>▶ 继续学习</b>，跟着一步一步走就行。</p></div>
+    <div id="pcHome" class="stack"></div>
+    <div id="pcUnit" class="stack pc-unit" hidden></div>
+    <details class="panel pc-free" id="pcFree"><summary>📚 练习区 · 自由练习（想复习哪一课就点哪一课）</summary><div class="stack">
+    <div class="rail"><p class="hint">👉 选一课（可以左右滑动看更多）</p><nav class="topics" id="lessons" aria-label="拼读课"></nav></div>
     <div class="ls-modebar"><span>播放方式</span><div class="seg"><button type="button" data-pxmode="auto" aria-pressed="false">▶ 自动播放</button><button type="button" data-pxmode="tap" aria-pressed="true">👆 点着听</button></div></div>
     <div class="intro" id="lessonIntro"></div>
     <div class="mouthbox" id="mouthBox" aria-live="polite"><p class="m-empty">👄 点“字母音”、嘴型图或字母块，这里会显示嘴巴应该怎么动。</p></div>
@@ -804,6 +856,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div id="lessonBody"></div>
     <button class="btn btn-play" id="lessonQuiz" type="button" style="justify-content:center;font-family:var(--f-zh)">🎯 测这一课</button>
+    </div></details>
   </div>
 
   <div id="listenMode" class="stack" hidden>
@@ -1834,7 +1887,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-6af82735.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-c000bfe3.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -2101,6 +2154,49 @@ const PH = [
  ["team", [["r oa=oh d","路"],["f ee=ee t","脚（两只）"],["p l ay=ay","玩"],["s oa=oh p","肥皂"]]]
 ].forEach(([id, ws]) => PH.find(L => L.id === id).words.push(...ws));
 const LSND = {}; PH[0].letters.forEach(l => LSND[l[0]] = l[1]);
+/* ================= 拼读课程 · guided course: stage → unit → 6 steps ================= */
+const COURSE = [
+ {st:1, zh:"第 1 阶段 · 字母的声音", goal:"学会 26 个字母音，能拼读 3 个字母的单词", units:[
+  {id:"pc1", zh:"s a t p i n", letters:["s","a","t","p","i","n"],
+   tip:"这 6 个字母马上就能拼出单词。注意：词尾的音也要读出来，pin 不是 “pi”。",
+   hear:["sun","apple","ten","pen","ink","nose"],
+   blend:[["s i t","坐"],["p i n","别针"],["t a p","水龙头"],["p a n","平底锅"],["n a p","小睡"],["p i t","坑"]],
+   read:[["pat","轻拍"],["sat","坐（过去）"],["pins","别针（很多个）"],["taps","水龙头（很多个）"]],
+   sent:[["Sit, Pat!","坐下，帕特！"],["Pat sat.","帕特坐下了。"]]},
+  {id:"pc2", zh:"m d g o c k", letters:["m","d","g","o","c","k"],
+   tip:"d 和 t 不一样：d 喉咙会振动（dog），t 只出气（top）。c 和 k 读同一个音。",
+   hear:["milk","dog","girl","octopus","cat","kite"],
+   blend:[["m o p","拖把"],["d o g","狗"],["c a t","猫"],["k i d","小孩"],["d i g","挖"],["m a p","地图"]],
+   read:[["top","顶部"],["pot","锅"],["dad","爸爸"],["kit","工具包"]],
+   sent:[["A cat sat on a mat.","一只猫坐在垫子上。"],["Dad got a dog.","爸爸养了一只狗。"]]},
+  {id:"pc3", zh:"e u r h b f l", letters:["e","u","r","h","b","f","l"],
+   tip:"l 和 r 最容易混：l 舌尖顶住上牙后面（leg），r 舌头不碰任何地方（red）。f 是上牙轻碰下唇吹气。",
+   hear:["egg","umbrella","rice","hat","bag","fish","leg"],
+   blend:[["b e d","床"],["r e d","红色"],["s u n","太阳"],["b u s","巴士"],["h a t","帽子"],["l e g","腿"],["f a n","风扇"],["r u n","跑"]],
+   read:[["hug","拥抱"],["fun","好玩"],["hen","母鸡"],["rub","擦"]],
+   sent:[["Run, Ben, run!","快跑，本，快跑！"],["Ben got a red hat.","本买了一顶红帽子。"]]},
+  {id:"pc4", zh:"j v w x y z qu", letters:["j","v","w","x","y","z","q"],
+   tip:"v 和 w 不一样：v 上牙碰下唇并振动（van），w 嘴唇圆起来（wet）。x 一般在词尾，读 ks（box）。q 后面总跟着 u，读 kw。",
+   hear:["jam","van","water","box","yes","zoo","queen"],
+   blend:[["j a m","果酱"],["v a n","面包车"],["w e t","湿的"],["b o x","盒子"],["y e s","是"],["z i p","拉链"],["s i x","六"],["w e b","网"]],
+   read:[["fox","狐狸"],["jet","喷气机"],["yum","好吃"],["quiz","小测验"]],
+   sent:[["A fox in a box.","盒子里有一只狐狸。"],["Yes, a big van!","是的，一辆大面包车！"]]}
+ ]},
+ {st:2, zh:"第 2 阶段 · 短元音单词", goal:"读准词尾的音（bed 不是 “be”）", soon:true, free:1},
+ {st:3, zh:"第 3 阶段 · 辅音连读", goal:"stop 不是 “si-top”，中间不加元音", soon:true},
+ {st:4, zh:"第 4 阶段 · 两个字母一个音", goal:"sh ch th ng ck wh", soon:true, free:2},
+ {st:5, zh:"第 5 阶段 · 长元音", goal:"魔法 e、ee/ea、ai/ay、oa/ow…", soon:true, free:3},
+ {st:6, zh:"第 6 阶段 · r 元音和更多组合", goal:"car、bird、house、coin", soon:true},
+ {st:7, zh:"第 7 阶段 · 词尾和特殊词", goal:"-s / -ed，the、said、was…", soon:true}
+];
+const PC_STEPS = [
+ {k:"learn", zh:"学音", icon:"👂", d:"听每个字母的声音，看嘴巴怎么动，跟着读。"},
+ {k:"hear",  zh:"听辨", icon:"🎧", d:"听一个词，选出它是哪个字母开头。"},
+ {k:"blend", zh:"拼读", icon:"🧩", d:"一个一个音读，再越读越快，连成一个词。"},
+ {k:"read",  zh:"自己读", icon:"📖", d:"先自己读出来，再点“听答案”对一对。"},
+ {k:"sent",  zh:"读句子", icon:"💬", d:"用学过的字母读一个小句子。"},
+ {k:"check", zh:"过关", icon:"🏁", d:"5 题答对 4 题就过关，进入下一单元。"}
+];
 let lesson = 0;
 function wait(ms){ return new Promise(r => setTimeout(r, ms)); }
 function sayP(text, rate){
@@ -2503,7 +2599,7 @@ function showSpk(text){
     el.querySelector("#spkHelp").onclick = () => { hideSpk(); const h = $("help"); h.open = true; ($("faqSound") || h).scrollIntoView({block:"center"}); };
   }
   /* auto players (听力, 拼读) show the words and captions on their own card and have their own buttons: no floating bar over them */
-  if((typeof PX !== "undefined" && PX.on) || (typeof LS !== "undefined" && LS.on)){ el.hidden = true; return; }
+  if((typeof PX !== "undefined" && PX.on) || (typeof LS !== "undefined" && LS.on) || (typeof PCU !== "undefined" && PCU)){ el.hidden = true; return; }
   const quizzing = opts.mode === "games" || opts.mode === "test";   /* never show the answer while it is being tested */
   el.querySelector(".sp-word").textContent = quizzing ? "🔊 …" : String(text).trim();
   /* 华文字幕: show the full sentence and its Chinese under the bar (never during games and tests) */
@@ -2538,7 +2634,7 @@ function spkDone(){ const el = $("spk"); if(!el || el.hidden) return; el.classLi
 let SEEN = {};
 try { SEEN = JSON.parse(localStorage.getItem("esc-seen") || "{}") || {}; } catch(e){}
 const saveSeen = () => { try { localStorage.setItem("esc-seen", JSON.stringify(SEEN)); } catch(e){} };
-const PULSE = ["#play", "#know", "#tPlayAll", "#rpStart", "#gameHub [data-game=\"balloon\"]", "#lessonBody .chip-sound", "#lessonBody [data-blend]", "#lessonBody .vs-m", "#tToday", "#lessonQuiz"];
+const PULSE = ["#play", "#know", "#tPlayAll", "#rpStart", "#gameHub [data-game=\"balloon\"]", "#lessonBody .chip-sound", "#lessonBody [data-blend]", "#lessonBody .vs-m", "#tToday", "#lessonQuiz", "[data-pcgo]"];
 function applyPulses(){
   document.querySelectorAll(".pulse").forEach(e => e.classList.remove("pulse"));
   PULSE.forEach(sel => { if(SEEN[sel]) return; const el = document.querySelector(sel); if(el && el.offsetParent !== null) el.classList.add("pulse"); });
@@ -2568,13 +2664,10 @@ const TOURS = {
     ["#listenMode .ls-set", "这里可以调<b>英文速度</b>、每个词读几遍和停顿长短。"]
   ],
   phonics: [
-    ["#lessons", "拼读有 6 课，请<b>按顺序</b>学，从“① 字母音”开始。"],
-    ["#phonicsMode .ls-modebar", "<b>自动播放</b>：一个接一个读字母、单词和中文。<b>点着听</b>：自己点字母听。"],
-    ["#pxPlay", "点这里<b>开始播放</b>。"],
-    ["#lessonBody .chip-sound, #lessonBody .tile, #lessonBody .vs-m", "点这里<b>听声音</b>。"],
-    ["#mouthBox", "这里会画出<b>嘴巴应该怎么动</b>：嘴唇、牙齿、舌头的位置。"],
-    ["#lessonBody [data-blend]", "点<b>“连起来读”</b>，一个音一个音地读，再连成整个单词。"],
-    ["#lessonQuiz", "学完一课，点这里做<b>小测验</b>。"]
+    ["#pcHome .pc-where", "这里告诉你<b>现在学到哪里</b>。"],
+    ["[data-pcgo]", "每次只要点这个<b>绿色大按钮</b>，就会从上次停下的地方继续。每个单元有 6 步，跟着走就行。"],
+    ["#pcHome .pc-path", "这是<b>学习路线</b>：✅ 已过关，▶ 推荐下一步。想复习也可以点任何一个单元。"],
+    ["#pcFree summary", "<b>练习区</b>里有全部字母、嘴型图和易混音，想自由复习时再打开。"]
   ],
   test: [
     ["#tToday", "每天点这里做<b>“今日复习”</b>，大约 10 题，几分钟就做完。"],
@@ -2657,10 +2750,11 @@ const ITEMS = [];
 D.forEach(t => t.cards.forEach(c => ITEMS.push({key:`w:${t.id}:${c[0]}`, kind: t.sent ? "sent" : "word", group:t.id, en:c[0], zh:c[2], ex:c[3], exZh:c[4]})));
 PH[0].letters.forEach(l => { if(l[3][0]===l[0]) ITEMS.push({key:`l:${l[0]}`, kind:"letter", group:"letters", en:l[3], zh:l[4], letter:l[0]}); });
 PH.filter(L => L.words).forEach(L => L.words.forEach(w => ITEMS.push({key:`b:${L.id}:${wordOf(w[0])}`, kind:"blend", group:L.id, en:wordOf(w[0]), zh:w[1], spec:w[0]})));
+COURSE.forEach(s => (s.units || []).forEach(u => [...u.blend.map(b => [b[0].replace(/ /g, ""), b[1]]), ...u.read].forEach(([w, zh]) => ITEMS.push({key:`b:${u.id}:${w}`, kind:"blend", group:u.id, en:w, zh, spec:w.split("").join(" ")}))));
 CLINIC.forEach((d, di) => d.pairs.forEach(p => ITEMS.push({key:`p:${p[0]}|${p[1]}`, kind:"pair", group:"pairs", en:p[0]+" / "+p[1], zh:d.t, pair:p, drill:di})));
 DLG.forEach(d => d.lines.forEach(l => { if(l.s === "me") ITEMS.push({key:`d:${d.id}:${l.en}`, kind:"sent", group:d.id, en:l.en, zh:l.zh}); }));
 ITEMS.forEach(i => { const p = EMO[i.en]; if(p && !ZPIC[i.zh]) ZPIC[i.zh] = p; });
-const GROUPS = [...D.map(t => ({id:t.id, zh:t.zh})), ...PH.map(L => ({id:L.id, zh:L.zh.replace(/^\S+\s/,"")})), ...DLG.map(d => ({id:d.id, zh:d.zh}))];
+const GROUPS = [...D.map(t => ({id:t.id, zh:t.zh})), ...COURSE.flatMap(s => (s.units || []).map((u, i) => ({id:u.id, zh:`拼读单元 ${i + 1} · ${u.zh}`}))), ...PH.map(L => ({id:L.id, zh:L.zh.replace(/^\S+\s/,"")})), ...DLG.map(d => ({id:d.id, zh:d.zh}))];
 
 let M = {}, LOG = {};
 try { M = JSON.parse(localStorage.getItem("esc-m")||"{}") || {}; LOG = JSON.parse(localStorage.getItem("esc-log")||"{}") || {}; } catch(e){}
@@ -3222,6 +3316,212 @@ document.addEventListener("change", e => {
   if(e.target.id === "pxChain"){ opts.px.chain = e.target.checked; save(); }
 });
 
+const PC_KEY = "esc-pc";
+let PCS = {done:{}, at:null};
+try { PCS = Object.assign(PCS, JSON.parse(localStorage.getItem(PC_KEY) || "{}")); } catch(e){}
+function pcSave(){ try { localStorage.setItem(PC_KEY, JSON.stringify(PCS)); } catch(e){} if(typeof syncSoon === "function") syncSoon(); }
+const pcUnits = () => COURSE.flatMap(s => (s.units || []).map((u, ui) => Object.assign(u, {st:s.st, n:ui + 1})));
+const pcUnit = id => pcUnits().find(u => u.id === id);
+const pcLetter = l => PH[0].letters.find(x => x[0] === l);
+const pcMouthKey = l => SOUNDS[l] ? l : (l === "c" ? "k" : null);
+const pcWord = spec => spec.replace(/ /g, "");
+function pcNext(){
+  const us = pcUnits();
+  if(PCS.at && pcUnit(PCS.at.u) && !PCS.done[PCS.at.u]) return {u:pcUnit(PCS.at.u), s:PCS.at.s || 0};
+  const u = us.find(x => !PCS.done[x.id]); return u ? {u, s:0} : null;
+}
+function pcPct(id){ if(PCS.done[id]) return 1; return PCS.at && PCS.at.u === id ? (PCS.at.s || 0) / PC_STEPS.length : 0; }
+function renderPcHome(){
+  const nx = pcNext(), us = pcUnits();
+  const s1 = COURSE[0], doneN = s1.units.filter(u => PCS.done[u.id]).length;
+  const where = nx ? `第 ${nx.u.st} 阶段 · 单元 ${nx.u.n}（<span lang="en">${nx.u.zh}</span>）· 第 ${nx.s + 1} 步 ${PC_STEPS[nx.s].zh}` : "第 1 阶段全部过关 🎉";
+  $("pcHome").innerHTML = `
+    <div class="panel pc-now">
+      <div class="pc-where">📍 你现在在：<b>${where}</b></div>
+      <div class="pc-bar" aria-hidden="true"><i style="width:${Math.round(doneN / s1.units.length * 100)}%"></i></div>
+      <small class="pc-sub">第 1 阶段：已过关 ${doneN} / ${s1.units.length} 个单元</small>
+      ${nx ? `<button class="btn btn-play pc-go" type="button" data-pcgo>▶ ${PCS.at || doneN ? "继续学习" : "开始学习"}</button>
+      <p class="hint">不知道点什么，就点这个<b>绿色大按钮</b>。每个单元大约 10 分钟，一步一步来。</p>` :
+      `<p class="hint">第 2 阶段即将推出。现在可以到下面的“练习区”复习，或去“测试”做今日复习。</p>`}
+    </div>
+    <div class="panel pc-path"><h4 class="set-h">🗺️ 学习路线</h4>
+      ${COURSE.map(s => `<div class="pc-stage${s.soon ? " soon" : ""}"><div class="pc-st"><b>${s.zh}</b><small>${s.goal}</small></div>
+        ${s.soon ? `<div class="pc-soon">🔜 即将推出${s.free ? ` · <button class="pc-link" type="button" data-pcfree="${s.free}">先去练习区练 ${PH[s.free].zh} ›</button>` : ""}</div>` :
+        s.units.map(u => { const d = PCS.done[u.id], rec = nx && nx.u.id === u.id;
+          return `<button class="pc-u${d ? " done" : ""}${rec ? " rec" : ""}" type="button" data-pcunit="${u.id}"><span class="pc-ic">${d ? "✅" : rec ? "▶" : "○"}</span><span class="pc-un">单元 ${u.n} · <span lang="en">${u.zh}</span></span><span class="pc-us">${d ? `已过关 ${d}/5` : rec ? "推荐下一步" : "还没开始"}</span></button>`; }).join("")}
+      </div>`).join("")}
+    </div>`;
+}
+/* ---------- unit player ---------- */
+let PCU = null;
+function pcOpen(id, step){
+  const u = pcUnit(id); if(!u) return;
+  const s = step !== undefined ? step : (PCS.at && PCS.at.u === id && !PCS.done[id] ? PCS.at.s || 0 : 0);
+  PCU = {u, s, i:0, run:0, q:null, score:0, shown:false};
+  prefetch("letters"); prefetch("pc");
+  $("pcHome").hidden = true; $("pcFree").hidden = true; $("pcUnit").hidden = false; document.querySelector("#phonicsMode .ls-intro").hidden = true;
+  pcStep(s); window.scrollTo(0, 0);
+}
+function pcClose(){
+  if(PCU) PCU.run++; PCU = null; hush();
+  $("pcUnit").hidden = true; $("pcHome").hidden = false; $("pcFree").hidden = false; document.querySelector("#phonicsMode .ls-intro").hidden = false;
+  renderPcHome(); setTimeout(applyPulses, 50); window.scrollTo(0, 0);
+}
+function pcStep(s){
+  PCU.s = s; PCU.i = 0; PCU.q = null; PCU.score = 0; PCU.shown = false; PCU.opts = null; PCU.pick = null;
+  if(!PCS.done[PCU.u.id]){ PCS.at = {u:PCU.u.id, s}; pcSave(); }
+  if(s === 1) PCU.q = shuffle(PCU.u.hear).slice(0, 4);
+  if(s === 5) PCU.q = pcCheckQs(PCU.u);
+  pcRender(true);
+}
+const pcAlive = r => PCU && r === PCU.run;
+async function pcPlay(text, rate){ return playClip(text, "L", rate || .8); }
+function pcItems(){ const u = PCU.u; return [u.letters, PCU.q, u.blend, u.read, u.sent, PCU.q][PCU.s]; }
+function pcRender(auto){
+  const u = PCU.u, st = PC_STEPS[PCU.s], items = pcItems(), n = items.length, i = PCU.i;
+  const dots = PC_STEPS.map((p, k) => `<span class="pc-dot${k < PCU.s ? " ok" : ""}${k === PCU.s ? " now" : ""}">${k < PCU.s ? "✓" : p.icon}<small>${p.zh}</small></span>`).join("");
+  let body = "", main = "", second = "";
+  const last = i >= n - 1;
+  const nextLbl = last ? (PCU.s < 5 ? `下一步：${PC_STEPS[PCU.s + 1].zh} ▶` : "") : "下一个 ▶";
+  if(st.k === "learn"){
+    const l = items[i], L = pcLetter(l), mk = pcMouthKey(l), snd = mk && SOUNDS[mk];
+    body = `${i === 0 ? `<div class="pc-note">这个单元学 ${n} 个字母音：<b lang="en">${u.letters.join(" ")}</b><br>${u.tip}</div>` : ""}
+      <div class="pc-letter"><span class="pc-big" lang="en">${l.toUpperCase()}${l}</span>${mk ? `<span class="pc-mouth">${mouthHTML(mk)}</span>` : ""}</div>
+      <div class="pc-line"><code>${L[2]}</code> ${snd ? snd.zh : ""}</div>
+      ${L[5] ? `<div class="lt-tip">${L[5]}</div>` : ""}
+      <div class="pc-kw">${picHTML(EMO[L[3]], "")}<span lang="en"><b>${L[3][0]}</b>${L[3].slice(1)}</span><em>${L[4]}</em></div>`;
+    second = `<button class="btn btn-slow" type="button" data-pcact="again">🔁 再听一次</button>`;
+    main = nextLbl;
+  } else if(st.k === "hear" || st.k === "check"){
+    const q = items[i];
+    if(st.k === "hear"){
+      const opts3 = PCU.opts || (PCU.opts = shuffle([q[0], ...shuffle(u.letters.filter(x => x !== q[0])).slice(0, 2)]));
+      body = `<p class="pc-ask">🎧 听，这个词是<b>哪个字母开头</b>？</p>
+        <div class="q-opts en pc-opts">${opts3.map(o => `<button class="opt${PCU.shown ? (o === q[0] ? " ok" : (o === PCU.pick ? " bad" : "")) : ""}" type="button" data-pcpick="${o}"${PCU.shown ? " disabled" : ""}>${o}</button>`).join("")}</div>
+        ${PCU.shown ? `<div class="pc-fb">${PCU.pick === q[0] ? "✅ 对了！" : "❌ 是 <b>" + q[0] + "</b>"} · ${picHTML(EMO[q], "")} <span lang="en"><b>${q[0]}</b>${q.slice(1)}</span></div>` : ""}`;
+    } else {
+      body = `<p class="pc-ask">${q.t === "w" ? "🎧 听，选出你听到的<b>单词</b>" : "🎧 听，这是<b>哪个字母</b>的声音？"}（第 ${i + 1} / ${n} 题）</p>
+        <div class="q-opts en pc-opts">${q.o.map(o => `<button class="opt${PCU.shown ? (o === q.a ? " ok" : (o === PCU.pick ? " bad" : "")) : ""}" type="button" data-pcpick="${o}"${PCU.shown ? " disabled" : ""}>${o}</button>`).join("")}</div>
+        ${PCU.shown ? `<div class="pc-fb">${PCU.pick === q.a ? "✅ 对了！" : "❌ 正确答案是 <b>" + q.a + "</b>"}</div>` : ""}`;
+    }
+    second = `<button class="btn btn-slow" type="button" data-pcact="again">🔁 再听一次</button>`;
+    main = PCU.shown ? (last ? (st.k === "check" ? "看结果 ▶" : nextLbl) : "下一题 ▶") : "";
+  } else if(st.k === "blend"){
+    const w = items[i], tiles = w[0].split(" "), word = pcWord(w[0]);
+    body = `<p class="pc-ask">🧩 听每个音，再<b>越读越快</b>，连成一个词。跟着大声读！</p>
+      <div class="tiles pc-tiles">${tiles.map((t, k) => `<span class="tile${VOW.includes(t) ? " v" : ""}" data-t="${k}" lang="en">${t}</span>`).join("")}</div>
+      <div class="pc-kw pc-reveal${PCU.shown ? " on" : ""}">${picHTML(EMO[word], "")}<span lang="en">${word}</span><em>${w[1]}</em></div>`;
+    second = `<button class="btn btn-slow" type="button" data-pcact="again">🔁 再听一次</button>`;
+    main = nextLbl;
+  } else if(st.k === "read"){
+    const w = items[i];
+    body = `<p class="pc-ask">📖 先<b>自己大声读</b>出来，再点“听答案”对一对。</p>
+      <div class="pc-word" lang="en">${w[0]}</div>
+      <div class="pc-kw pc-reveal${PCU.shown ? " on" : ""}">${picHTML(EMO[w[0]], "")}<em>${w[1]}</em></div>`;
+    if(PCU.shown){ second = `<button class="btn btn-slow" type="button" data-pcact="miss">🔁 没读对，再练练</button>`; main = last ? `✅ 读对了 · 下一步：${PC_STEPS[PCU.s + 1].zh} ▶` : "✅ 读对了，下一个 ▶"; }
+    else main = "🔊 听答案";
+  } else if(st.k === "sent"){
+    const s2 = items[i];
+    body = `<p class="pc-ask">💬 用学过的字母读句子。先自己试，再点“听句子”。</p>
+      <div class="pc-sent" lang="en">${s2[0]}</div><div class="pc-kw pc-reveal${PCU.shown ? " on" : ""}"><em>${s2[1]}</em></div>`;
+    if(PCU.shown){ second = `<button class="btn btn-slow" type="button" data-pcact="slow">🐢 慢速再听</button>`; main = nextLbl; }
+    else main = "🔊 听句子";
+  }
+  if(st.k === "check" && PCU.q.done){
+    const ok = PCU.score >= 4, nx = pcUnits()[pcUnits().findIndex(x => x.id === u.id) + 1];
+    body = `<div class="pc-result ${ok ? "ok" : ""}"><div class="pc-big">${ok ? "🎉" : "💪"}</div><h3>${ok ? "过关了！" : "差一点！"}</h3><p>答对 <b>${PCU.score}</b> / ${n} 题${ok ? "" : "（要答对 4 题）"}</p>
+      ${ok ? `<p>这个单元的 ${u.letters.length} 个字母音你已经会了。</p>` : `<p>回去再练一下“拼读”，然后再来过关。</p>`}</div>`;
+    second = ok ? `<button class="btn btn-ghost" type="button" data-pcact="home">🗺️ 回到学习路线</button>` : `<button class="btn btn-ghost" type="button" data-pcact="toblend">🧩 回去练拼读</button>`;
+    main = ok ? (nx ? `▶ 下一单元：${nx.zh}` : "🗺️ 回到学习路线") : "🔁 再试一次";
+  }
+  $("pcUnit").innerHTML = `
+    <div class="pc-top"><button class="btn btn-ghost pc-back" type="button" data-pcact="home">← 学习路线</button><span>第 ${u.st} 阶段 · 单元 ${u.n} · <b lang="en">${u.zh}</b></span></div>
+    <div class="pc-dots" aria-label="第 ${PCU.s + 1} 步，共 6 步">${dots}</div>
+    <div class="card pc-card" aria-live="polite">
+      <div class="pc-head"><b>第 ${PCU.s + 1} 步 · ${st.icon} ${st.zh}</b>${!(st.k === "check" && PCU.q.done) ? `<span>${i + 1} / ${n}</span>` : ""}</div>
+      ${st.k === "learn" ? `<p class="pc-d">${st.d}</p>` : ""}
+      ${body}
+    </div>
+    <div class="pc-ctrl">${main ? `<button class="btn btn-play pc-main" type="button" data-pcact="main">${main}</button>` : ""}${second}</div>`;
+  if(auto) pcAuto();
+}
+async function pcAuto(extra){
+  const run = ++PCU.run, st = PC_STEPS[PCU.s].k, it = pcItems()[PCU.i];
+  hush();
+  if(st === "learn"){
+    const L = pcLetter(it);
+    if(!pcAlive(run)) return; await pcPlay(L[1], .7); if(!pcAlive(run)) return; await wait(450);
+    if(!pcAlive(run)) return; await pcPlay(L[1], .7); if(!pcAlive(run)) return; await wait(600);
+    if(!pcAlive(run)) return; await pcPlay(L[3], .8);
+  } else if(st === "hear"){ await pcPlay(it, .8); }
+  else if(st === "check"){ if(PCU.q.done) return; await pcPlay(it.say, .8); }
+  else if(st === "blend"){
+    const tiles = it[0].split(" "), word = pcWord(it[0]), els = () => document.querySelectorAll("#pcUnit .pc-tiles .tile");
+    for(const gap of [500, 90]){
+      for(let k = 0; k < tiles.length; k++){
+        if(!pcAlive(run)) return; els().forEach(e => e.classList.remove("on")); const e = els()[k]; if(e) e.classList.add("on");
+        await pcPlay(LSND[tiles[k]] || tiles[k], .7); if(!pcAlive(run)) return; await wait(gap);
+      }
+      if(!pcAlive(run)) return; els().forEach(e => e.classList.remove("on")); await wait(gap === 500 ? 500 : 150);
+    }
+    if(!pcAlive(run)) return; els().forEach(e => e.classList.add("on"));
+    await pcPlay(word, .45); if(!pcAlive(run)) return; await wait(300);
+    if(!pcAlive(run)) return; await pcPlay(word, .9);
+    if(!pcAlive(run)) return; PCU.shown = true; const r = document.querySelector("#pcUnit .pc-reveal"); if(r) r.classList.add("on");
+  }
+  else if(st === "read" && PCU.shown){ await pcPlay(it[0], .8); }
+  else if(st === "sent" && PCU.shown){ await pcPlay(it[0], extra === "slow" ? .5 : .9); }
+}
+function pcCheckQs(u){
+  const words = [...u.blend.map(b => pcWord(b[0])), ...u.read.map(r => r[0])];
+  const pickW = shuffle(words).slice(0, 3).map(w => {
+    const sim = shuffle(words.filter(x => x !== w)).sort((a, b) => pcSim(b, w) - pcSim(a, w)).slice(0, 2);
+    return {t:"w", say:w, a:w, o:shuffle([w, ...sim])};
+  });
+  const pickL = shuffle(u.letters).slice(0, 2).map(l => ({t:"l", say:pcLetter(l)[1], a:l, o:shuffle([l, ...shuffle(u.letters.filter(x => x !== l)).slice(0, 2)])}));
+  return shuffle([...pickW, ...pickL]);
+}
+const pcSim = (a, b) => [...a].filter((c, k) => b[k] === c).length;
+function pcItemKey(w){ return `b:${PCU.u.id}:${w}`; }
+document.addEventListener("click", e => {
+  const t = e.target; if(!t.closest) return;
+  if(t.closest("[data-pcgo]")){ audioCtx(); const nx = pcNext(); if(nx) pcOpen(nx.u.id, nx.s); return; }
+  const ub = t.closest("[data-pcunit]"); if(ub){ audioCtx(); pcOpen(ub.dataset.pcunit, PCS.done[ub.dataset.pcunit] ? 0 : undefined); return; }
+  const fr = t.closest("[data-pcfree]"); if(fr){ const d = $("pcFree"); d.open = true; lesson = +fr.dataset.pcfree; renderLessons(); d.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  if(!PCU || !t.closest("#pcUnit")) return;
+  audioCtx();
+  const pk = t.closest("[data-pcpick]");
+  if(pk && !PCU.shown){
+    const st = PC_STEPS[PCU.s].k, q = pcItems()[PCU.i], ans = st === "hear" ? q[0] : q.a;
+    PCU.pick = pk.dataset.pcpick; PCU.shown = true;
+    if(st === "check"){ const good = PCU.pick === ans; if(good) PCU.score++; if(q.t === "w") record(pcItemKey(q.a), good); }
+    pcRender(false); if(st === "hear") pcAuto(); return;
+  }
+  const a = t.closest("[data-pcact]"); if(!a) return;
+  const act = a.dataset.pcact, st = PC_STEPS[PCU.s].k, n = pcItems().length;
+  if(act === "home") return pcClose();
+  if(act === "again") return pcAuto();
+  if(act === "slow") return pcAuto("slow");
+  if(act === "toblend") return pcStep(2);
+  const adv = () => { PCU.opts = null; PCU.pick = null; if(PCU.i < n - 1){ PCU.i++; PCU.shown = false; pcRender(true); } else if(PCU.s < 5) pcStep(PCU.s + 1); };
+  if(act === "miss"){ record(pcItemKey(pcItems()[PCU.i][0]), false); return adv(); }
+  if(act !== "main") return;
+  if(st === "check"){
+    if(PCU.q.done){
+      if(PCU.score >= 4){ const nx = pcUnits()[pcUnits().findIndex(x => x.id === PCU.u.id) + 1]; return nx ? pcOpen(nx.id, 0) : pcClose(); }
+      return pcStep(5);
+    }
+    if(PCU.i < n - 1){ PCU.i++; PCU.shown = false; PCU.pick = null; return pcRender(true); }
+    PCU.q.done = true;
+    if(PCU.score >= 4){ PCS.done[PCU.u.id] = Math.max(PCU.score, PCS.done[PCU.u.id] || 0); const nx = pcUnits().find(x => !PCS.done[x.id]); PCS.at = nx ? {u:nx.id, s:0} : null; pcSave(); }
+    return pcRender(false);
+  }
+  if((st === "read" || st === "sent") && !PCU.shown){ PCU.shown = true; pcRender(false); return pcAuto(); }
+  if(st === "read") record(pcItemKey(pcItems()[PCU.i][0]), true);
+  if(st === "blend") hush();
+  adv();
+});
+
 const MODES = {words:["wordMode","modeWords"], listen:["listenMode","modeListen"], phonics:["phonicsMode","modePhonics"], talk:["talkMode","modeTalk"], games:["gamesMode","modeGames"], test:["testMode","modeTest"], progress:["progressMode","modeProgress"]};
 function setMode(m){
   if(!MODES[m]) m = "words";
@@ -3235,6 +3535,7 @@ function setMode(m){
   if(m === "games") renderGameHub();
   if(m === "test" && (!Q || Q.done)){ Q = null; renderTestHome(); showTest("home"); }
   if(m === "progress") renderProgress();
+  if(m === "phonics"){ if(typeof pcClose === "function" && PCU) pcClose(); renderPcHome(); }
   if(m === "listen") renderListen();
   if(m === "listen" || m === "phonics") renderZhVoiceOpt();
   if(m === "words") render(false);
@@ -3245,7 +3546,7 @@ Object.entries(MODES).forEach(([k, [, tab]]) => $(tab).onclick = () => setMode(k
 
 /* ================= roadmap ================= */
 const STAGES = [
-  {zh:"基础入门", d:"常用词、数字、家人，以及 26 个字母的声音。", units:[...D.filter(t => !t.stage).map(t => ({g:t.id, zh:t.zh, w:1})), ...PH.map((L, i) => ({g:L.id, zh:L.zh, p:i}))]},
+  {zh:"基础入门", d:"常用词、数字、家人，以及 26 个字母的声音。", units:[...D.filter(t => !t.stage).map(t => ({g:t.id, zh:t.zh, w:1})), ...COURSE[0].units.map((u, i) => ({g:u.id, zh:`拼读单元 ${i + 1} · ${u.zh}`, pc:u.id}))]},
   {zh:"新加坡生活词汇", d:"在小贩中心、商店、诊所、地铁用得上的词。", units: D.filter(t => t.stage === 2).map(t => ({g:t.id, zh:t.zh, w:1}))},
   {zh:"简单句型", d:"把词组成句子：I want… / Can I…? / Where is…?", units: D.filter(t => t.stage === 3).map(t => ({g:t.id, zh:t.zh, w:1}))},
   {zh:"情景对话", d:"两个人的对话，你来演其中一个人。", units: DLG.map((d, i) => ({g:d.id, zh:d.zh, t:i, st:d.stage})).filter(u => !u.st)},
@@ -3253,7 +3554,7 @@ const STAGES = [
   {zh:"美式口语", d:"听懂美国人日常怎么说：gonna、wanna、软 t 的读法，还有常用口语。", units: D.filter(t => t.stage === 6).map(t => ({g:t.id, zh:t.zh, w:1}))},
   {zh:"听懂日常", d:"听懂正常速度的标准英语：广播、店员、电话。", soon:["地铁和巴士广播","店员和服务员说的话","电话和语音留言","看懂告示和标志"]}
 ];
-const unitPct = g => { const s = groupStat(g); return s.n ? s.sum / (s.n * 3) : 0; };
+const unitPct = g => { if(/^pc\d/.test(g)) return pcPct(g); const s = groupStat(g); return s.n ? s.sum / (s.n * 3) : 0; };
 function nextUnit(){
   for(const st of STAGES) for(const u of (st.units || [])) if(unitPct(u.g) < 0.6) return u;
   return null;
@@ -3261,6 +3562,7 @@ function nextUnit(){
 function openUnit(u){
   if(u.w){ setMode("words"); topic = D.findIndex(t => t.id === u.g); idx = 0; render(false); }
   else if(u.t !== undefined){ dlgIdx = u.t; talkView = "listen"; setMode("talk"); }
+  else if(u.pc){ setMode("phonics"); pcOpen(u.pc); }
   else { setMode("phonics"); lesson = u.p; renderLessons(); }
   window.scrollTo(0,0);
 }
