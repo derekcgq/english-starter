@@ -642,6 +642,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (prefers-reduced-motion:reduce){.progress i{transition:none}}
 
 /* guided phonics course */
+.pc-row{display:flex;gap:10px}.pc-row .btn{flex:1}
+.pc-restart{align-self:center;color:var(--muted)!important}
+button.pc-dot{cursor:pointer;color:inherit;font:inherit;font-size:1.05rem}
+.pc-xy{margin:0 auto;justify-content:center;text-align:center;flex-wrap:wrap}
+.pc-reveal{display:flex;flex-direction:column;gap:8px}
+.pc-reset{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px dashed var(--line);padding-top:10px;font-size:.92rem}
+
 .pc-chips{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:8px;vertical-align:middle}
 .pc-chips i{font:700 1rem/1 var(--f-en);font-style:normal;min-width:28px;height:30px;padding:0 6px;display:inline-grid;place-items:center;border-radius:8px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
 .pc-u.rec .pc-chips i{border-color:var(--jade)}
@@ -3323,6 +3330,26 @@ document.addEventListener("change", e => {
   if(e.target.id === "pxChain"){ opts.px.chain = e.target.checked; save(); }
 });
 
+/* 谐音 for the guided course: letter sounds and unit words (only a rough guide; the recording is the real sound) */
+const PC_XY_L = {s:"嘶（像蛇的声音，不带元音）", a:"埃（嘴张大，嘴角往两边拉）", t:"特（只出气，不读出“e”）", p:"泼（嘴唇弹开出气，不读出“o”）",
+ i:"一（很短，嘴放松）", n:"恩（舌尖顶住上牙后面）", m:"姆（闭上嘴哼）", d:"得（很轻，喉咙振动）", g:"哥（很轻，喉咙振动）", o:"啊（嘴张圆）",
+ c:"克（只出气）", k:"克（只出气）", e:"诶（短）", u:"阿（短，嘴放松）", r:"儿（嘴唇微圆，舌头不碰上颚）", h:"哈（只哈一口气）",
+ b:"波（很轻，喉咙振动）", f:"夫（上牙轻碰下唇吹气）", l:"了（舌尖顶住上牙后面）", j:"之（嘴唇往前噘）", v:"夫 + 振动（上牙碰下唇）",
+ w:"屋（嘴唇圆起来）", x:"克斯", y:"伊（很短，马上接下一个音）", z:"滋（像蜜蜂嗡嗡）", q:"夸（qu 读 kw）"};
+const PC_XY_W = {sit:"西特", pin:"拼", tap:"泰普", pan:"潘", nap:"耐普", pit:"匹特", pat:"派特", sat:"赛特", pins:"拼斯", taps:"泰普斯",
+ mop:"骂普", dog:"多格", cat:"凯特", kid:"奇德", dig:"迪格", map:"麦普", top:"踏普", pot:"帕特", dad:"戴德", kit:"奇特",
+ bed:"白德", red:"瑞德", sun:"桑", bus:"巴斯", hat:"嗨特", leg:"莱格", fan:"范", run:"让", hug:"哈格", fun:"饭", hen:"恨", rub:"拉布",
+ jam:"杰姆", van:"万", wet:"威特", box:"巴克斯", yes:"耶斯", zip:"滋普", six:"西克斯", web:"威布", fox:"法克斯", jet:"杰特", yum:"扬姆", quiz:"奎兹",
+ "Sit, Pat!":"西特，派特！", "Pat sat.":"派特 赛特。", "A cat sat on a mat.":"呃 凯特 赛特 昂 呃 麦特。", "Dad got a dog.":"戴德 嘎特 呃 多格。",
+ "Run, Ben, run!":"让，本，让！", "Ben got a red hat.":"本 嘎特 呃 瑞德 嗨特。", "A fox in a box.":"呃 法克斯 因 呃 巴克斯。", "Yes, a big van!":"耶斯，呃 比格 万！"};
+function pcXy(w){
+  if(opts.xy === false) return "";
+  const x = PC_XY_W[w]; if(!x) return "";
+  const last = w.replace(/[^a-z]/gi, "").slice(-1).toLowerCase(), one = !/ /.test(w);
+  const warn = !one ? "谐音只是帮你记，最后要跟着录音读" : /[ptkdgb]/.test(last) ? `结尾 ${last} 轻轻停住，不要读成一个完整的字` : last === "s" ? "结尾 s 轻轻嘶一下" : "";
+  return `<div class="xy pc-xy"><span class="xy-tag">谐音</span><span>${x}</span>${warn ? `<span class="xy-warn">⚠ ${warn}</span>` : ""}</div>`;
+}
+const pcXyL = l => opts.xy === false || !PC_XY_L[l] ? "" : `<div class="xy pc-xy"><span class="xy-tag">谐音</span><span>${PC_XY_L[l]}</span></div>`;
 const PC_KEY = "esc-pc";
 let PCS = {done:{}, at:null};
 try { PCS = Object.assign(PCS, JSON.parse(localStorage.getItem(PC_KEY) || "{}")); } catch(e){}
@@ -3359,8 +3386,10 @@ function renderPcHome(){
         s.units.map(u => { const d = PCS.done[u.id], rec = nx && nx.u.id === u.id;
           return `<button class="pc-u${d ? " done" : ""}${rec ? " rec" : ""}" type="button" data-pcunit="${u.id}"><span class="pc-ic">${d ? "✅" : rec ? "▶" : "○"}</span><span class="pc-un"><span class="pc-ut">单元 ${u.n}${pcChips(u)}</span><small>学完能读：<span lang="en">${pcCan(u)}</span></small></span><span class="pc-us">${d ? `已过关 ${d}/5` : rec ? "推荐下一步" : "还没开始"}</span></button>`; }).join("")}
       </div>`).join("")}
+      ${PCS.at || Object.keys(PCS.done).length ? `<div class="pc-reset">${pcResetAsk ? `<span>确定要清空拼读路线的进度，从单元 1 重新开始吗？（单词复习记录会保留）</span><button class="btn btn-ghost" type="button" data-pcreset="yes">✅ 确定，重新开始</button><button class="btn btn-ghost" type="button" data-pcreset="no">取消</button>` : `<button class="pc-link" type="button" data-pcreset="ask">🔄 重新开始整个拼读课程</button>`}</div>` : ""}
     </div>`;
 }
+let pcResetAsk = false;
 /* ---------- unit player ---------- */
 let PCU = null;
 function pcOpen(id, step){
@@ -3388,7 +3417,7 @@ async function pcPlay(text, rate){ return playClip(text, "L", rate || .8); }
 function pcItems(){ const u = PCU.u; return [u.letters, PCU.q, u.blend, u.read, u.sent, PCU.q][PCU.s]; }
 function pcRender(auto){
   const u = PCU.u, st = PC_STEPS[PCU.s], items = pcItems(), n = items.length, i = PCU.i;
-  const dots = PC_STEPS.map((p, k) => `<span class="pc-dot${k < PCU.s ? " ok" : ""}${k === PCU.s ? " now" : ""}">${k < PCU.s ? "✓" : p.icon}<small>${p.zh}</small></span>`).join("");
+  const dots = PC_STEPS.map((p, k) => `<button type="button" data-pcjump="${k}" class="pc-dot${k < PCU.s ? " ok" : ""}${k === PCU.s ? " now" : ""}">${k < PCU.s ? "✓" : p.icon}<small>${p.zh}</small></button>`).join("");
   let body = "", main = "", second = "";
   const last = i >= n - 1;
   const nextLbl = last ? (PCU.s < 5 ? `下一步：${PC_STEPS[PCU.s + 1].zh} ▶` : "") : "下一个 ▶";
@@ -3396,7 +3425,7 @@ function pcRender(auto){
     const l = items[i], L = pcLetter(l), mk = pcMouthKey(l), snd = mk && SOUNDS[mk];
     body = `${i === 0 ? `<div class="pc-note">这个单元学 ${n} 个字母音：${pcChips(u)}<br>${u.tip}</div>` : ""}
       <div class="pc-letter"><span class="pc-big" lang="en">${l.toUpperCase()}${l}</span>${mk ? `<span class="pc-mouth">${mouthHTML(mk)}</span>` : ""}</div>
-      <div class="pc-line"><code>${L[2]}</code> ${snd ? snd.zh : ""}</div>
+      <div class="pc-line"><code>${L[2]}</code> ${snd ? snd.zh : ""}</div>${pcXyL(l)}
       ${L[5] ? `<div class="lt-tip">${L[5]}</div>` : ""}
       <div class="pc-kw">${picHTML(EMO[L[3]], "")}<span lang="en"><b>${L[3][0]}</b>${L[3].slice(1)}</span><em>${L[4]}</em></div>`;
     second = `<button class="btn btn-slow" type="button" data-pcact="again">🔁 再听一次</button>`;
@@ -3419,20 +3448,20 @@ function pcRender(auto){
     const w = items[i], tiles = w[0].split(" "), word = pcWord(w[0]);
     body = `<p class="pc-ask">🧩 听每个音，再<b>越读越快</b>，连成一个词。跟着大声读！</p>
       <div class="tiles pc-tiles">${tiles.map((t, k) => `<span class="tile${VOW.includes(t) ? " v" : ""}" data-t="${k}" lang="en">${t}</span>`).join("")}</div>
-      <div class="pc-kw pc-reveal${PCU.shown ? " on" : ""}">${picHTML(EMO[word], "")}<span lang="en">${word}</span><em>${w[1]}</em></div>`;
+      <div class="pc-reveal${PCU.shown ? " on" : ""}"><div class="pc-kw">${picHTML(EMO[word], "")}<span lang="en">${word}</span><em>${w[1]}</em></div>${pcXy(word)}</div>`;
     second = `<button class="btn btn-slow" type="button" data-pcact="again">🔁 再听一次</button>`;
     main = nextLbl;
   } else if(st.k === "read"){
     const w = items[i];
     body = `<p class="pc-ask">📖 先<b>自己大声读</b>出来，再点“听答案”对一对。</p>
       <div class="pc-word" lang="en">${w[0]}</div>
-      <div class="pc-kw pc-reveal${PCU.shown ? " on" : ""}">${picHTML(EMO[w[0]], "")}<em>${w[1]}</em></div>`;
+      <div class="pc-reveal${PCU.shown ? " on" : ""}"><div class="pc-kw">${picHTML(EMO[w[0]], "")}<em>${w[1]}</em></div>${pcXy(w[0])}</div>`;
     if(PCU.shown){ second = `<button class="btn btn-slow" type="button" data-pcact="miss">🔁 没读对，再练练</button>`; main = last ? `✅ 读对了 · 下一步：${PC_STEPS[PCU.s + 1].zh} ▶` : "✅ 读对了，下一个 ▶"; }
     else main = "🔊 听答案";
   } else if(st.k === "sent"){
     const s2 = items[i];
     body = `<p class="pc-ask">💬 用学过的字母读句子。先自己试，再点“听句子”。</p>
-      <div class="pc-sent" lang="en">${s2[0]}</div><div class="pc-kw pc-reveal${PCU.shown ? " on" : ""}"><em>${s2[1]}</em></div>`;
+      <div class="pc-sent" lang="en">${s2[0]}</div><div class="pc-reveal${PCU.shown ? " on" : ""}"><div class="pc-kw"><em>${s2[1]}</em></div>${pcXy(s2[0])}</div>`;
     if(PCU.shown){ second = `<button class="btn btn-slow" type="button" data-pcact="slow">🐢 慢速再听</button>`; main = nextLbl; }
     else main = "🔊 听句子";
   }
@@ -3443,6 +3472,7 @@ function pcRender(auto){
     second = ok ? `<button class="btn btn-ghost" type="button" data-pcact="home">🗺️ 回到学习路线</button>` : `<button class="btn btn-ghost" type="button" data-pcact="toblend">🧩 回去练拼读</button>`;
     main = ok ? (nx ? `▶ 下一单元：${nx.zh}` : "🗺️ 回到学习路线") : "🔁 再试一次";
   }
+  const canBack = (PCU.s > 0 || i > 0) && !(st.k === "check" && !PCU.q.done && i > 0) && !(st.k === "check" && PCU.q.done);
   $("pcUnit").innerHTML = `
     <div class="pc-top"><button class="btn btn-ghost pc-back" type="button" data-pcact="home">← 学习路线</button><span class="pc-ut">第 ${u.st} 阶段 · 单元 ${u.n}${pcChips(u)}</span></div>
     <div class="pc-dots" aria-label="第 ${PCU.s + 1} 步，共 6 步">${dots}</div>
@@ -3451,7 +3481,9 @@ function pcRender(auto){
       ${st.k === "learn" ? `<p class="pc-d">${st.d}</p>` : ""}
       ${body}
     </div>
-    <div class="pc-ctrl">${main ? `<button class="btn btn-play pc-main" type="button" data-pcact="main">${main}</button>` : ""}${second}</div>`;
+    <div class="pc-ctrl">${main ? `<button class="btn btn-play pc-main" type="button" data-pcact="main">${main}</button>` : ""}
+      <div class="pc-row">${canBack ? `<button class="btn btn-ghost" type="button" data-pcact="prev">← 上一个</button>` : ""}${second}</div>
+      <button class="pc-link pc-restart" type="button" data-pcact="restart">🔄 这个单元从头再学</button></div>`;
   if(auto) pcAuto();
 }
 async function pcAuto(extra){
@@ -3494,11 +3526,14 @@ const pcSim = (a, b) => [...a].filter((c, k) => b[k] === c).length;
 function pcItemKey(w){ return `b:${PCU.u.id}:${w}`; }
 document.addEventListener("click", e => {
   const t = e.target; if(!t.closest) return;
+  const rs = t.closest("[data-pcreset]");
+  if(rs){ const v = rs.dataset.pcreset; pcResetAsk = v === "ask"; if(v === "yes"){ PCS = {done:{}, at:null}; pcSave(); } renderPcHome(); return; }
   if(t.closest("[data-pcgo]")){ audioCtx(); const nx = pcNext(); if(nx) pcOpen(nx.u.id, nx.s); return; }
   const ub = t.closest("[data-pcunit]"); if(ub){ audioCtx(); pcOpen(ub.dataset.pcunit, PCS.done[ub.dataset.pcunit] ? 0 : undefined); return; }
   const fr = t.closest("[data-pcfree]"); if(fr){ const d = $("pcFree"); d.open = true; lesson = +fr.dataset.pcfree; renderLessons(); d.scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if(!PCU || !t.closest("#pcUnit")) return;
   audioCtx();
+  const jp = t.closest("[data-pcjump]"); if(jp){ const k = +jp.dataset.pcjump; if(k !== PCU.s) pcStep(k); return; }
   const pk = t.closest("[data-pcpick]");
   if(pk && !PCU.shown){
     const st = PC_STEPS[PCU.s].k, q = pcItems()[PCU.i], ans = st === "hear" ? q[0] : q.a;
@@ -3512,6 +3547,12 @@ document.addEventListener("click", e => {
   if(act === "again") return pcAuto();
   if(act === "slow") return pcAuto("slow");
   if(act === "toblend") return pcStep(2);
+  if(act === "restart"){ delete PCS.done[PCU.u.id]; PCS.at = {u:PCU.u.id, s:0}; pcSave(); return pcStep(0); }
+  if(act === "prev"){
+    PCU.opts = null; PCU.pick = null;
+    if(PCU.i > 0 && st !== "check"){ PCU.i--; PCU.shown = false; return pcRender(true); }
+    const ps = PCU.s - 1; pcStep(ps); PCU.i = Math.max(0, pcItems().length - 1); PCU.shown = false; return pcRender(true);
+  }
   const adv = () => { PCU.opts = null; PCU.pick = null; if(PCU.i < n - 1){ PCU.i++; PCU.shown = false; pcRender(true); } else if(PCU.s < 5) pcStep(PCU.s + 1); };
   if(act === "miss"){ record(pcItemKey(pcItems()[PCU.i][0]), false); return adv(); }
   if(act !== "main") return;
