@@ -642,6 +642,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (prefers-reduced-motion:reduce){.progress i{transition:none}}
 
 /* guided phonics course */
+.pc-chips{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:8px;vertical-align:middle}
+.pc-chips i{font:700 1rem/1 var(--f-en);font-style:normal;min-width:28px;height:30px;padding:0 6px;display:inline-grid;place-items:center;border-radius:8px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+.pc-u.rec .pc-chips i{border-color:var(--jade)}
+.pc-ut{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
+.pc-un{display:flex;flex-direction:column;gap:4px}.pc-un small{font:500 .82rem var(--f-zh);color:var(--muted)}
+.pc-note .pc-chips{margin:4px 0}
+
 .pc-now{gap:8px}
 .pc-where{font-size:1rem;line-height:1.5}
 .pc-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pc-bar i{display:block;height:100%;background:var(--jade);border-radius:99px}
@@ -2157,25 +2164,25 @@ const LSND = {}; PH[0].letters.forEach(l => LSND[l[0]] = l[1]);
 /* ================= 拼读课程 · guided course: stage → unit → 6 steps ================= */
 const COURSE = [
  {st:1, zh:"第 1 阶段 · 字母的声音", goal:"学会 26 个字母音，能拼读 3 个字母的单词", units:[
-  {id:"pc1", zh:"s a t p i n", letters:["s","a","t","p","i","n"],
+  {id:"pc1", zh:"s, a, t, p, i, n", letters:["s","a","t","p","i","n"],
    tip:"这 6 个字母马上就能拼出单词。注意：词尾的音也要读出来，pin 不是 “pi”。",
    hear:["sun","apple","ten","pen","ink","nose"],
    blend:[["s i t","坐"],["p i n","别针"],["t a p","水龙头"],["p a n","平底锅"],["n a p","小睡"],["p i t","坑"]],
    read:[["pat","轻拍"],["sat","坐（过去）"],["pins","别针（很多个）"],["taps","水龙头（很多个）"]],
    sent:[["Sit, Pat!","坐下，帕特！"],["Pat sat.","帕特坐下了。"]]},
-  {id:"pc2", zh:"m d g o c k", letters:["m","d","g","o","c","k"],
+  {id:"pc2", zh:"m, d, g, o, c, k", letters:["m","d","g","o","c","k"],
    tip:"d 和 t 不一样：d 喉咙会振动（dog），t 只出气（top）。c 和 k 读同一个音。",
    hear:["milk","dog","girl","octopus","cat","kite"],
    blend:[["m o p","拖把"],["d o g","狗"],["c a t","猫"],["k i d","小孩"],["d i g","挖"],["m a p","地图"]],
    read:[["top","顶部"],["pot","锅"],["dad","爸爸"],["kit","工具包"]],
    sent:[["A cat sat on a mat.","一只猫坐在垫子上。"],["Dad got a dog.","爸爸养了一只狗。"]]},
-  {id:"pc3", zh:"e u r h b f l", letters:["e","u","r","h","b","f","l"],
+  {id:"pc3", zh:"e, u, r, h, b, f, l", letters:["e","u","r","h","b","f","l"],
    tip:"l 和 r 最容易混：l 舌尖顶住上牙后面（leg），r 舌头不碰任何地方（red）。f 是上牙轻碰下唇吹气。",
    hear:["egg","umbrella","rice","hat","bag","fish","leg"],
    blend:[["b e d","床"],["r e d","红色"],["s u n","太阳"],["b u s","巴士"],["h a t","帽子"],["l e g","腿"],["f a n","风扇"],["r u n","跑"]],
    read:[["hug","拥抱"],["fun","好玩"],["hen","母鸡"],["rub","擦"]],
    sent:[["Run, Ben, run!","快跑，本，快跑！"],["Ben got a red hat.","本买了一顶红帽子。"]]},
-  {id:"pc4", zh:"j v w x y z qu", letters:["j","v","w","x","y","z","q"],
+  {id:"pc4", zh:"j, v, w, x, y, z, qu", letters:["j","v","w","x","y","z","q"],
    tip:"v 和 w 不一样：v 上牙碰下唇并振动（van），w 嘴唇圆起来（wet）。x 一般在词尾，读 ks（box）。q 后面总跟着 u，读 kw。",
    hear:["jam","van","water","box","yes","zoo","queen"],
    blend:[["j a m","果酱"],["v a n","面包车"],["w e t","湿的"],["b o x","盒子"],["y e s","是"],["z i p","拉链"],["s i x","六"],["w e b","网"]],
@@ -3330,6 +3337,8 @@ function pcNext(){
   if(PCS.at && pcUnit(PCS.at.u) && !PCS.done[PCS.at.u]) return {u:pcUnit(PCS.at.u), s:PCS.at.s || 0};
   const u = us.find(x => !PCS.done[x.id]); return u ? {u, s:0} : null;
 }
+const pcChips = u => `<span class="pc-chips" lang="en" aria-label="${u.zh}">${u.letters.map(l => `<i>${l === "q" ? "qu" : l}</i>`).join("")}</span>`;
+const pcCan = u => u.blend.slice(0, 3).map(b => pcWord(b[0])).join(" · ");
 function pcPct(id){ if(PCS.done[id]) return 1; return PCS.at && PCS.at.u === id ? (PCS.at.s || 0) / PC_STEPS.length : 0; }
 function renderPcHome(){
   const nx = pcNext(), us = pcUnits();
@@ -3348,7 +3357,7 @@ function renderPcHome(){
       ${COURSE.map(s => `<div class="pc-stage${s.soon ? " soon" : ""}"><div class="pc-st"><b>${s.zh}</b><small>${s.goal}</small></div>
         ${s.soon ? `<div class="pc-soon">🔜 即将推出${s.free ? ` · <button class="pc-link" type="button" data-pcfree="${s.free}">先去练习区练 ${PH[s.free].zh} ›</button>` : ""}</div>` :
         s.units.map(u => { const d = PCS.done[u.id], rec = nx && nx.u.id === u.id;
-          return `<button class="pc-u${d ? " done" : ""}${rec ? " rec" : ""}" type="button" data-pcunit="${u.id}"><span class="pc-ic">${d ? "✅" : rec ? "▶" : "○"}</span><span class="pc-un">单元 ${u.n} · <span lang="en">${u.zh}</span></span><span class="pc-us">${d ? `已过关 ${d}/5` : rec ? "推荐下一步" : "还没开始"}</span></button>`; }).join("")}
+          return `<button class="pc-u${d ? " done" : ""}${rec ? " rec" : ""}" type="button" data-pcunit="${u.id}"><span class="pc-ic">${d ? "✅" : rec ? "▶" : "○"}</span><span class="pc-un"><span class="pc-ut">单元 ${u.n}${pcChips(u)}</span><small>学完能读：<span lang="en">${pcCan(u)}</span></small></span><span class="pc-us">${d ? `已过关 ${d}/5` : rec ? "推荐下一步" : "还没开始"}</span></button>`; }).join("")}
       </div>`).join("")}
     </div>`;
 }
@@ -3385,7 +3394,7 @@ function pcRender(auto){
   const nextLbl = last ? (PCU.s < 5 ? `下一步：${PC_STEPS[PCU.s + 1].zh} ▶` : "") : "下一个 ▶";
   if(st.k === "learn"){
     const l = items[i], L = pcLetter(l), mk = pcMouthKey(l), snd = mk && SOUNDS[mk];
-    body = `${i === 0 ? `<div class="pc-note">这个单元学 ${n} 个字母音：<b lang="en">${u.letters.join(" ")}</b><br>${u.tip}</div>` : ""}
+    body = `${i === 0 ? `<div class="pc-note">这个单元学 ${n} 个字母音：${pcChips(u)}<br>${u.tip}</div>` : ""}
       <div class="pc-letter"><span class="pc-big" lang="en">${l.toUpperCase()}${l}</span>${mk ? `<span class="pc-mouth">${mouthHTML(mk)}</span>` : ""}</div>
       <div class="pc-line"><code>${L[2]}</code> ${snd ? snd.zh : ""}</div>
       ${L[5] ? `<div class="lt-tip">${L[5]}</div>` : ""}
@@ -3435,7 +3444,7 @@ function pcRender(auto){
     main = ok ? (nx ? `▶ 下一单元：${nx.zh}` : "🗺️ 回到学习路线") : "🔁 再试一次";
   }
   $("pcUnit").innerHTML = `
-    <div class="pc-top"><button class="btn btn-ghost pc-back" type="button" data-pcact="home">← 学习路线</button><span>第 ${u.st} 阶段 · 单元 ${u.n} · <b lang="en">${u.zh}</b></span></div>
+    <div class="pc-top"><button class="btn btn-ghost pc-back" type="button" data-pcact="home">← 学习路线</button><span class="pc-ut">第 ${u.st} 阶段 · 单元 ${u.n}${pcChips(u)}</span></div>
     <div class="pc-dots" aria-label="第 ${PCU.s + 1} 步，共 6 步">${dots}</div>
     <div class="card pc-card" aria-live="polite">
       <div class="pc-head"><b>第 ${PCU.s + 1} 步 · ${st.icon} ${st.zh}</b>${!(st.k === "check" && PCU.q.done) ? `<span>${i + 1} / ${n}</span>` : ""}</div>
