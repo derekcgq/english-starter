@@ -642,6 +642,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (prefers-reduced-motion:reduce){.progress i{transition:none}}
 
 /* guided phonics course */
+.pc-guide{align-self:flex-start;font-size:1rem}
+.pc-pages{display:flex;gap:6px}.pc-pages i{flex:1;height:6px;border-radius:99px;background:var(--line)}.pc-pages i.on{background:var(--jade)}
+.pc-intro p{margin:0;line-height:1.65}
+.pc-eg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:10px;border-radius:12px;background:var(--bg)}
+.pc-eg em{font-style:normal;color:var(--muted)}
+.pc-arrow{font-size:1.4rem;color:var(--muted)}
+.pc-say{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--jade);background:var(--jade-soft);color:var(--ink);font:600 1rem var(--f-zh);cursor:pointer}
+.pc-say span{font:700 1.05rem var(--f-en)}
+.pc-req .pc-say{min-height:34px;padding:2px 10px;margin:2px 0}
+.pc-small{font-size:.9rem;color:var(--muted)}
+.pc-stlist{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}.pc-stlist li{line-height:1.4}.pc-stlist small{display:block;color:var(--muted)}
+.pc-steps6{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pc-steps6 span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:10px;background:var(--bg);font-size:1.2rem}.pc-steps6 small{font:600 .8rem var(--f-zh);color:var(--muted)}
+.pc-req{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pc-req li{display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.pc-req li>span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:700}
+.pc-ready{text-align:center;padding:10px;border-radius:12px;background:var(--gold-soft)}
+
 .pc-row{display:flex;gap:10px}.pc-row .btn{flex:1}
 .pc-restart{align-self:center;color:var(--muted)!important}
 button.pc-dot{cursor:pointer;color:inherit;font:inherit;font-size:1.05rem}
@@ -783,9 +800,9 @@ button.pc-dot{cursor:pointer;color:inherit;font:inherit;font-size:1.05rem}
   <div class="notice" id="noVoice" hidden>这台手机没能播放声音。请检查：① 手机连上网络（第一次听每个主题时要下载声音）；② 媒体音量已调大；③ 用 Chrome 或 Safari 打开这个页面。</div>
 
   <div class="modes" role="tablist" aria-label="学习模式">
-    <button class="mode" id="modeWords" type="button" role="tab" aria-selected="true"><i>📇</i>单词</button>
+    <button class="mode" id="modePhonics" type="button" role="tab" aria-selected="true"><i>🔤</i>拼读</button>
+    <button class="mode" id="modeWords" type="button" role="tab" aria-selected="false"><i>📇</i>单词</button>
     <button class="mode" id="modeListen" type="button" role="tab" aria-selected="false"><i>🎧</i>听力</button>
-    <button class="mode" id="modePhonics" type="button" role="tab" aria-selected="false"><i>🔤</i>拼读</button>
     <button class="mode" id="modeTalk" type="button" role="tab" aria-selected="false"><i>🗣️</i>对话</button>
     <button class="mode" id="modeGames" type="button" role="tab" aria-selected="false"><i>🎮</i>游戏</button>
     <button class="mode" id="modeTest" type="button" role="tab" aria-selected="false"><i>🎯</i>测试</button>
@@ -1901,7 +1918,7 @@ function pickVoice(){
 if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
 
 /* ---------- recorded audio: works on every phone (iPhone, Xiaomi, Samsung…); phone voice is only a backup ---------- */
-const AUDIO_INDEX = "audio/index-c000bfe3.json";   /* versioned names: a phone can never mix an old saved file with a new index */
+const AUDIO_INDEX = "audio/index-8338e995.json";   /* versioned names: a phone can never mix an old saved file with a new index */
 const AUD = {idx:null, idxP:null, packs:{}, names:{}, bufs:{}, ctx:null, src:null, seq:0, fin:null};
 function audioCtx(){
   if(!AUD.ctx){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; try { AUD.ctx = new C(); } catch(e){ return null; } }
@@ -2613,7 +2630,7 @@ function showSpk(text){
     el.querySelector("#spkHelp").onclick = () => { hideSpk(); const h = $("help"); h.open = true; ($("faqSound") || h).scrollIntoView({block:"center"}); };
   }
   /* auto players (听力, 拼读) show the words and captions on their own card and have their own buttons: no floating bar over them */
-  if((typeof PX !== "undefined" && PX.on) || (typeof LS !== "undefined" && LS.on) || (typeof PCU !== "undefined" && PCU)){ el.hidden = true; return; }
+  if((typeof PX !== "undefined" && PX.on) || (typeof LS !== "undefined" && LS.on) || (typeof PCU !== "undefined" && (PCU || PCI))){ el.hidden = true; return; }
   const quizzing = opts.mode === "games" || opts.mode === "test";   /* never show the answer while it is being tested */
   el.querySelector(".sp-word").textContent = quizzing ? "🔊 …" : String(text).trim();
   /* 华文字幕: show the full sentence and its Chinese under the bar (never during games and tests) */
@@ -2662,7 +2679,7 @@ document.addEventListener("click", e => {
 
 const TOURS = {
   words: [
-    [".modes", "最上面有 7 个按钮：<b>单词</b>、<b>听力</b>、<b>拼读</b>、<b>对话</b>、<b>游戏</b>、<b>测试</b>、<b>进度</b>。点一下就可以换页面。"],
+    [".modes", "最上面有 7 个按钮：<b>拼读</b>、<b>单词</b>、<b>听力</b>、<b>对话</b>、<b>游戏</b>、<b>测试</b>、<b>进度</b>。点一下就可以换页面。"],
     ["#topics", "先点一个主题。建议从<b>“打招呼”</b>开始。🇸🇬 是新加坡生活用语，💬 是句子练习。主题可以用手指左右滑动。"],
     ["#play", "点这个<b>绿色按钮</b>，听英语读音。"],
     ["#slow", "点<b>“🐢 慢速”</b>，听慢一点的读音，跟着大声说。"],
@@ -2678,6 +2695,7 @@ const TOURS = {
     ["#listenMode .ls-set", "这里可以调<b>英文速度</b>、每个词读几遍和停顿长短。"]
   ],
   phonics: [
+    [".modes", "最上面有 7 个按钮，点一下就可以换页面。建议<b>先从“拼读”开始</b>，学会字母的声音，再去学单词和对话。"],
     ["#pcHome .pc-where", "这里告诉你<b>现在学到哪里</b>。"],
     ["[data-pcgo]", "每次只要点这个<b>绿色大按钮</b>，就会从上次停下的地方继续。每个单元有 6 步，跟着走就行。"],
     ["#pcHome .pc-path", "这是<b>学习路线</b>：✅ 已过关，▶ 推荐下一步。想复习也可以点任何一个单元。"],
@@ -2746,7 +2764,7 @@ function maybeTour(mode){
   SEEN["tour-"+mode] = 1; saveSeen();
   setTimeout(() => startTour(mode), 400);
 }
-$("tourBtn").onclick = () => startTour(opts.mode || "words");
+$("tourBtn").onclick = () => startTour(opts.mode || "phonics");
 function setBig(on){ document.documentElement.classList.toggle("big", on); $("bigBtn").setAttribute("aria-pressed", on); $("bigBtn").textContent = on ? "🔠 大字：开" : "🔠 大字"; }
 $("bigBtn").onclick = () => { opts.big = !opts.big; save(); setBig(opts.big); };
 if(opts.slowAll){ opts.enSpd = 1; delete opts.slowAll; save(); }
@@ -3377,7 +3395,8 @@ function renderPcHome(){
       <div class="pc-bar" aria-hidden="true"><i style="width:${Math.round(doneN / s1.units.length * 100)}%"></i></div>
       <small class="pc-sub">第 1 阶段：已过关 ${doneN} / ${s1.units.length} 个单元</small>
       ${nx ? `<button class="btn btn-play pc-go" type="button" data-pcgo>▶ ${PCS.at || doneN ? "继续学习" : "开始学习"}</button>
-      <p class="hint">不知道点什么，就点这个<b>绿色大按钮</b>。每个单元大约 10 分钟，一步一步来。</p>` :
+      <p class="hint">不知道点什么，就点这个<b>绿色大按钮</b>。每个单元大约 10 分钟，一步一步来。</p>
+      <button class="pc-link pc-guide" type="button" data-pcintro>📖 课程说明${PCS.intro ? "（再看一次）" : "（开始前请先看，2 分钟）"}</button>` :
       `<p class="hint">第 2 阶段即将推出。现在可以到下面的“练习区”复习，或去“测试”做今日复习。</p>`}
     </div>
     <div class="panel pc-path"><h4 class="set-h">🗺️ 学习路线</h4>
@@ -3390,6 +3409,73 @@ function renderPcHome(){
     </div>`;
 }
 let pcResetAsk = false;
+/* ---------- 课程说明: shown before the first unit, and from the path at any time ---------- */
+const sayBtn = (t, label) => `<button class="pc-say" type="button" data-pcsay="${t}">🔊 <span lang="en">${label || t}</span></button>`;
+const tileRow = ts => `<span class="pc-chips" lang="en">${ts.map(t => `<i>${t}</i>`).join("")}</span>`;
+const PC_INTRO = [
+ {h:"🔤 什么是自然拼读？", b:() => `
+   <p>自然拼读（Phonics）就是：<b>看到字母 → 读出它的声音 → 把声音连起来</b>，就能读出单词。</p>
+   <div class="pc-eg">${tileRow(["c","a","t"])}<span class="pc-arrow">→</span>${sayBtn("cat")}<em>猫</em></div>
+   <p>学会以后，<b>没见过的单词也能自己读出来</b>，不用一个一个死记。英语里大约 80% 的单词都能这样读。</p>`},
+ {h:"🔊 字母的“名字”和“声音”不一样", b:() => `
+   <p>字母 s 的<b>名字</b>念 “艾斯”，但它在单词里的<b>声音</b>是 “嘶——”。拼读用的是<b>声音</b>，不是名字。</p>
+   <div class="pc-eg">${sayBtn("sss", "s 的声音")}${sayBtn("sun")}</div>
+   <p>英语只有 26 个字母，却有大约 <b>44 个声音</b>。所以同一个字母有时会读不同的音：</p>
+   <div class="pc-eg">${sayBtn("cat")}${sayBtn("cake")}${sayBtn("car")}</div>
+   <p class="pc-small">三个词都有 a，但 a 的声音都不一样。别担心，课程会一步一步教，先学最常见的读法。</p>`},
+ {h:"🗺️ 课程怎么走", b:() => `
+   <p>一共 <b>7 个阶段</b>，从字母的声音开始，到读完整的句子：</p>
+   <ol class="pc-stlist">${COURSE.map(s => `<li><b>${s.zh.replace(/^第 \d 阶段 · /, "")}</b><small>${s.goal}</small></li>`).join("")}</ol>
+   <p>每个阶段分几个<b>单元</b>，每个单元都是同样的 <b>6 步</b>：</p>
+   <div class="pc-steps6">${PC_STEPS.map((s, k) => `<span>${s.icon}<small>${k + 1}. ${s.zh}</small></span>`).join("")}</div>`},
+ {h:"✅ 学习时请注意", b:() => `
+   <ul class="pc-req">
+     <li><span>🗣️</span><div><b>一定要大声跟读。</b>只听不读是学不会的，每听一个音就跟着读一次。</div></li>
+     <li><span>🎧</span><div><b>找安静的地方，或戴耳机。</b>很多音很轻，要听清楚。</div></li>
+     <li><span>⏱️</span><div><b>每天 10 分钟，学一个单元就够了。</b>第二天先复习，再学新的。</div></li>
+     <li><span>🏁</span><div><b>过关：5 题答对 4 题。</b>没过关很正常，回去多练“拼读”，再来一次。</div></li>
+     <li><span>🐢</span><div>听不清可以在上方选 <b>“慢”</b>，也可以按 <b>🔁 再听一次</b>。</div></li>
+     <li><span>🔙</span><div>按 <b>← 上一个</b> 可以回头，点上面的步骤可以跳过去，也可以随时 <b>从头再学</b>。</div></li>
+   </ul>`},
+ {h:"⚠️ 说中文的人最容易犯的错", b:() => `
+   <ul class="pc-req">
+     <li><span>1</span><div><b>词尾的音要读出来。</b>${sayBtn("pin")} 不是 “pi”，${sayBtn("cat")} 不是 “ca”。</div></li>
+     <li><span>2</span><div><b>辅音后面不要加元音。</b>t 是轻轻的一口气，不是完整的 “特”；p 也不是 “泼”。</div></li>
+     <li><span>3</span><div><b>分清 l 和 r、v 和 w。</b>这些音中文里没有区别，课程里会特别提醒。</div></li>
+     <li><span>4</span><div><b>谐音只是帮你记</b>，最后一定要跟着<b>录音</b>读。</div></li>
+   </ul>
+   <p class="pc-ready">准备好了吗？我们从 <b>单元 1 · s, a, t, p, i, n</b> 开始！</p>`}
+];
+let PCI = null;
+function pcIntroOpen(then){
+  PCI = {i:0, then};
+  $("pcHome").hidden = true; $("pcFree").hidden = true; $("pcUnit").hidden = false; document.querySelector("#phonicsMode .ls-intro").hidden = true;
+  prefetch("letters"); prefetch("pc"); pcIntroRender(); window.scrollTo(0, 0);
+}
+function pcIntroRender(){
+  const n = PC_INTRO.length, s = PC_INTRO[PCI.i], last = PCI.i === n - 1;
+  $("pcUnit").innerHTML = `
+    <div class="pc-top"><button class="btn btn-ghost pc-back" type="button" data-pciact="home">← 学习路线</button><span class="pc-ut">📖 课程说明 · 开始前请看</span></div>
+    <div class="pc-pages" aria-hidden="true">${PC_INTRO.map((_, k) => `<i class="${k <= PCI.i ? "on" : ""}"></i>`).join("")}</div>
+    <div class="card pc-card pc-intro"><div class="pc-head"><b>${s.h}</b><span>${PCI.i + 1} / ${n}</span></div>${s.b()}</div>
+    <div class="pc-ctrl"><button class="btn btn-play pc-main" type="button" data-pciact="next">${last ? "▶ 明白了，开始单元 1" : "下一页 ▶"}</button>
+      <div class="pc-row">${PCI.i ? `<button class="btn btn-ghost" type="button" data-pciact="prev">← 上一页</button>` : ""}${last ? "" : `<button class="btn btn-ghost" type="button" data-pciact="skip">跳过说明</button>`}</div></div>`;
+}
+function pcIntroDone(){
+  PCS.intro = 1; pcSave(); const then = PCI && PCI.then; PCI = null;
+  if(then) pcOpen(then.u, then.s); else { const nx = pcNext(); nx ? pcOpen(nx.u.id, nx.s) : pcClose(); }
+}
+document.addEventListener("click", e => {
+  const t = e.target; if(!t.closest) return;
+  const sb = t.closest("[data-pcsay]"); if(sb){ audioCtx(); hush(); playClip(sb.dataset.pcsay, "L", .8); return; }
+  if(t.closest("[data-pcintro]")){ audioCtx(); pcIntroOpen(null); return; }
+  const a = t.closest("[data-pciact]"); if(!a || !PCI) return;
+  const act = a.dataset.pciact; hush();
+  if(act === "home"){ PCI = null; PCS.intro = 1; pcSave(); return pcClose(); }
+  if(act === "prev"){ PCI.i--; return pcIntroRender(); }
+  if(act === "skip") return pcIntroDone();
+  if(PCI.i < PC_INTRO.length - 1){ PCI.i++; pcIntroRender(); window.scrollTo(0, 0); } else pcIntroDone();
+});
 /* ---------- unit player ---------- */
 let PCU = null;
 function pcOpen(id, step){
@@ -3401,7 +3487,7 @@ function pcOpen(id, step){
   pcStep(s); window.scrollTo(0, 0);
 }
 function pcClose(){
-  if(PCU) PCU.run++; PCU = null; hush();
+  if(PCU) PCU.run++; PCU = null; PCI = null; hush();
   $("pcUnit").hidden = true; $("pcHome").hidden = false; $("pcFree").hidden = false; document.querySelector("#phonicsMode .ls-intro").hidden = false;
   renderPcHome(); setTimeout(applyPulses, 50); window.scrollTo(0, 0);
 }
@@ -3528,7 +3614,7 @@ document.addEventListener("click", e => {
   const t = e.target; if(!t.closest) return;
   const rs = t.closest("[data-pcreset]");
   if(rs){ const v = rs.dataset.pcreset; pcResetAsk = v === "ask"; if(v === "yes"){ PCS = {done:{}, at:null}; pcSave(); } renderPcHome(); return; }
-  if(t.closest("[data-pcgo]")){ audioCtx(); const nx = pcNext(); if(nx) pcOpen(nx.u.id, nx.s); return; }
+  if(t.closest("[data-pcgo]")){ audioCtx(); const nx = pcNext(); if(nx){ if(!PCS.intro) pcIntroOpen({u:nx.u.id, s:nx.s}); else pcOpen(nx.u.id, nx.s); } return; }
   const ub = t.closest("[data-pcunit]"); if(ub){ audioCtx(); pcOpen(ub.dataset.pcunit, PCS.done[ub.dataset.pcunit] ? 0 : undefined); return; }
   const fr = t.closest("[data-pcfree]"); if(fr){ const d = $("pcFree"); d.open = true; lesson = +fr.dataset.pcfree; renderLessons(); d.scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if(!PCU || !t.closest("#pcUnit")) return;
@@ -3574,7 +3660,7 @@ document.addEventListener("click", e => {
 
 const MODES = {words:["wordMode","modeWords"], listen:["listenMode","modeListen"], phonics:["phonicsMode","modePhonics"], talk:["talkMode","modeTalk"], games:["gamesMode","modeGames"], test:["testMode","modeTest"], progress:["progressMode","modeProgress"]};
 function setMode(m){
-  if(!MODES[m]) m = "words";
+  if(!MODES[m]) m = "phonics";
   Object.entries(MODES).forEach(([k, [pane, tab]]) => { $(pane).hidden = k !== m; $(tab).setAttribute("aria-selected", k === m); });
   if(typeof lsStop === "function") lsStop();
   if(typeof pxStop === "function") pxStop();
